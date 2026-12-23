@@ -1,0 +1,54 @@
+[
+  {
+    "name": "FLASH",
+    "class": "CODE",
+    "start_ea": "0x08000000",
+    "end_ea": "0x080BF820",
+    "size": 784416,
+    "bitness": 32,
+    "perm": 5,
+    "code_bytes": 123352,
+    "data_bytes": 4440,
+    "unknown_bytes": 656624,
+    "instruction_count": 47186
+  },
+  {
+    "name": "SRAM",
+    "class": "DATA",
+    "start_ea": "0x20000000",
+    "end_ea": "0x20014000",
+    "size": 81920,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 419,
+    "unknown_bytes": 81501,
+    "instruction_count": 0
+  },
+  {
+    "name": "PERIPH",
+    "class": "DATA",
+    "start_ea": "0x40000000",
+    "end_ea": "0x40030000",
+    "size": 196608,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 330,
+    "unknown_bytes": 196278,
+    "instruction_count": 0
+  },
+  {
+    "name": "PPB_SCB",
+    "class": "DATA",
+    "start_ea": "0xE000E000",
+    "end_ea": "0xE000F000",
+    "size": 4096,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 84,
+    "unknown_bytes": 4012,
+    "instruction_count": 0
+  }
+]

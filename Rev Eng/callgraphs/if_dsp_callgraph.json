@@ -1,0 +1,4085 @@
+{
+  "target": "if_dsp",
+  "summary": {
+    "nodes": 272,
+    "edges": 284,
+    "raw_edges": 284,
+    "documented_functions_total": 273,
+    "extra_functions_not_in_ida_cg": 1,
+    "roots": 153,
+    "leaves": 130,
+    "isolated": 91,
+    "duplicate_name_groups": 0,
+    "unmapped_nodes": 0,
+    "unmapped_edges": 0,
+    "asymmetric_edges": 0,
+    "dummy_names_remaining": 0
+  },
+  "top_callees": [
+    {
+      "name": "filter_load_iir",
+      "ea": "0x118004D8",
+      "in_degree": 25,
+      "out_degree": 2,
+      "doc_file": "filter_library.md",
+      "description": "Loads an IIR filter from a descriptor: enlarges coefficient (16 bytes per section) and state memory (8 bytes) if needed, copies coefficients and gain, and clears the state only after a new allocation."
+    },
+    {
+      "name": "filter_process",
+      "ea": "0x1180082C",
+      "in_degree": 23,
+      "out_degree": 0,
+      "doc_file": "filter_library.md",
+      "description": "Filters one sample: for IIR multiplies by the gain and runs the biquad cascade, for FIR shifts the delay line and sums the products; interrupts are disabled inside the pipelined loop."
+    },
+    {
+      "name": "float_div",
+      "ea": "0x11815DE0",
+      "in_degree": 13,
+      "out_degree": 0,
+      "doc_file": "boot_runtime.md",
+      "description": "Single-precision division a/b: hardware reciprocal estimate (RCPSP) with two Newton steps."
+    },
+    {
+      "name": "operator_new",
+      "ea": "0x118158C0",
+      "in_degree": 11,
+      "out_degree": 1,
+      "doc_file": "boot_runtime.md",
+      "description": "C++ `operator new`: calls `malloc` (at least one byte) and, on failure, calls the installed new-handler and tries again; without an installed handler it calls the empty default 0x11815F00 and returns 0."
+    },
+    {
+      "name": "isr_default",
+      "ea": "0x11815FE0",
+      "in_degree": 11,
+      "out_degree": 0,
+      "doc_file": "boot_runtime.md",
+      "description": "Shared target of all unused interrupt vectors: a bare `B B3` return. It does not use `B IRP`, so a stray interrupt would not return correctly; this is harmless because only INT7 is enabled."
+    },
+    {
+      "name": "filter_ctor",
+      "ea": "0x118003C0",
+      "in_degree": 10,
+      "out_degree": 1,
+      "doc_file": "filter_library.md",
+      "description": "Constructs a filter object (allocates 40 bytes if no address is given): no sections, gain 1.0, IIR type, and the constants −100000 and 50000."
+    },
+    {
+      "name": "spi0_transfer",
+      "ea": "0x11813BA8",
+      "in_degree": 7,
+      "out_degree": 0,
+      "doc_file": "peripherals.md",
+      "description": "Exchanges a buffer byte by byte on SPI0 and stores the received bytes in place; chip select is held (CSHOLD) until the last index and then released."
+    },
+    {
+      "name": "powf",
+      "ea": "0x11815100",
+      "in_degree": 7,
+      "out_degree": 2,
+      "doc_file": "boot_runtime.md",
+      "description": "x^y in single precision by exp(y·log x) with the special cases for zero, negative base and overflow; used for level curves of the form 10^(a·n+b)."
+    },
+    {
+      "name": "operator_new_array",
+      "ea": "0x11815F80",
+      "in_degree": 7,
+      "out_degree": 1,
+      "doc_file": "boot_runtime.md",
+      "description": "C++ `operator new[]`: calls `operator new`; allocates the coefficient and state arrays of the filters."
+    },
+    {
+      "name": "remu",
+      "ea": "0x11815960",
+      "in_degree": 6,
+      "out_degree": 0,
+      "doc_file": "boot_runtime.md",
+      "description": "Unsigned 32-bit remainder (TI `_remu`); used by the noise reducer and delay lines to wrap indices."
+    },
+    {
+      "name": "edma_write_param",
+      "ea": "0x118135A4",
+      "in_degree": 5,
+      "out_degree": 0,
+      "doc_file": "peripherals.md",
+      "description": "Writes one 32-byte EDMA3 parameter set (OPT, SRC, counts, DST, indices, link, CCNT) at 0x4000 + 32·n from a structure in memory."
+    },
+    {
+      "name": "flash_read_status",
+      "ea": "0x11813CD4",
+      "in_degree": 5,
+      "out_degree": 1,
+      "doc_file": "peripherals.md",
+      "description": "Sends command 0x05 and returns the flash status byte; bit 0 is the write-in-progress flag that all write functions poll."
+    },
+    {
+      "name": "sinad_set_state",
+      "ea": "0x11804748",
+      "in_degree": 4,
+      "out_degree": 1,
+      "doc_file": "host_command_link.md",
+      "description": "Changes the state of the sensitivity test and clears its counters; state 6 restores the saved detector hook, notch, flags 6 and 7 and, after a failure, the IF gain."
+    },
+    {
+      "name": "expf",
+      "ea": "0x11814E20",
+      "in_degree": 4,
+      "out_degree": 0,
+      "doc_file": "boot_runtime.md",
+      "description": "e^x in single precision: splits the argument into steps of ln2/16, takes 2^(n/16) from a small table at 0x1182DAC0, corrects with a cubic polynomial, and clamps to the largest float above 88.72."
+    },
+    {
+      "name": "log10f",
+      "ea": "0x11814F80",
+      "in_degree": 4,
+      "out_degree": 1,
+      "doc_file": "boot_runtime.md",
+      "description": "Base-10 logarithm through the same kernel with the scale 1/ln 10; used by the S-meter, the compression meter and the SINAD test."
+    }
+  ],
+  "top_callers": [
+    {
+      "name": "rx_chain",
+      "ea": "0x1180DAC0",
+      "out_degree": 15,
+      "in_degree": 1,
+      "doc_file": "rx_if_agc_filters.md",
+      "description": "Complete receive processing of one frame: scales 8 input samples, fades in after switching, updates the AGC DAC, then noise blanker, decimation, notch, channel filter, AGC, CW tuning, demodulator, voice squelch, NR or auto notch and tone control; mode 0x0F bypasses all IF stages."
+    },
+    {
+      "name": "dsp_init",
+      "ea": "0x11811F60",
+      "out_degree": 15,
+      "in_degree": 1,
+      "doc_file": "peripherals.md",
+      "description": "Start-up sequence after C initialisation: clears the audio frame, configures pins, PLL, power, GPIO, interrupts, SPI, I2C, EDMA and McASP, loads the command defaults, initialises AGC and noise blanker, creates the voice player and enables audio processing."
+    },
+    {
+      "name": "audio_frame_process",
+      "ea": "0x1180F498",
+      "out_degree": 11,
+      "in_degree": 1,
+      "doc_file": "audio_frame_and_outputs.md",
+      "description": "Handles one 83 µs frame: voice prefetch, receive chain, ACC/USB output, mute fade, 8 kHz tones and voice, recorder playback and recording over I2C, speaker mix with volume and clipping, transmit chain, and conversion of the outputs for the DV DSP and the tone output."
+    },
+    {
+      "name": "tx_chain",
+      "ea": "0x11809720",
+      "out_degree": 10,
+      "in_degree": 1,
+      "doc_file": "tx_chain.md",
+      "description": "Whole transmit path of one frame: source selection and decimation, VOX, delay, mic gain, tone burst or DTMF, tone control, ALC, FM limiting with pre-emphasis, CTCSS/DTCS encoding, interpolation to 48 kHz, call of the selected modulator, conversion to 96 kHz, and the RF on/off envelope with its status bit."
+    },
+    {
+      "name": "edma_init",
+      "ea": "0x11812F24",
+      "out_degree": 9,
+      "in_degree": 1,
+      "doc_file": "peripherals.md",
+      "description": "Clears all audio and I2C buffers, sets up the five DMA channels with their linked parameter sets, enables the channels and clears the completion flags 1 and 2."
+    },
+    {
+      "name": "fm_demod",
+      "ea": "0x11802B88",
+      "out_degree": 7,
+      "in_degree": 0,
+      "doc_file": "demodulators_noise_reduction.md",
+      "description": "FM and DV demodulator: quadrature FIR with atan2 and phase tracking for narrow modes, or a conjugate-product discriminator at 96 kHz output for mode 0x0D; delivers voice audio with de-emphasis, the raw discriminator signal for the DV DSP, the sub-audible signal and the squelch noise level; in DV mode takes audio from the DV DSP."
+    },
+    {
+      "name": "ssb_modulator",
+      "ea": "0x11802094",
+      "out_degree": 6,
+      "in_degree": 0,
+      "doc_file": "tx_chain.md",
+      "description": "SSB modulator for 4 samples at 48 kHz: mixes the audio with the carrier vector, one filter per phase, suppresses the 12 kHz carrier with a narrow notch, compresses, and selects the sideband with the 8-biquad transmit filter."
+    },
+    {
+      "name": "agc_apply",
+      "ea": "0x1180C6D8",
+      "out_degree": 5,
+      "in_degree": 1,
+      "doc_file": "rx_if_agc_filters.md",
+      "description": "Multiplies 4 IF samples, delayed by 24 samples, with the AGC gain (interpolated over the block) times the IF gain of command 0x27 (output also × 0.945), while the undelayed product feeds the level detector; in measurement mode (flag 5) it outputs silence and drives the S-meter from a logarithmic detector. The Ghidra C mis-orders the pipelined loads and shows a squared gain; the corrected C is in `pseudocode_fixes/if_dsp/1180C6D8.c`."
+    },
+    {
+      "name": "cw_tuning_error",
+      "ea": "0x1180CAB4",
+      "out_degree": 5,
+      "in_degree": 1,
+      "doc_file": "demodulators_noise_reduction.md",
+      "description": "Only in CW: I/Q discriminator at 48 kHz, low-pass, conversion to Hz, subtraction of the pitch, and update of status word 0x70 with the error and a level-dependent valid bit."
+    },
+    {
+      "name": "acc_usb_output",
+      "ea": "0x1180E8B0",
+      "out_degree": 5,
+      "in_degree": 1,
+      "doc_file": "audio_frame_and_outputs.md",
+      "description": "Makes the ACC/USB output: receive audio, transmit monitor or, with flag 4 of command 0x01, the 12 kHz IF (silence in transmit); low-pass 5.4 kHz (AF) or 21 kHz (IF), level curve 10^(0.02n−2) up to 100 and 10^(0.01n−1) up to 200, then clip."
+    },
+    {
+      "name": "fm_dv_modulator",
+      "ea": "0x118016EC",
+      "out_degree": 4,
+      "in_degree": 0,
+      "doc_file": "tx_chain.md",
+      "description": "Frequency modulator for FM, wide data and DV: limits voice by its 64-sample peak and low-pass filters it, or takes the modulation signal from the DV DSP, then integrates to phase and outputs the sine; for DV it also sends the filtered mic audio to the DV DSP."
+    },
+    {
+      "name": "rtty_twin_peak_filter",
+      "ea": "0x118023CC",
+      "out_degree": 4,
+      "in_degree": 0,
+      "doc_file": "demodulators_noise_reduction.md",
+      "description": "RTTY detector hook: normalises the level over 8 samples and adds two narrow band-pass filters at 2125 and 2295 Hz (mark and space, about 156 Hz wide each); with bit 7 of command 0x41 clear it only scales by 0.275."
+    },
+    {
+      "name": "am_demod",
+      "ea": "0x11802590",
+      "out_degree": 4,
+      "in_degree": 0,
+      "doc_file": "demodulators_noise_reduction.md",
+      "description": "AM envelope detector: I and Q mixing, 9.6 kHz low-pass filters, magnitude × 0.9, 5.1 kHz low-pass, clamp to 0.2 while the AGC loop runs, DC removal at 160 Hz, output gain 1.634."
+    },
+    {
+      "name": "fw_update_commit",
+      "ea": "0x11805200",
+      "out_degree": 4,
+      "in_degree": 1,
+      "doc_file": "host_command_link.md",
+      "description": "Installs the new firmware: for each of the two 64 KB blocks erases the boot area and copies 256 pages from the staging area."
+    },
+    {
+      "name": "rtty_modulator",
+      "ea": "0x118011E4",
+      "out_degree": 3,
+      "in_degree": 0,
+      "doc_file": "tx_chain.md",
+      "description": "RTTY modulator: oscillator near 12 kHz switched between mark and space frequency by flag 15, output with drive level; also produces the monitor tone and the recorder signal."
+    }
+  ],
+  "nodes": {
+    "fifo_update_flags": {
+      "ea": "0x11800000",
+      "orig_name": "sub_11800000",
+      "description": "Recomputes the two FIFO flags: not-empty when read count < write count, not-full when write count < read count + capacity.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "fifo_push": {
+      "ea": "0x11800044",
+      "orig_name": "sub_11800044",
+      "description": "Updates the flags, stores one word at the write index, increments the write count, wraps the index and writes the sentinel 0xDEADDEAD in the next slot; the interrupt handler has the same code inlined.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vox_detect_update": {
+      "ea": "0x118000C4",
+      "orig_name": "sub_118000C4",
+      "description": "VOX decision: holds peaks of |mic| and |0.3·speaker| until a 96-tick countdown reaches 0 (97 ticks per window), smooths the mic peak (0.05/0.95), updates status bit 5 (VOX) with on/off hysteresis and bit 4 (anti-VOX) against their thresholds, honouring the 0xFF override flags (0x1182D9F0 forces VOX off; 0x1182D9F1 clears VOX when anti-VOX triggers); out-of-line copy of code in `tx_chain`.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vox_delay_line": {
+      "ea": "0x1180020C",
+      "orig_name": "sub_1180020C",
+      "description": "Writes one sample into the 2400-entry ring at 0x11819F38 and returns the sample at the read index, both advancing modulo 2400.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "remu"
+      ]
+    },
+    "volume_taper": {
+      "ea": "0x11800258",
+      "orig_name": "sub_11800258",
+      "description": "Converts a volume byte to gain: values below 2 give 0, else x = n/256 and result min(x, 0.03x + 1.8x³), an approximately logarithmic knob law; out-of-line copy.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "af_volume_apply": {
+      "ea": "0x118002D4",
+      "orig_name": "sub_118002D4",
+      "description": "Multiplies a sample by the AF volume: recomputes the taper (with the < 2 deadzone) when command 0x42 changed and smooths the gain with 0.01/0.99 to avoid clicks; out-of-line copy of code inlined in the frame code.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_ctor": {
+      "ea": "0x118003C0",
+      "orig_name": "sub_118003C0",
+      "description": "Constructs a filter object (allocates 40 bytes if no address is given): no sections, gain 1.0, IIR type, and the constants −100000 and 50000.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 10,
+      "out_degree": 1,
+      "callers": [
+        "acc_usb_output",
+        "am_demod",
+        "audio_frame_process",
+        "cw_tuning_error",
+        "fm_demod",
+        "rtty_twin_peak_filter",
+        "rx_eq_object_ctor",
+        "ssb_modulator",
+        "tone_eq_ctor",
+        "tx_chain"
+      ],
+      "callees": [
+        "operator_new"
+      ]
+    },
+    "_word_object_ctor_zero": {
+      "ea": "0x11800428",
+      "orig_name": "sub_11800428",
+      "description": "Constructor of a one-word object: allocates 4 bytes if no address is given and stores 0.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "operator_new"
+      ]
+    },
+    "level_set_u8": {
+      "ea": "0x11800454",
+      "orig_name": "sub_11800454",
+      "description": "Stores byte/255 as a float in a level object (sidetone or beep volume).",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "get_word": {
+      "ea": "0x11800474",
+      "orig_name": "sub_11800474",
+      "description": "Returns the first word of an object; getter that the compiler inlined everywhere else.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_clear_state": {
+      "ea": "0x11800478",
+      "orig_name": "sub_11800478",
+      "description": "Sets the 2·n state words of an IIR filter to zero.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_load_iir": {
+      "ea": "0x118004D8",
+      "orig_name": "sub_118004D8",
+      "description": "Loads an IIR filter from a descriptor: enlarges coefficient (16 bytes per section) and state memory (8 bytes) if needed, copies coefficients and gain, and clears the state only after a new allocation.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 25,
+      "out_degree": 2,
+      "callers": [
+        "acc_usb_output",
+        "agc_apply",
+        "am_demod",
+        "am_modulator",
+        "audio_frame_process",
+        "cw_tuning_error",
+        "filter_load_iir_checked",
+        "filter_load_iir_from_copy",
+        "fm_demod",
+        "fm_dv_modulator",
+        "if_decimate",
+        "if_filter_design_fixed",
+        "if_filter_design_twin_pbt",
+        "manual_notch_design",
+        "product_detector",
+        "rtty_twin_peak_filter",
+        "rx_chain",
+        "rx_hpf_lpf_design",
+        "ssb_modulator",
+        "ssb_tx_filter_select",
+        "subaudible_filter",
+        "tone_eq_design_12k",
+        "tone_eq_design_96k",
+        "tx_chain",
+        "voice_squelch_detector"
+      ],
+      "callees": [
+        "operator_delete_array",
+        "operator_new_array"
+      ]
+    },
+    "filter_load_iir_checked": {
+      "ea": "0x11800638",
+      "orig_name": "sub_11800638",
+      "description": "Calls `filter_load_iir` unless the descriptor pointer is null.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "filter_load_iir"
+      ]
+    },
+    "fir_step": {
+      "ea": "0x11800650",
+      "orig_name": "sub_11800650",
+      "description": "FIR kernel for one sample: puts the sample at the end of the delay line, shifts it and returns the sum of products; stand-alone form of the FIR branch.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "biquad_cascade_step": {
+      "ea": "0x118006C0",
+      "orig_name": "sub_118006C0",
+      "description": "Runs one sample through n biquads given by separate coefficient and state pointers, without gain; stand-alone form of the loop in `filter_process`, with a second, faster version for the case that the two arrays do not overlap.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_process": {
+      "ea": "0x1180082C",
+      "orig_name": "sub_1180082C",
+      "description": "Filters one sample: for IIR multiplies by the gain and runs the biquad cascade, for FIR shifts the delay line and sums the products; interrupts are disabled inside the pipelined loop.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 23,
+      "out_degree": 0,
+      "callers": [
+        "acc_usb_output",
+        "acc_usb_output_part",
+        "agc_apply",
+        "am_demod",
+        "am_modulator",
+        "audio_frame_process",
+        "audio_frame_process_part",
+        "cw_tuning_error",
+        "fm_demod",
+        "fm_dv_modulator",
+        "if_channel_filter",
+        "if_decimate",
+        "manual_notch_filter",
+        "product_detector",
+        "rtty_twin_peak_filter",
+        "rx_audio_eq",
+        "rx_chain",
+        "rx_tone_eq_external_audio",
+        "ssb_modulator",
+        "subaudible_filter",
+        "tx_chain",
+        "tx_tone_eq",
+        "voice_squelch_detector"
+      ],
+      "callees": []
+    },
+    "ssb_tx_filter_clear": {
+      "ea": "0x11800964",
+      "orig_name": "sub_11800964",
+      "description": "Zeroes the state of the SSB sideband filter at 0x11819D08.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "am_modulator_clear": {
+      "ea": "0x118009A0",
+      "orig_name": "sub_118009A0",
+      "description": "Zeroes the states of the four AM modulator filters at 0x11819768, 0x11819790, 0x118197B8 and 0x118197E0.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "tone_eq_ctor": {
+      "ea": "0x11800A88",
+      "orig_name": "sub_11800A88",
+      "description": "Constructor of the tone control object used by `tx_chain` and `rx_chain`: a filter object in a wrapper class, built with `filter_ctor`.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 2,
+      "out_degree": 2,
+      "callers": [
+        "rx_chain",
+        "tx_chain"
+      ],
+      "callees": [
+        "filter_ctor",
+        "operator_new"
+      ]
+    },
+    "filter_load_iir_from_copy": {
+      "ea": "0x11800AAC",
+      "orig_name": "sub_11800AAC",
+      "description": "Copies a 12-byte descriptor to the stack and passes the copy to `filter_load_iir`; out-of-line method of the tone control class.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "filter_load_iir"
+      ]
+    },
+    "tone_eq_design_12k": {
+      "ea": "0x11800AEC",
+      "orig_name": "sub_11800AEC",
+      "description": "Loads the 12 kHz tone control (transmit chain, and receive audio through `sub_1180D994`): one of 11 bass and one of 11 treble biquads calculated for 12 kHz, index above 10 treated as flat (5).",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 2,
+      "out_degree": 2,
+      "callers": [
+        "rx_audio_eq",
+        "tx_tone_eq"
+      ],
+      "callees": [
+        "filter_load_iir",
+        "operator_new_array"
+      ]
+    },
+    "tx_tone_eq": {
+      "ea": "0x11800C0C",
+      "orig_name": "sub_11800C0C",
+      "description": "Applies transmit bass/treble to one sample; reloads the filter when the TX nibbles of command 0x40 change and clears the state of the second biquad if its older stored value (offset 8) is above +100.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "tx_chain"
+      ],
+      "callees": [
+        "filter_process",
+        "tone_eq_design_12k"
+      ]
+    },
+    "tx_alc": {
+      "ea": "0x11800CB8",
+      "orig_name": "sub_11800CB8",
+      "description": "Level control for speech: peak envelope with attack 0.2 and release 0.0003, gain regulated towards 0.034 within 0.034..1, output gain 2.487; stand-alone copy.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cw_modulator": {
+      "ea": "0x11800DC8",
+      "orig_name": "sub_11800DC8",
+      "description": "CW modulator: moves the envelope linearly towards −1 (key flag set) or 0 (cleared), with a separate step table for each direction, multiplies with the 12 kHz carrier and the drive level, and reports a non-zero envelope in status byte1 bit 7.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "cw_modulator_key_down_part"
+      ]
+    },
+    "cw_modulator_key_down_part": {
+      "ea": "0x11800EEE",
+      "orig_name": "sub_11800EEE",
+      "description": "Not a separate function: the loop of `cw_modulator` for the pressed key (envelope towards −1 = full level) and the common end.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "cw_modulator"
+      ],
+      "callees": []
+    },
+    "osc_start_continuous": {
+      "ea": "0x11800F9C",
+      "orig_name": "sub_11800F9C",
+      "description": "Sets an oscillator to a frequency without time limit and starts the attack ramp; a frequency near zero starts the release ramp instead.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "osc_ctor": {
+      "ea": "0x11800FF8",
+      "orig_name": "sub_11800FF8",
+      "description": "Constructs a 24-byte tone oscillator (allocating 24 bytes if null) from a cycles-per-sample frequency: phase 0, duration step 0, duration counter −1; when |freq| ≥ 1e-6 sets full-level envelope (−1) and attack step −0.1, otherwise sets release step +0.1 (leaving the envelope field untouched).",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "operator_new"
+      ]
+    },
+    "osc_next": {
+      "ea": "0x11801098",
+      "orig_name": "sub_11801098",
+      "description": "Returns the next sample of a tone: advances duration, envelope (0 silent to −1 full level, ±0.1 steps) and phase, returning sin(2π·phase) × envelope, and zeroes frequency, phase, envelope and step once envelope reaches 0; also used for the RTTY tones.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 2,
+      "out_degree": 1,
+      "callers": [
+        "rtty_modulator",
+        "sidetone_and_beep"
+      ],
+      "callees": [
+        "sinf"
+      ]
+    },
+    "rtty_modulator": {
+      "ea": "0x118011E4",
+      "orig_name": "sub_118011E4",
+      "description": "RTTY modulator: oscillator near 12 kHz switched between mark and space frequency by flag 15, output with drive level; also produces the monitor tone and the recorder signal.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 3,
+      "callers": [],
+      "callees": [
+        "float_div",
+        "osc_next",
+        "static_dtor_register"
+      ]
+    },
+    "am_modulator": {
+      "ea": "0x11801494",
+      "orig_name": "sub_11801494",
+      "description": "AM modulator: high-pass and 5.2 kHz low-pass of the audio, (0.5 + 2.908·x) × carrier × drive, and a 12-biquad band-pass from 8.9 to 15.1 kHz.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 2,
+      "callers": [],
+      "callees": [
+        "filter_load_iir",
+        "filter_process"
+      ]
+    },
+    "fm_dv_modulator": {
+      "ea": "0x118016EC",
+      "orig_name": "sub_118016EC",
+      "description": "Frequency modulator for FM, wide data and DV: limits voice by its 64-sample peak and low-pass filters it, or takes the modulation signal from the DV DSP, then integrates to phase and outputs the sine; for DV it also sends the filtered mic audio to the DV DSP.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 4,
+      "callers": [],
+      "callees": [
+        "filter_load_iir",
+        "filter_process",
+        "float_div",
+        "sinf"
+      ]
+    },
+    "ssb_tx_filter_select": {
+      "ea": "0x11801B14",
+      "orig_name": "sub_11801B14",
+      "description": "Loads one of 16 transmit bandwidth filters and sets the carrier phases for USB or LSB; for the other sideband the signs of the odd coefficients are inverted.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "ssb_modulator"
+      ],
+      "callees": [
+        "filter_load_iir"
+      ]
+    },
+    "compressor_floor_lookup": {
+      "ea": "0x11801DC4",
+      "orig_name": "sub_11801DC4",
+      "description": "Returns the peak floor for the speech compressor from byte2 of command 0x40, limited to level 10.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "speech_compressor": {
+      "ea": "0x11801DEC",
+      "orig_name": "sub_11801DEC",
+      "description": "RF-type speech compressor on the 12 kHz SSB signal: finds the positive peak of the last 64 samples for every sample, limits it from below by the level setting, scales to constant peak, and writes 200·log10(gain) to the TX meter word.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "ssb_modulator"
+      ],
+      "callees": [
+        "float_div",
+        "log10f"
+      ]
+    },
+    "ssb_modulator": {
+      "ea": "0x11802094",
+      "orig_name": "sub_11802094",
+      "description": "SSB modulator for 4 samples at 48 kHz: mixes the audio with the carrier vector, one filter per phase, suppresses the 12 kHz carrier with a narrow notch, compresses, and selects the sideband with the 8-biquad transmit filter.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 6,
+      "callers": [],
+      "callees": [
+        "filter_ctor",
+        "filter_load_iir",
+        "filter_process",
+        "speech_compressor",
+        "ssb_tx_filter_select",
+        "vec_ctor_simple"
+      ]
+    },
+    "rtty_twin_peak_filter": {
+      "ea": "0x118023CC",
+      "orig_name": "sub_118023CC",
+      "description": "RTTY detector hook: normalises the level over 8 samples and adds two narrow band-pass filters at 2125 and 2295 Hz (mark and space, about 156 Hz wide each); with bit 7 of command 0x41 clear it only scales by 0.275.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 4,
+      "callers": [],
+      "callees": [
+        "filter_ctor",
+        "filter_load_iir",
+        "filter_process",
+        "float_div"
+      ]
+    },
+    "am_demod": {
+      "ea": "0x11802590",
+      "orig_name": "sub_11802590",
+      "description": "AM envelope detector: I and Q mixing, 9.6 kHz low-pass filters, magnitude × 0.9, 5.1 kHz low-pass, clamp to 0.2 while the AGC loop runs, DC removal at 160 Hz, output gain 1.634.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 4,
+      "callers": [],
+      "callees": [
+        "filter_ctor",
+        "filter_load_iir",
+        "filter_process",
+        "sqrtf"
+      ]
+    },
+    "null_demod": {
+      "ea": "0x11802890",
+      "orig_name": "sub_11802890",
+      "description": "Demodulator for mode 0x0F: returns 0 because the audio arrives already demodulated.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_load_fir": {
+      "ea": "0x11802894",
+      "orig_name": "sub_11802894",
+      "description": "Loads an FIR filter from an 8-byte `{float *coefficients, int16 count}` descriptor (ignored if null): one coefficient and one state word per tap, reallocating and clearing state only when the tap count grows, sets the FIR flag at +2 and clears the format field at +0x20.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 2,
+      "out_degree": 2,
+      "callers": [
+        "fm_demod",
+        "if_decimate"
+      ],
+      "callees": [
+        "operator_delete_array",
+        "operator_new_array"
+      ]
+    },
+    "subaudible_filter": {
+      "ea": "0x118029EC",
+      "orig_name": "sub_118029EC",
+      "description": "Filters the discriminator signal for the tone decoder: selects one of 7 filters by the CTCSS index of command 0x61 (filter 5 for DTCS), 3 biquads, output gain 6.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "fm_demod"
+      ],
+      "callees": [
+        "filter_load_iir",
+        "filter_process",
+        "vec_ctor_simple"
+      ]
+    },
+    "fm_demod": {
+      "ea": "0x11802B88",
+      "orig_name": "sub_11802B88",
+      "description": "FM and DV demodulator: quadrature FIR with atan2 and phase tracking for narrow modes, or a conjugate-product discriminator at 96 kHz output for mode 0x0D; delivers voice audio with de-emphasis, the raw discriminator signal for the DV DSP, the sub-audible signal and the squelch noise level; in DV mode takes audio from the DV DSP.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 7,
+      "callers": [],
+      "callees": [
+        "atan2f",
+        "filter_ctor",
+        "filter_load_fir",
+        "filter_load_iir",
+        "filter_process",
+        "float_div",
+        "subaudible_filter"
+      ]
+    },
+    "level_to_db": {
+      "ea": "0x11803EF0",
+      "orig_name": "sub_11803EF0",
+      "description": "Converts a mean power to a level as 10.6·log10(x), with a guard for tiny values; the state machine contains inlined copies.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "log10f"
+      ]
+    },
+    "manual_notch_design": {
+      "ea": "0x11803F30",
+      "orig_name": "sub_11803F30",
+      "description": "Calculates the three notch biquads for command 0x25: evaluates cubic polynomials in the notch position from one of three width tables, sets the gain and loads the filter.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 3,
+      "out_degree": 1,
+      "callers": [
+        "cmd_25_notch",
+        "sinad_set_state",
+        "sinad_state_machine"
+      ],
+      "callees": [
+        "filter_load_iir"
+      ]
+    },
+    "sinad_set_state": {
+      "ea": "0x11804748",
+      "orig_name": "sub_11804748",
+      "description": "Changes the state of the sensitivity test and clears its counters; state 6 restores the saved detector hook, notch, flags 6 and 7 and, after a failure, the IF gain.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 4,
+      "out_degree": 1,
+      "callers": [
+        "cmd_6B_sensitivity_test",
+        "isr_host_link",
+        "sinad_start",
+        "sinad_state_machine"
+      ],
+      "callees": [
+        "manual_notch_design"
+      ]
+    },
+    "sinad_state_machine": {
+      "ea": "0x11804824",
+      "orig_name": "sub_11804824",
+      "description": "Runs the factory receive-gain SINAD test (driven by Main CPU `adj_step_rx_gain` 0xFFF03E32) on each audio sample: averages the squared signal with and without notch, converts to dB, searches the notch position (7 steps, centre of the range within 1 dB of the minimum) and then the IF gain (coarse, then fine) that gives the target ratio, and writes result or error to the 0x80 status word.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "sinad_audio_hook"
+      ],
+      "callees": [
+        "log10f",
+        "manual_notch_design",
+        "sinad_set_state"
+      ]
+    },
+    "sinad_audio_hook": {
+      "ea": "0x11804F34",
+      "orig_name": "sub_11804F34",
+      "description": "Detector hook used during the test: scales the sample by 0.25 like the normal pass-through and feeds it to `sinad_state_machine`.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "sinad_state_machine"
+      ]
+    },
+    "demod_none": {
+      "ea": "0x11804F70",
+      "orig_name": "sub_11804F70",
+      "description": "Start value of the demodulator pointer before the first mode command; returns silence.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "fifo_dtor": {
+      "ea": "0x11804F74",
+      "orig_name": "sub_11804F74",
+      "description": "Destructor of the FIFO object: frees the object only when the delete flag is set, the storage is static.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "operator_delete"
+      ]
+    },
+    "demod_mute_countdown": {
+      "ea": "0x11804FA4",
+      "orig_name": "sub_11804FA4",
+      "description": "Temporary demodulator after a mode change: returns 0 for 60 ticks (5 ms) and then replaces the active pointer with the new demodulator.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "modulator_none": {
+      "ea": "0x11804FCC",
+      "orig_name": "sub_11804FCC",
+      "description": "Empty initial modulator, active until the first mode command.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_erase_block_n": {
+      "ea": "0x11804FD0",
+      "orig_name": "sub_11804FD0",
+      "description": "Erases the 64 KB flash block with the given number; unused stand-alone copy of the loop body in `fw_update_begin`.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "flash_erase_64k"
+      ]
+    },
+    "fw_update_begin": {
+      "ea": "0x11804FE4",
+      "orig_name": "sub_11804FE4",
+      "description": "If input GP7[8] is high: pulls GP7[6] low (busy), erases the staging blocks 0x20000-0x3FFFF, clears the update-finished flag (0x1182D6BA), stops audio processing and raises GP7[6] again.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "cmd_E1_update_begin"
+      ],
+      "callees": [
+        "cmd_E0_version",
+        "flash_erase_64k"
+      ]
+    },
+    "cmd_E1_update_begin": {
+      "ea": "0x11805088",
+      "orig_name": "sub_11805088",
+      "description": "Stores the update request and calls `fw_update_begin`; the host sees the end of the erase only on the busy/ready pin GP7[6].",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "fw_update_begin"
+      ]
+    },
+    "cmd_E0_version": {
+      "ea": "0x118050B8",
+      "orig_name": "sub_118050B8",
+      "description": "Puts the version string `3060` or `1030` (selected by bit 0) into the 0xF0 status word (first three characters as ASCII in bytes 2..0, fourth as a hex nibble in the low nibble of byte 3) and increments its sequence number so that it is sent.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "fw_update_begin"
+      ],
+      "callees": []
+    },
+    "fw_update_commit": {
+      "ea": "0x11805200",
+      "orig_name": "sub_11805200",
+      "description": "Installs the new firmware: for each of the two 64 KB blocks erases the boot area and copies 256 pages from the staging area.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 1,
+      "out_degree": 4,
+      "callers": [
+        "fw_update_write_byte"
+      ],
+      "callees": [
+        "flash_erase_64k",
+        "flash_program",
+        "flash_read",
+        "fw_update_write_byte"
+      ]
+    },
+    "fw_update_write_byte": {
+      "ea": "0x118052B0",
+      "orig_name": "sub_118052B0",
+      "description": "While 0x1182D6BA is 0, puts one received byte in the page buffer; at offset 0xFF pulls GP7[6] low, programs the page into the staging area, and if bit 27 is set marks 0x1182D6BA = 0xFF, calls `fw_update_commit` and restarts audio; raises GP7[6] on exit.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 2,
+      "out_degree": 2,
+      "callers": [
+        "cmd_A0_update_data",
+        "fw_update_commit"
+      ],
+      "callees": [
+        "flash_program",
+        "fw_update_commit"
+      ]
+    },
+    "cmd_A0_update_data": {
+      "ea": "0x1180538C",
+      "orig_name": "sub_1180538C",
+      "description": "Entry for the sixteen codes 0xA0-0xAF: stores the word and passes it to `fw_update_write_byte`.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "fw_update_write_byte"
+      ]
+    },
+    "cmd_81_store": {
+      "ea": "0x118053C0",
+      "orig_name": "sub_118053C0",
+      "description": "Counterpart for code 0x81: only updates 0x11816064 and its previous copy, without any effect on processing.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_80_store": {
+      "ea": "0x118053E8",
+      "orig_name": "sub_118053E8",
+      "description": "Writes the word to 0x11816060 and nothing else; no reader was found.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "sinad_start": {
+      "ea": "0x1180540C",
+      "orig_name": "sub_1180540C",
+      "description": "Starts the sensitivity test: saves hook, notch word, flags 6 and 7 and IF gain once, computes the target ratio (n·0.5 + 17.3 dB, +0.5 if command 0x20 bit 23 is set), sets the sample count at +0x14 to 2400, marks status 0x80 busy, forces AGC and fast AGC on (bits 7 and 8), sets IF gain 0x40, enters state 1 and hooks `sinad_audio_hook`.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "cmd_6B_sensitivity_test"
+      ],
+      "callees": [
+        "sinad_set_state"
+      ]
+    },
+    "cmd_6B_sensitivity_test": {
+      "ea": "0x11805544",
+      "orig_name": "sub_11805544",
+      "description": "Bit 1 set starts the SINAD measurement with the target from bits 2-7; bit 1 clear aborts it through state 6.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 2,
+      "callers": [],
+      "callees": [
+        "sinad_set_state",
+        "sinad_start"
+      ]
+    },
+    "dtmf_set_tones": {
+      "ea": "0x118055A8",
+      "orig_name": "sub_118055A8",
+      "description": "Selects the two DTMF phase steps for the digit in the stored word 0x62 (0x11816058); the enable bit b4 is not tested and nothing is zeroed here; duplicate of the code in the command handler.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_62_dtmf": {
+      "ea": "0x118056D0",
+      "orig_name": "sub_118056D0",
+      "description": "Stores the DTMF word and selects the row and column frequencies for the digit.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "ctcss_set_step": {
+      "ea": "0x11805808",
+      "orig_name": "sub_11805808",
+      "description": "Reads the phase step for the CTCSS index (0..51) of command 0x61 into 0x1182D8D4; stand-alone copy.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "dtcs_encode": {
+      "ea": "0x11805840",
+      "orig_name": "sub_11805840",
+      "description": "Forms the 23-bit DTCS word: 9-bit code with the fixed marker 0x800, 11 parity bits of the Golay code with polynomial 0xC75, and optional inversion of all bits.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_61_ctcss_dtcs": {
+      "ea": "0x118058B0",
+      "orig_name": "sub_118058B0",
+      "description": "Sets the CTCSS phase step from the 52-entry tone table (67.0 to 254.1 Hz, last entry 1750 Hz) and builds the 23-bit DTCS Golay code word with the requested polarity.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_4F_rx_hpf_lpf": {
+      "ea": "0x11805980",
+      "orig_name": "sub_11805980",
+      "description": "Saves the high-pass and low-pass indices of the set items \"RX HPF/LPF\", used by `rx_audio_eq` when flag 3 of command 0x01 is set.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_4E_autotune_pitch": {
+      "ea": "0x118059A8",
+      "orig_name": "sub_118059A8",
+      "description": "Sets the target pitch that `cw_tuning_error` subtracts from the measured beat note; storage only.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_4D_monitor": {
+      "ea": "0x118059CC",
+      "orig_name": "sub_118059CC",
+      "description": "Remembers the transmit monitor level byte for the speaker mix.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "nr_level_apply": {
+      "ea": "0x118059F4",
+      "orig_name": "sub_118059F4",
+      "description": "Translates the 4-bit NR level (0x11816044) to the share of unprocessed signal (1 down to 0) and to the LMS step size (base step from 0x1182D76C, raised to 0.25 for levels 12-13 and 0.35 for 14-15); out-of-line copy of code inlined in `nr_anf_select` and `cmd_4C_nr_level`.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_4C_nr_level": {
+      "ea": "0x11805B2C",
+      "orig_name": "sub_11805B2C",
+      "description": "Stores the noise reduction level and applies it: mix between input and filtered signal, and adaptation rate, depending on the active NR/notch combination.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_4B_recorder": {
+      "ea": "0x11805C74",
+      "orig_name": "sub_11805C74",
+      "description": "Holds the recorder control word (sources, destination, play level) that `audio_frame_process` tests for each sample.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_4A_mic_acc_levels": {
+      "ea": "0x11805CA0",
+      "orig_name": "sub_11805CA0",
+      "description": "Files the mic gain and the ACC/USB input and output levels; `tx_chain` and `acc_usb_output` convert them when they change.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vox_params_apply": {
+      "ea": "0x11805CC8",
+      "orig_name": "sub_11805CC8",
+      "description": "Converts the stored VOX word (0x11816038): piecewise-linear VOX gain to on/off hysteresis thresholds (off = 0.9·on) and anti-VOX level to threshold, both with 0xFF override flags (0x1182D9F0/0x1182D9F1), and delay code 0..3 to a read index in the 2400-sample delay line; out-of-line copy of `cmd_49_vox` with no direct callers.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "remu"
+      ]
+    },
+    "cmd_49_vox": {
+      "ea": "0x11805E74",
+      "orig_name": "sub_11805E74",
+      "description": "Stores the VOX word and derives gain, anti-VOX threshold and the delay (0, 50, 100 or 200 ms) of the transmit audio delay line.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "remu"
+      ]
+    },
+    "voice_player_reset": {
+      "ea": "0x11806044",
+      "orig_name": "sub_11806044",
+      "description": "Stops playback: clears the remaining count and the ADPCM predictor and step index.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "voice_player_start": {
+      "ea": "0x11806070",
+      "orig_name": "sub_11806070",
+      "description": "Reads the 8-byte directory entry of a phrase and language from flash 0x40000 and sets start address, number of 4-bit samples and the first block request.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "cmd_48_voice"
+      ],
+      "callees": [
+        "flash_read"
+      ]
+    },
+    "cmd_48_voice": {
+      "ea": "0x11806148",
+      "orig_name": "sub_11806148",
+      "description": "Starts or stops a stored voice phrase: zeroes the player when phrase is 0; if remaining count is 0, updates the level on byte0 change, remaps language code 2 to 3, calls `voice_player_start` (phrases 1..189), and clears the abort flag.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "voice_player_start"
+      ]
+    },
+    "osc_start": {
+      "ea": "0x11806234",
+      "orig_name": "sub_11806234",
+      "description": "Starts an oscillator with a frequency and a duration step, so that the duration counter runs from −1 to 0 and then releases the tone.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_43_beep": {
+      "ea": "0x11806290",
+      "orig_name": "sub_11806290",
+      "description": "Starts or stops the beep oscillator: frequency byte2·10 Hz at 8 kHz sampling, duration from byte1 (0 means continuous), envelope step ±0.1; a frequency of 0 stops the tone with a fade.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "float_div"
+      ]
+    },
+    "level_set_u8_b": {
+      "ea": "0x11806374",
+      "orig_name": "sub_11806374",
+      "description": "Second instance of the byte-to-level conversion (n/255) for another level class; no separate caller, the code is inlined in command 0x42.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_42_volumes": {
+      "ea": "0x11806394",
+      "orig_name": "sub_11806394",
+      "description": "Stores the three volume bytes and converts sidetone and beep levels to 0..1 floats at once; the AF volume is smoothed in the audio frame.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_41_rtty_cw": {
+      "ea": "0x118063F0",
+      "orig_name": "sub_118063F0",
+      "description": "Saves the RTTY shift and mark selections, twin-peak switch and CW pitch in 0x11816028, read later by the modulators and sidetone.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_40_tone_compressor": {
+      "ea": "0x11806418",
+      "orig_name": "sub_11806418",
+      "description": "Records bass/treble settings for RX and TX plus the speech compressor level; the equalisers notice the new nibbles themselves.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_27_if_gain": {
+      "ea": "0x11806444",
+      "orig_name": "sub_11806444",
+      "description": "Keeps the IF gain word in 0x11816020; `agc_apply` picks up the change on its next run.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_25_notch": {
+      "ea": "0x1180646C",
+      "orig_name": "sub_1180646C",
+      "description": "Stores the manual notch position and width and redesigns the notch filter if the word changed.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "manual_notch_design"
+      ]
+    },
+    "nb_params_apply": {
+      "ea": "0x118064A0",
+      "orig_name": "sub_118064A0",
+      "description": "Recomputes threshold, averaging constant and 4-bit depth of the noise blanker from the stored command word 0x24, each only if its field changed; out-of-line copy of code in `cmd_24_noise_blanker`.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_24_noise_blanker": {
+      "ea": "0x11806558",
+      "orig_name": "sub_11806558",
+      "description": "Stores the noise blanker word and converts it: threshold 2 + (255 − level)·4/255, averaging constant from the table built at start-up, attenuation from 0x118229C8.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "rf_gain_agc_params": {
+      "ea": "0x11806628",
+      "orig_name": "sub_11806628",
+      "description": "Converts command 0x23: RF gain byte to the floors of both loops (x = (255−n)/256, digital 0.1x, analog 0.65(x − 0.21) clamped at 0), a scale 3200·10^((n−170)/170) with its reciprocal, and the release pair from the time constant table.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 3,
+      "out_degree": 2,
+      "callers": [
+        "cmd_22_mode",
+        "cmd_23_agc_rfgain",
+        "command_registers_init"
+      ],
+      "callees": [
+        "float_div",
+        "powf"
+      ]
+    },
+    "cmd_23_agc_rfgain": {
+      "ea": "0x11806760",
+      "orig_name": "sub_11806760",
+      "description": "Stores AGC time constant and RF gain and recomputes the derived AGC parameters.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "rf_gain_agc_params"
+      ]
+    },
+    "nr_reset_single": {
+      "ea": "0x11806790",
+      "orig_name": "sub_11806790",
+      "description": "Clears history, weights and delay line of the single LMS filter and sets mode 1 with the NR leakage.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "nr_reset_dual": {
+      "ea": "0x11806810",
+      "orig_name": "sub_11806810",
+      "description": "Clears all buffers of the two-stage LMS filter (notch followed by noise reduction) and sets mode 2.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "nr_anf_select": {
+      "ea": "0x118068CC",
+      "orig_name": "sub_118068CC",
+      "description": "Configures the adaptive filter from two flags (bit 0 noise reduction, bit 1 auto notch): clears histories and weights, sets step, leakage and delay for off, NR, notch or both, and applies the NR level.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "cmd_00_flags",
+        "cmd_22_mode"
+      ],
+      "callees": []
+    },
+    "demod_mute_start": {
+      "ea": "0x11806DB0",
+      "orig_name": "sub_11806DB0",
+      "description": "Installs `demod_mute_countdown` as active demodulator and loads its counter with 60; stand-alone copy of code in the mode command.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_22_mode": {
+      "ea": "0x11806DCC",
+      "orig_name": "sub_11806DCC",
+      "description": "Changes the operating mode: installs the receive demodulator behind a 60-tick (5 ms) mute, the detector hook (RTTY twin-peak or pass-through), AGC type and hang time (40 ms, none for CW), resets noise reduction for the mode, and installs the transmit modulator for byte2.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 2,
+      "callers": [],
+      "callees": [
+        "nr_anf_select",
+        "rf_gain_agc_params"
+      ]
+    },
+    "if_filter_design_fixed": {
+      "ea": "0x11807338",
+      "orig_name": "sub_11807338",
+      "description": "Designs the channel filter for command 0x21: for index 1-10 interpolates 50 to 500 Hz filters at the requested shift, from linear tables for shifts up to 350 and partly quadratic tables above; for index 11 and up loads one of three FM filters and sets the discriminator gain.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "cmd_21_fixed_filter"
+      ],
+      "callees": [
+        "divi",
+        "filter_load_iir"
+      ]
+    },
+    "cmd_21_fixed_filter": {
+      "ea": "0x11807F04",
+      "orig_name": "sub_11807F04",
+      "description": "Applies a fixed-bandwidth IF filter: stores the word, sets command 0x20 to 0xFFFFFFFF so it is reloaded next time, and on change calls the fixed filter designer (clearing filter state only when switching from 0x20 or changing sideband bit 9 or shape bit 10).",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "if_filter_design_fixed"
+      ]
+    },
+    "if_filter_design_twin_pbt": {
+      "ea": "0x11807F8C",
+      "orig_name": "sub_11807F8C",
+      "description": "Designs the channel filter for command 0x20 from two independent edges: evaluates polynomials for a lower and an upper edge cascade (b23 = 1: 6 + 6 quadratic biquads and 2 cubic centre biquads; b23 = 0: 7 + 7 quadratic, or 4 + 4 cubic for wide filters), computes the gain polynomial, mirrors the filter for the other sideband (not in the 4 + 4 form), mutes it when the edges cross, and loads it with cleared state.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "cmd_20_twin_pbt_filter"
+      ],
+      "callees": [
+        "filter_load_iir"
+      ]
+    },
+    "cmd_20_twin_pbt_filter": {
+      "ea": "0x118092F8",
+      "orig_name": "sub_118092F8",
+      "description": "Applies a new two-edge IF filter: stores the word, invalidates command 0x21 (0xFFFFFFFF), and on change calls the twin-PBT filter designer (clearing filter state only when switching from 0x21 or changing sideband bit 22 or shape bit 23).",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "if_filter_design_twin_pbt"
+      ]
+    },
+    "cmd_unused": {
+      "ea": "0x11809374",
+      "orig_name": "sub_11809374",
+      "description": "Empty handler in the table for all undefined command codes.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_01_flags2": {
+      "ea": "0x11809378",
+      "orig_name": "sub_11809378",
+      "description": "Stores the second flag word (receive blanking, CW tuning measurement, voice squelch, RX HPF/LPF, IF output).",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "cmd_00_flags": {
+      "ea": "0x118093A4",
+      "orig_name": "sub_118093A4",
+      "description": "Stores the main on/off flags; reconfigures the adaptive filter on the first call or when bits 12/13 (auto notch, noise reduction) change; when bit 9 is set, clears it, sets 0x1182D508 = 1, and starts the 48-tick (4 ms) IF blanking counter only if bit 5 (measurement mode) is clear.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "nr_anf_select"
+      ]
+    },
+    "osc_dtor": {
+      "ea": "0x11809470",
+      "orig_name": "sub_11809470",
+      "description": "Destructor of the oscillator class: frees the memory only if the delete flag is set.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "operator_delete"
+      ]
+    },
+    "detector_passthrough": {
+      "ea": "0x118094A4",
+      "orig_name": "sub_118094A4",
+      "description": "Default detector hook: returns the sample multiplied by 0.25.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "product_detector": {
+      "ea": "0x118094B4",
+      "orig_name": "sub_118094B4",
+      "description": "Demodulates SSB, CW and RTTY: scales by 0.7, clips at ±0.9 while the AGC is on, mixes four IF samples to audio with the fs/4 oscillator, low-pass, detector hook, high-pass; returns one 12 kHz sample.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 2,
+      "callers": [],
+      "callees": [
+        "filter_load_iir",
+        "filter_process"
+      ]
+    },
+    "tx_chain": {
+      "ea": "0x11809720",
+      "orig_name": "sub_11809720",
+      "description": "Whole transmit path of one frame: source selection and decimation, VOX, delay, mic gain, tone burst or DTMF, tone control, ALC, FM limiting with pre-emphasis, CTCSS/DTCS encoding, interpolation to 48 kHz, call of the selected modulator, conversion to 96 kHz, and the RF on/off envelope with its status bit.",
+      "confidence": "high",
+      "doc_file": "tx_chain.md",
+      "in_degree": 1,
+      "out_degree": 10,
+      "callers": [
+        "audio_frame_process"
+      ],
+      "callees": [
+        "filter_ctor",
+        "filter_load_iir",
+        "filter_process",
+        "float_div",
+        "powf",
+        "remu",
+        "sinf",
+        "sqrtf",
+        "tone_eq_ctor",
+        "tx_tone_eq"
+      ]
+    },
+    "voice_cache_prefetch": {
+      "ea": "0x1180B428",
+      "orig_name": "sub_1180B428",
+      "description": "When the wanted block address changed, reads the next 8 ADPCM bytes from the SPI flash into cache B; called once per frame.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "audio_frame_process"
+      ],
+      "callees": [
+        "flash_read"
+      ]
+    },
+    "if_channel_filter_clear": {
+      "ea": "0x1180B474",
+      "orig_name": "sub_1180B474",
+      "description": "Zeroes the state memory of the channel filter object at 0x11816F10.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_ctor_twice_wrapped": {
+      "ea": "0x1180B4B0",
+      "orig_name": "sub_1180B4B0",
+      "description": "Constructor of a class that contains just one filter; the compiler inlined two constructor levels, so the null test and allocation appear twice. Used for filter objects in `rx_chain`.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "operator_new"
+      ]
+    },
+    "tone_eq_design_96k": {
+      "ea": "0x1180B534",
+      "orig_name": "sub_1180B534",
+      "description": "Loads the receive tone control: picks one of 11 bass and one of 11 treble biquads calculated for 96 kHz; an index above 10 is treated as 5 (flat).",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "rx_tone_eq_external_audio"
+      ],
+      "callees": [
+        "filter_load_iir",
+        "operator_new_array"
+      ]
+    },
+    "rx_tone_eq_external_audio": {
+      "ea": "0x1180B664",
+      "orig_name": "sub_1180B664",
+      "description": "Tone control for the bypass mode 0x0F: reloads the 96 kHz bass and treble biquads when the RX nibbles of command 0x40 change, clears the second biquad state if its +8 word exceeds +100, and filters one input sample; `rx_chain` calls it for each of the 8 samples.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "filter_process",
+        "tone_eq_design_96k"
+      ]
+    },
+    "analog_agc_gain_compensation": {
+      "ea": "0x1180B718",
+      "orig_name": "sub_1180B718",
+      "description": "Delays the DAC value by 30 ticks, looks up the matching analog gain in the 13-point table with interpolation, and stores 10^value in 0x1182D514 for the digital AGC.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "analog_agc_control"
+      ],
+      "callees": [
+        "copy_words",
+        "powf"
+      ]
+    },
+    "analog_agc_control": {
+      "ea": "0x1180B804",
+      "orig_name": "sub_1180B804",
+      "description": "Computes the control voltage for the analog IF amplifier: wideband power detector with separate attack and release, integrator with threshold 0.008, RF gain floor, fixed value 0.2 in measurement mode (flag 5), and output 0.32 − 1.94·x smoothed into 8 DAC samples.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "analog_agc_gain_compensation",
+        "expf",
+        "float_div"
+      ]
+    },
+    "noise_blanker": {
+      "ea": "0x1180BBB0",
+      "orig_name": "sub_1180BBB0",
+      "description": "Blanks impulses in 8 samples: running average of the magnitude, comparison with average × threshold, and attenuation by the depth factor; passes the block through when flag 14 is off. Stand-alone copy of code inlined in `rx_chain`.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "noise_blanker_bypass_part"
+      ]
+    },
+    "noise_blanker_bypass_part": {
+      "ea": "0x1180BE56",
+      "orig_name": "sub_1180BE56",
+      "description": "Not a separate function: the copy loop of `noise_blanker` for the switched-off case.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "noise_blanker"
+      ],
+      "callees": []
+    },
+    "if_decimate": {
+      "ea": "0x1180BE6C",
+      "orig_name": "sub_1180BE6C",
+      "description": "Filters 8 samples at 96 kHz with a 26 kHz high-pass and keeps every second one, which places the 36 kHz IF at 12 kHz; uses a 4-biquad IIR, or a 27-tap linear-phase FIR in the wide-band FM mode 0x0D.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "filter_load_fir",
+        "filter_load_iir",
+        "filter_process"
+      ]
+    },
+    "manual_notch_filter": {
+      "ea": "0x1180C040",
+      "orig_name": "sub_1180C040",
+      "description": "Runs 4 samples through the notch filter when the manual notch is on and the automatic notch is off, otherwise copies them.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "filter_process"
+      ]
+    },
+    "if_channel_filter": {
+      "ea": "0x1180C0F8",
+      "orig_name": "sub_1180C0F8",
+      "description": "Runs 4 samples through the main channel filter, with input scaled by 0.1 and output by 10 to keep head room in the cascade.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "filter_process"
+      ]
+    },
+    "set_smeter": {
+      "ea": "0x1180C1B4",
+      "orig_name": "sub_1180C1B4",
+      "description": "Limits a value to 0..1023 and writes it to the S-meter field (bits 16-25) of the 0x10 and 0x80 status words; stand-alone copy.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "agc_gain_from_control": {
+      "ea": "0x1180C208",
+      "orig_name": "sub_1180C208",
+      "description": "Returns 10^(−30·x), the law that turns the digital AGC control value into a gain factor (used twice in the loop); stand-alone copy.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "powf"
+      ]
+    },
+    "digital_agc_loop": {
+      "ea": "0x1180C230",
+      "orig_name": "sub_1180C230",
+      "description": "Digital AGC: power detector over 4 samples, limited attack, hang counter, release with the selected constants (fast mode uses fixed 0.003/0.03), RF gain floor, S-meter update every 9 ticks; returns the new gain including the analog compensation.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "agc_apply"
+      ],
+      "callees": [
+        "powf"
+      ]
+    },
+    "agc_apply": {
+      "ea": "0x1180C6D8",
+      "orig_name": "sub_1180C6D8",
+      "description": "Multiplies 4 IF samples, delayed by 24 samples, with the AGC gain (interpolated over the block) times the IF gain of command 0x27 (output also × 0.945), while the undelayed product feeds the level detector; in measurement mode (flag 5) it outputs silence and drives the S-meter from a logarithmic detector. The Ghidra C mis-orders the pipelined loads and shows a squared gain; the corrected C is in `pseudocode_fixes/if_dsp/1180C6D8.c`.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 5,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "digital_agc_loop",
+        "filter_load_iir",
+        "filter_process",
+        "float_to_uint",
+        "log10f"
+      ]
+    },
+    "cw_tuning_error": {
+      "ea": "0x1180CAB4",
+      "orig_name": "sub_1180CAB4",
+      "description": "Only in CW: I/Q discriminator at 48 kHz, low-pass, conversion to Hz, subtraction of the pitch, and update of status word 0x70 with the error and a level-dependent valid bit.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 1,
+      "out_degree": 5,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "filter_ctor",
+        "filter_load_iir",
+        "filter_process",
+        "float_div",
+        "sqrtf"
+      ]
+    },
+    "voice_squelch_detector": {
+      "ea": "0x1180CF38",
+      "orig_name": "sub_1180CF38",
+      "description": "Voice squelch (VSC) detector (enabled by cmd 0x01 bit 2, reported in status word 0x00 byte 1 bit 5, `M03_if_dsp_link.md`): measures the zero-crossing rate of the audio above a small threshold, band-pass filters it at the syllable rate, and sets or clears the voice-detected status bit with a slow integrator.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "filter_load_iir",
+        "filter_process"
+      ]
+    },
+    "nr_anf_process": {
+      "ea": "0x1180D1D0",
+      "orig_name": "sub_1180D1D0",
+      "description": "One step of the leaky LMS predictor: delays the input, computes prediction and error, updates the weights with leakage, and returns prediction (NR), error (notch) or the result of both stages; out-of-line copy of code in `rx_chain`.",
+      "confidence": "high",
+      "doc_file": "demodulators_noise_reduction.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "remu"
+      ]
+    },
+    "rx_eq_object_ctor": {
+      "ea": "0x1180D844",
+      "orig_name": "sub_1180D844",
+      "description": "Constructs a filter-type member of the receive chain (`rx_chain`) by forwarding to `filter_ctor`, after allocating 40 bytes if needed.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "filter_ctor",
+        "operator_new"
+      ]
+    },
+    "rx_hpf_lpf_design": {
+      "ea": "0x1180D86C",
+      "orig_name": "sub_1180D86C",
+      "description": "Loads the RX HPF/LPF: one high-pass biquad (0x11820CD0, gains 0x11821F18, double zero at 0 Hz) and one low-pass biquad (0x11820E60, gains 0x11821F80, double zero at 6 kHz) from tables of 25 steps of 100 Hz; index 0 or above 24 is through.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "rx_audio_eq"
+      ],
+      "callees": [
+        "filter_load_iir",
+        "operator_new_array"
+      ]
+    },
+    "rx_audio_eq": {
+      "ea": "0x1180D994",
+      "orig_name": "sub_1180D994",
+      "description": "Applies receive bass and treble to one 12 kHz audio sample; redesigns the two biquads when the RX nibbles of command 0x40 change (clearing the second biquad state if its +8 word exceeds +100), or uses a separate filter object (+0x28) loaded with the high-pass and low-pass of command 0x4F when selected by flag 3 of command 0x01.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "rx_chain"
+      ],
+      "callees": [
+        "filter_process",
+        "rx_hpf_lpf_design",
+        "tone_eq_design_12k"
+      ]
+    },
+    "rx_chain": {
+      "ea": "0x1180DAC0",
+      "orig_name": "sub_1180DAC0",
+      "description": "Complete receive processing of one frame: scales 8 input samples, fades in after switching, updates the AGC DAC, then noise blanker, decimation, notch, channel filter, AGC, CW tuning, demodulator, voice squelch, NR or auto notch and tone control; mode 0x0F bypasses all IF stages.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 15,
+      "callers": [
+        "audio_frame_process"
+      ],
+      "callees": [
+        "agc_apply",
+        "analog_agc_control",
+        "cw_tuning_error",
+        "filter_ctor_twice_wrapped",
+        "filter_load_iir",
+        "filter_process",
+        "if_channel_filter",
+        "if_decimate",
+        "manual_notch_filter",
+        "remu",
+        "rx_audio_eq",
+        "rx_eq_object_ctor",
+        "rx_tone_eq_external_audio",
+        "tone_eq_ctor",
+        "voice_squelch_detector"
+      ]
+    },
+    "acc_usb_output": {
+      "ea": "0x1180E8B0",
+      "orig_name": "sub_1180E8B0",
+      "description": "Makes the ACC/USB output: receive audio, transmit monitor or, with flag 4 of command 0x01, the 12 kHz IF (silence in transmit); low-pass 5.4 kHz (AF) or 21 kHz (IF), level curve 10^(0.02n−2) up to 100 and 10^(0.01n−1) up to 200, then clip.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 5,
+      "callers": [
+        "audio_frame_process"
+      ],
+      "callees": [
+        "acc_usb_output_part",
+        "filter_ctor",
+        "filter_load_iir",
+        "filter_process",
+        "powf"
+      ]
+    },
+    "acc_usb_output_part": {
+      "ea": "0x1180EC40",
+      "orig_name": "sub_1180EC40",
+      "description": "Not a separate function: the branch of `acc_usb_output` that sends the post-AGC IF signal instead of audio.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "acc_usb_output"
+      ],
+      "callees": [
+        "filter_process"
+      ]
+    },
+    "af_mute_fade": {
+      "ea": "0x1180ED60",
+      "orig_name": "sub_1180ED60",
+      "description": "Out-of-line copy of the squelch mute, one 96 kHz sample per call: delay of 60 calls (0.6 ms) and exponential rise when flag 10 is set, fast exponential decay to zero when it is cleared.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "osc_is_active": {
+      "ea": "0x1180EE3C",
+      "orig_name": "sub_1180EE3C",
+      "description": "Tells whether a tone oscillator still produces sound, by testing whether its frequency word (+0) is at least 1e-6 in magnitude; `osc_next` zeroes that word when the tone has faded out. The beep status bit uses an inlined copy.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "sidetone_and_beep": {
+      "ea": "0x1180EE70",
+      "orig_name": "sub_1180EE70",
+      "description": "Produces one 8 kHz sample of CW sidetone (pitch 300 + 5·n Hz, keyed by flag 21) plus beep, each with its level, and updates the \"beep sounding\" and \"sidetone active\" status bits.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "audio_frame_process"
+      ],
+      "callees": [
+        "float_div",
+        "osc_next",
+        "static_dtor_register"
+      ]
+    },
+    "voice_cache_select": {
+      "ea": "0x1180F1A4",
+      "orig_name": "sub_1180F1A4",
+      "description": "Makes cache B current when it holds the needed block, returns the wanted ADPCM byte (loaded into A4; omitted by Ghidra) and prefetches the next block when remaining > 14; requests the needed block and returns 0 if neither cache has it; out-of-line copy.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "ima_adpcm_decode": {
+      "ea": "0x1180F230",
+      "orig_name": "sub_1180F230",
+      "description": "Decodes one 4-bit IMA ADPCM code (returning 0 if the state pointer is null): difference ((2·(code&7)+1)·step + 1) >> 3 with sign, clamp to 16 bits, step index update within 0..88; out-of-line copy.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "voice_player_next_sample": {
+      "ea": "0x1180F2E0",
+      "orig_name": "sub_1180F2E0",
+      "description": "Returns the next voice sample at 8 kHz (0 while the signed byte offset is negative): promotes/queries the 8-byte cache, requests the next block when remaining > 14, takes low nibble on even remaining count or high nibble with byte advance on odd, decodes it and counts down; resets the ADPCM state when called with remaining 0; out-of-line copy.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "audio_frame_process": {
+      "ea": "0x1180F498",
+      "orig_name": "sub_1180F498",
+      "description": "Handles one 83 µs frame: voice prefetch, receive chain, ACC/USB output, mute fade, 8 kHz tones and voice, recorder playback and recording over I2C, speaker mix with volume and clipping, transmit chain, and conversion of the outputs for the DV DSP and the tone output.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 11,
+      "callers": [
+        "audio_dma_service"
+      ],
+      "callees": [
+        "acc_usb_output",
+        "audio_frame_process_part",
+        "filter_ctor",
+        "filter_load_iir",
+        "filter_process",
+        "float_div",
+        "remi",
+        "rx_chain",
+        "sidetone_and_beep",
+        "tx_chain",
+        "voice_cache_prefetch"
+      ]
+    },
+    "audio_frame_process_part": {
+      "ea": "0x11810788",
+      "orig_name": "sub_11810788",
+      "description": "Not a separate function: tail section of `audio_frame_process` that selects the +0x160 output, clips it at ±0.999 and converts it to integer: in transmit the result of `tx_chain`, else with flag 11 of command 0x00 the demodulated audio (+0x2EC), else in modes 0x0B-0x0D the tone signal (+0x2DC), else silence.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "audio_frame_process"
+      ],
+      "callees": [
+        "filter_process"
+      ]
+    },
+    "filter_set_bypass": {
+      "ea": "0x11810924",
+      "orig_name": "sub_11810924",
+      "description": "Turns a filter into a pass-through: zero sections and gain 1.0.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "set_word": {
+      "ea": "0x11810938",
+      "orig_name": "sub_11810938",
+      "description": "Stores its second argument at the address in the first; out-of-line setter of a one-word class, no caller found.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "level_set_u16": {
+      "ea": "0x11810940",
+      "orig_name": "sub_11810940",
+      "description": "Stores a 16-bit value divided by 65535 as level; unused variant with finer resolution.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "split_mantissa": {
+      "ea": "0x11810960",
+      "orig_name": "sub_11810960",
+      "description": "Halves the magnitude of a float until it is below 1 (at most 31 times), writes the reduced value back with its sign and returns the number of halvings; like `frexp` for values above 1. For magnitudes from 2^31 up and NaN it writes 0 and returns 0. No caller found.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_mirror_spectrum": {
+      "ea": "0x11810A30",
+      "orig_name": "sub_11810A30",
+      "description": "Inverts the sign of the z⁻¹ coefficients of every section (stride 20 bytes; two or one per section depending on the format field), which replaces z by −z and mirrors the frequency response around fs/4; no caller found.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_resize": {
+      "ea": "0x11810B28",
+      "orig_name": "sub_11810B28",
+      "description": "Changes the number of sections: reallocates the coefficient and state arrays when needed, fills them with zero and sets the gain to 0; no caller found.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 2,
+      "callers": [],
+      "callees": [
+        "operator_delete_array",
+        "operator_new_array"
+      ]
+    },
+    "fifo_pop": {
+      "ea": "0x11810C4C",
+      "orig_name": "sub_11810C4C",
+      "description": "Refreshes the FIFO flags, takes the oldest word out of the FIFO and advances the read count and wrapped read index; stand-alone copy of code in the main loop.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "poly_eval": {
+      "ea": "0x11810CC4",
+      "orig_name": "sub_11810CC4",
+      "description": "Evaluates a polynomial with the Horner scheme from a coefficient array; the filter designers contain inlined versions.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "read_emu_counter": {
+      "ea": "0x11810D00",
+      "orig_name": "sub_11810D00",
+      "description": "Reads the free-running 64-bit emulation counter in the PLL controller (EMUCNT0/1 at +0x1F0) as a time stamp; no caller found, so probably left from profiling.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_set_silent": {
+      "ea": "0x11810D2C",
+      "orig_name": "sub_11810D2C",
+      "description": "Reduces a filter to one section with gain 0 and five zero coefficients, so that its output is 0; the five words show the older 5-coefficient section format.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "isr_host_link": {
+      "ea": "0x11810D58",
+      "orig_name": "isr_INT7",
+      "description": "McASP1 interrupt: a received word is executed at once if it is a beep (0x43), otherwise queued in the FIFO (0x48 also aborts the running voice phrase); on a transmit event it chooses the next status word by priority (0x00, 0x70, 0xF0, 0x80, then meters 0x20 or 0x10) and puts it in 0x1182DAA4 for the EDMA.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "vec_INT7"
+      ],
+      "callees": [
+        "float_div",
+        "sinad_set_state"
+      ]
+    },
+    "audio_dma_service": {
+      "ea": "0x11811204",
+      "orig_name": "sub_11811204",
+      "description": "Clears the EDMA flags (0x66), and if audio is enabled splits the received block into the four input arrays of the frame, copies the six output arrays of the previous frame into the free transmit buffer, and runs `audio_frame_process`.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "dsp_main_loop"
+      ],
+      "callees": [
+        "audio_frame_process"
+      ]
+    },
+    "fifo_is_not_empty": {
+      "ea": "0x11811338",
+      "orig_name": "sub_11811338",
+      "description": "Refreshes the FIFO flags and returns the not-empty flag (+0x19).",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "dispatch_command": {
+      "ea": "0x11811384",
+      "orig_name": "sub_11811384",
+      "description": "Calls the handler from the 256-entry table at 0x11816898 selected by the top byte of a command word; the main loop uses an inlined copy.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "dsp_main_loop": {
+      "ea": "0x118113A8",
+      "orig_name": "dsp_main_loop",
+      "description": "Endless loop: services the ping or pong audio buffer when EDMA completion 1 or 2 is pending, then executes queued host commands; the newest filter (0x20/0x21) and notch (0x25) words are held back until the queue is empty.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "main"
+      ],
+      "callees": [
+        "audio_dma_service"
+      ]
+    },
+    "agc_init": {
+      "ea": "0x11811604",
+      "orig_name": "sub_11811604",
+      "description": "Sets start values of the AGC: release constants of index 2, hang counter 100, 0x1182D510 = 200, digital floor 0 and analog floor 0.84 (lowest RF gain) until the first command arrives.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": []
+    },
+    "fifo_is_not_full": {
+      "ea": "0x11811650",
+      "orig_name": "sub_11811650",
+      "description": "Refreshes the FIFO flags and returns the not-full flag (+0x18); nobody uses it, so overflow is not checked.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "clamp_symmetric": {
+      "ea": "0x118116A4",
+      "orig_name": "sub_118116A4",
+      "description": "Limits a float to ±limit; utility that is inlined at all output stages.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "filter_scale_state": {
+      "ea": "0x118116D4",
+      "orig_name": "sub_118116D4",
+      "description": "Multiplies all 2·n IIR state words of a filter by a float factor (ignoring the FIR flag), which changes the level of the stored signal without a restart; no caller found.",
+      "confidence": "high",
+      "doc_file": "filter_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "lerp": {
+      "ea": "0x11811738",
+      "orig_name": "sub_11811738",
+      "description": "Linear interpolation a + (b − a)·t; stand-alone copy of the arithmetic in the analog AGC curve.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "ima_adpcm_encode": {
+      "ea": "0x11811764",
+      "orig_name": "sub_11811764",
+      "description": "Compresses a 16-bit sample to an IMA ADPCM nibble with the same tables; no caller, left from a recorder function.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "pinit_ctor_0": {
+      "ea": "0x11811850",
+      "orig_name": "pinit_ctor_0",
+      "description": "Static constructor for the SSB transmit sideband filter object: sets its gain field (0x11819D0C) to 1.0.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "pinit_ctor_1": {
+      "ea": "0x1181186C",
+      "orig_name": "pinit_ctor_1",
+      "description": "Static constructor for the main IF channel filter at 0x11816F10: sets its gain (0x11816F14) to 1.0 and the initial gain in the filter descriptor (0x1181701C) from 0x1182D6EC.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "pinit_ctor_2": {
+      "ea": "0x11811894",
+      "orig_name": "pinit_ctor_2",
+      "description": "Static constructor that sets the gain of the four AM modulator filters (0x11819768, 0x11819790, 0x118197B8, 0x118197E0) to 1.0.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "pinit_ctor_3": {
+      "ea": "0x118118D0",
+      "orig_name": "pinit_ctor_3",
+      "description": "Static constructor for the two FM noise-squelch band-pass filters: writes 1.0 to the gains at 0x1181857C and 0x118185A4.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "sinad_ctor": {
+      "ea": "0x118118F4",
+      "orig_name": "sub_118118F4",
+      "description": "Allocates (36 bytes) or takes the sensitivity test object and clears target, accumulator, saved flag and state.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "operator_new"
+      ]
+    },
+    "pinit_ctor_4": {
+      "ea": "0x11811930",
+      "orig_name": "pinit_ctor_4",
+      "description": "Static constructor of the SINAD test object: clears its fields at 0x11816D40 and 0x11816D44, so the test starts in state 0 (idle).",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "pinit_ctor_5": {
+      "ea": "0x11811950",
+      "orig_name": "pinit_ctor_5",
+      "description": "Static constructor of the beep oscillator at 0x1181625C and its level objects, and registration of the oscillator destructor.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "static_dtor_register"
+      ]
+    },
+    "pinit_ctor_6": {
+      "ea": "0x118119E0",
+      "orig_name": "pinit_ctor_6",
+      "description": "Static constructor of the noise-reduction adaptive filter object: sets the initial constants 0.0319 (0x11818B10) and 0.0205 (0x11818B30).",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "fifo_ctor": {
+      "ea": "0x11811A0C",
+      "orig_name": "sub_11811A0C",
+      "description": "Constructs a word FIFO on given storage and capacity: clears counts and indices and derives the not-full and not-empty flags.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "operator_new"
+      ]
+    },
+    "pinit_ctor_7": {
+      "ea": "0x11811AC4",
+      "orig_name": "pinit_ctor_7",
+      "description": "Registers the destructor of the host command FIFO (0x11817AB8) in the static-destructor list.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "static_dtor_register"
+      ]
+    },
+    "pinit_ctor_8": {
+      "ea": "0x11811AE0",
+      "orig_name": "pinit_ctor_8",
+      "description": "Static constructor for the three receive front-end filters: gain 1.0 for the manual notch (0x11817AE0), the IIR decimator (0x11817B08) and the FIR decimator (0x11817B30).",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "_word_object_ctor_value": {
+      "ea": "0x11811B0C",
+      "orig_name": "sub_11811B0C",
+      "description": "Constructor of a one-word object with an initial value; allocates 4 bytes when called with a null pointer.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "operator_new"
+      ]
+    },
+    "voice_player_ctor": {
+      "ea": "0x11811B40",
+      "orig_name": "sub_11811B40",
+      "description": "Creates the 48-byte voice player object (allocating 48 bytes if null) and zeroes all of its fields (not playing, cache addresses and buffers 0, abort flag 0); does not touch the static ADPCM state.",
+      "confidence": "high",
+      "doc_file": "audio_frame_and_outputs.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": [
+        "operator_new"
+      ]
+    },
+    "nb_average_table_init": {
+      "ea": "0x11811BA8",
+      "orig_name": "sub_11811BA8",
+      "description": "Fills the 256-entry averaging table with 10^(−1 − n·0.01171875) at start-up.",
+      "confidence": "high",
+      "doc_file": "rx_if_agc_filters.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": [
+        "command_registers_init",
+        "powf"
+      ]
+    },
+    "command_registers_init": {
+      "ea": "0x11811C2C",
+      "orig_name": "sub_11811C2C",
+      "description": "Fills all command registers and their previous-value copies with defaults (tone controls flat 0x40005555, mode and filters invalid 0xFF), resets the status words and shadows, and computes the AGC parameters.",
+      "confidence": "high",
+      "doc_file": "host_command_link.md",
+      "in_degree": 2,
+      "out_degree": 1,
+      "callers": [
+        "dsp_init",
+        "nb_average_table_init"
+      ],
+      "callees": [
+        "rf_gain_agc_params"
+      ]
+    },
+    "dsp_init": {
+      "ea": "0x11811F60",
+      "orig_name": "dsp_init",
+      "description": "Start-up sequence after C initialisation: clears the audio frame, configures pins, PLL, power, GPIO, interrupts, SPI, I2C, EDMA and McASP, loads the command defaults, initialises AGC and noise blanker, creates the voice player and enables audio processing.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 15,
+      "callers": [
+        "main"
+      ],
+      "callees": [
+        "agc_init",
+        "command_registers_init",
+        "cpu_int_enable",
+        "edma_init",
+        "gpio_dir_init",
+        "i2c_init",
+        "intmux_init",
+        "mcasp_init",
+        "memset",
+        "nb_average_table_init",
+        "pinmux_init",
+        "pll_init",
+        "psc_enable_all",
+        "spi0_init",
+        "voice_player_ctor"
+      ]
+    },
+    "gpio_dir_init": {
+      "ea": "0x11812020",
+      "orig_name": "sub_11812020",
+      "description": "Writes the direction register of GPIO banks 6/7 (DIR67): GP6[8..15], GP7[0], GP7[5] and GP7[6] become outputs, GP7[8] stays input.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": []
+    },
+    "intmux_init": {
+      "ea": "0x11812060",
+      "orig_name": "sub_11812060",
+      "description": "Routes DSP event 0x3D (McASP1) to CPU interrupt 7 by writing INTMUX1 = 0x3D060504, and sets the matching enable bit.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": []
+    },
+    "cpu_int_enable": {
+      "ea": "0x118120AC",
+      "orig_name": "sub_118120AC",
+      "description": "Sets the global interrupt enable: ORs 3 and then 1 into the CPU control status register (CSR.GIE and PGIE); the C listing is empty because Ghidra drops control-register writes.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": []
+    },
+    "psc_enable_all": {
+      "ea": "0x118120D0",
+      "orig_name": "sub_118120D0",
+      "description": "Powers up the modules in use: PSC0 local modules 0, 1, 4, 0xB, 0xC and PSC1 modules 3 (GPIO), 7 (McASP0), 8 (McASP1), 0xB (I2C1) and 0x1A.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": [
+        "psc0_enable",
+        "psc1_enable"
+      ]
+    },
+    "psc0_enable": {
+      "ea": "0x11812148",
+      "orig_name": "sub_11812148",
+      "description": "Enables one module of power controller 0: sets MDCTL.NEXT = 3, triggers PTCMD for the domain, waits until PTSTAT clears and then waits until MDSTAT reports state 3 (enabled).",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "psc_enable_all"
+      ],
+      "callees": []
+    },
+    "psc1_enable": {
+      "ea": "0x11812238",
+      "orig_name": "sub_11812238",
+      "description": "Same power-up handshake as `psc0_enable`, but on the register block of power controller 1.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "psc_enable_all"
+      ],
+      "callees": []
+    },
+    "pll_init": {
+      "ea": "0x11812328",
+      "orig_name": "sub_11812328",
+      "description": "Sets the main PLL: bypass, PLLM = 0x1D (×30), POSTDIV /1, output dividers /2, /3, /4, /6, /8, GO command, release of the PLL reset, a lock wait of 2400 loop passes, and then leaves bypass; also sets clock-source bits in CFGCHIP3.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": []
+    },
+    "mcasp_init": {
+      "ea": "0x11812658",
+      "orig_name": "sub_11812658",
+      "description": "Configures both McASP ports: McASP0 as 2-slot 32-bit audio with internally generated clocks (AXR0/2/4 transmit, AXR3/5 receive), McASP1 as single-slot 32-bit host link with external clock and sync and RX/TX interrupts; then releases the resets in the required order.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": []
+    },
+    "edma_init": {
+      "ea": "0x11812F24",
+      "orig_name": "sub_11812F24",
+      "description": "Clears all audio and I2C buffers, sets up the five DMA channels with their linked parameter sets, enables the channels and clears the completion flags 1 and 2.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 9,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": [
+        "edma_channel_enable",
+        "edma_clear_int",
+        "edma_int_enable",
+        "edma_setup_i2c0_rx",
+        "edma_setup_i2c1_tx",
+        "edma_setup_mcasp0_rx",
+        "edma_setup_mcasp0_tx",
+        "edma_setup_mcasp1_tx",
+        "memset"
+      ]
+    },
+    "edma_setup_mcasp0_tx": {
+      "ea": "0x11813134",
+      "orig_name": "sub_11813134",
+      "description": "Builds the ping-pong parameter sets (1, 0x20, 0x21) for McASP0 transmit: source indices computed from the distance of the left and right slot buffers, constant destination data port, completion codes 3 and 4; does nothing if any pointer is null.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "edma_init"
+      ],
+      "callees": [
+        "edma_write_param"
+      ]
+    },
+    "edma_setup_mcasp0_rx": {
+      "ea": "0x118132B4",
+      "orig_name": "sub_118132B4",
+      "description": "Builds the ping-pong parameter sets (0, 0x22, 0x23) for McASP0 receive: constant source port, destination indices from the slot buffers, completion codes 1 and 2; does nothing if any pointer is null.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "edma_init"
+      ],
+      "callees": [
+        "edma_write_param"
+      ]
+    },
+    "edma_setup_mcasp1_tx": {
+      "ea": "0x11813448",
+      "orig_name": "sub_11813448",
+      "description": "Parameterized single-transfer setup (used for channel 3, link 0x24, TCC 6) that sends the 32-bit status word at 0x1182DAA4 to McASP1 on every request, linked to a copy of itself.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "edma_init"
+      ],
+      "callees": [
+        "edma_write_param"
+      ]
+    },
+    "edma_setup_i2c0_rx": {
+      "ea": "0x118134B0",
+      "orig_name": "sub_118134B0",
+      "description": "Sets the channel that stores bytes from the I2C0 receive register in the playback buffer, with a self-reload link set.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "edma_init"
+      ],
+      "callees": [
+        "edma_write_param"
+      ]
+    },
+    "edma_setup_i2c1_tx": {
+      "ea": "0x1181352C",
+      "orig_name": "sub_1181352C",
+      "description": "Sets the channel that feeds bytes from the record buffer to the I2C1 transmit register, with a self-reload link set.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "edma_init"
+      ],
+      "callees": [
+        "edma_write_param"
+      ]
+    },
+    "edma_write_param": {
+      "ea": "0x118135A4",
+      "orig_name": "sub_118135A4",
+      "description": "Writes one 32-byte EDMA3 parameter set (OPT, SRC, counts, DST, indices, link, CCNT) at 0x4000 + 32·n from a structure in memory.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 5,
+      "out_degree": 0,
+      "callers": [
+        "edma_setup_i2c0_rx",
+        "edma_setup_i2c1_tx",
+        "edma_setup_mcasp0_rx",
+        "edma_setup_mcasp0_tx",
+        "edma_setup_mcasp1_tx"
+      ],
+      "callees": []
+    },
+    "edma_copy_param": {
+      "ea": "0x118136B8",
+      "orig_name": "sub_118136B8",
+      "description": "Copies all 8 words of one EDMA3 parameter set to another entry verbatim; no caller found.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "edma_manual_trigger": {
+      "ea": "0x11813848",
+      "orig_name": "sub_11813848",
+      "description": "Starts a channel by software: sets its bit in the event set register ESR (0x1010); no caller found.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "edma_int_enable": {
+      "ea": "0x11813878",
+      "orig_name": "sub_11813878",
+      "description": "Enables the completion interrupt for one transfer code: bit in IESR (0x1060), then moves the code from shadow region 0 (0x340) to region 1 (0x348), the DSP's region, in the access enable registers.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "edma_init"
+      ],
+      "callees": []
+    },
+    "edma_region_disable": {
+      "ea": "0x118138FC",
+      "orig_name": "sub_118138FC",
+      "description": "Clears one bit of the access enable register of shadow region 0 (DRAE0, 0x340); no caller found.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "edma_clear_int": {
+      "ea": "0x11813938",
+      "orig_name": "sub_11813938",
+      "description": "Clears one pending completion flag by writing its bit to ICR (0x1070).",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "edma_init",
+        "edma_wait_done"
+      ],
+      "callees": []
+    },
+    "edma_get_pending": {
+      "ea": "0x11813968",
+      "orig_name": "sub_11813968",
+      "description": "Returns the interrupt pending register IPR (0x1068); the main loop contains an inlined copy.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "edma_channel_enable": {
+      "ea": "0x11813974",
+      "orig_name": "sub_11813974",
+      "description": "Prepares and enables one event-triggered channel: clears missed and secondary events (EMCR, SECR), selects the queue in DMAQNUM and sets the bit in EESR (0x1030).",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "edma_init"
+      ],
+      "callees": []
+    },
+    "edma_channel_disable": {
+      "ea": "0x11813A5C",
+      "orig_name": "sub_11813A5C",
+      "description": "Turns off event triggering of one channel through EECR (0x1028); no caller found.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "edma_wait_done": {
+      "ea": "0x11813A88",
+      "orig_name": "sub_11813A88",
+      "description": "Polls IPR until the given completion flag is set and then clears it; blocking helper without a caller in this image.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "edma_clear_int"
+      ]
+    },
+    "spi0_init": {
+      "ea": "0x11813AEC",
+      "orig_name": "sub_11813AEC",
+      "description": "Resets SPI0 and configures it as master for the serial flash: 8-bit data format, clock prescaler, clock phase, chip-select pin functions, then enables it.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": []
+    },
+    "spi0_transfer": {
+      "ea": "0x11813BA8",
+      "orig_name": "sub_11813BA8",
+      "description": "Exchanges a buffer byte by byte on SPI0 and stores the received bytes in place; chip select is held (CSHOLD) until the last index and then released.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 7,
+      "out_degree": 0,
+      "callers": [
+        "flash_chip_erase",
+        "flash_erase_4k",
+        "flash_erase_4k_signed",
+        "flash_erase_64k",
+        "flash_program",
+        "flash_read",
+        "flash_read_status"
+      ],
+      "callees": []
+    },
+    "flash_read_status": {
+      "ea": "0x11813CD4",
+      "orig_name": "sub_11813CD4",
+      "description": "Sends command 0x05 and returns the flash status byte; bit 0 is the write-in-progress flag that all write functions poll.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 5,
+      "out_degree": 1,
+      "callers": [
+        "flash_chip_erase",
+        "flash_erase_4k",
+        "flash_erase_4k_signed",
+        "flash_erase_64k",
+        "flash_program"
+      ],
+      "callees": [
+        "spi0_transfer"
+      ]
+    },
+    "flash_read": {
+      "ea": "0x11813D00",
+      "orig_name": "sub_11813D00",
+      "description": "Reads a block from the serial flash with command 0x03 and a 24-bit address, and copies the data after the 4 header bytes to the caller.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 3,
+      "out_degree": 1,
+      "callers": [
+        "fw_update_commit",
+        "voice_cache_prefetch",
+        "voice_player_start"
+      ],
+      "callees": [
+        "spi0_transfer"
+      ]
+    },
+    "flash_erase_4k": {
+      "ea": "0x11813DA8",
+      "orig_name": "sub_11813DA8",
+      "description": "Erases all 4 KB sectors (command 0x20, preceded by write enable) that cover an address range, polling the status after each; no caller found.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 2,
+      "callers": [],
+      "callees": [
+        "flash_read_status",
+        "spi0_transfer"
+      ]
+    },
+    "flash_program": {
+      "ea": "0x11813EA4",
+      "orig_name": "sub_11813EA4",
+      "description": "Programs a data block with command 0x02 in pages of at most 256 bytes, with write enable and a busy poll for each page.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 2,
+      "out_degree": 2,
+      "callers": [
+        "fw_update_commit",
+        "fw_update_write_byte"
+      ],
+      "callees": [
+        "flash_read_status",
+        "spi0_transfer"
+      ]
+    },
+    "flash_erase_4k_signed": {
+      "ea": "0x11813FCC",
+      "orig_name": "sub_11813FCC",
+      "description": "Second version of the 4 KB sector eraser that takes the length as a signed value; also without a caller.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 2,
+      "callers": [],
+      "callees": [
+        "flash_read_status",
+        "spi0_transfer"
+      ]
+    },
+    "flash_erase_64k": {
+      "ea": "0x118140C4",
+      "orig_name": "sub_118140C4",
+      "description": "Erases 64 KB blocks with command 0xD8 over the given range and waits for completion; used by the firmware update.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 3,
+      "out_degree": 3,
+      "callers": [
+        "flash_erase_block_n",
+        "fw_update_begin",
+        "fw_update_commit"
+      ],
+      "callees": [
+        "flash_read_status",
+        "i2c_init",
+        "spi0_transfer"
+      ]
+    },
+    "flash_chip_erase": {
+      "ea": "0x118141B0",
+      "orig_name": "sub_118141B0",
+      "description": "Erases the whole flash with command 0xC7 after a write enable; no caller found.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 2,
+      "callers": [],
+      "callees": [
+        "flash_read_status",
+        "spi0_transfer"
+      ]
+    },
+    "i2c_init": {
+      "ea": "0x118141F0",
+      "orig_name": "sub_118141F0",
+      "description": "Initialises I2C0 (ICPSC = 0) as DMA-driven slave receiver and I2C1 (ICPSC = 7) as DMA-driven slave transmitter, both at own address 0x55 with ICMDR = 0x6220.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "dsp_init",
+        "flash_erase_64k"
+      ],
+      "callees": []
+    },
+    "delay_loop": {
+      "ea": "0x118143B8",
+      "orig_name": "sub_118143B8",
+      "description": "Busy-wait that counts from 0 to the argument; no caller found (the PLL code has its own copy).",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "pinmux_init": {
+      "ea": "0x118143EC",
+      "orig_name": "sub_118143EC",
+      "description": "Unlocks the system configuration module with the two KICK keys (0x83E70B13, 0x95A4F1E0) and writes PINMUX0 to PINMUX19 for SPI0, I2C, McASP0/1 and GPIO.",
+      "confidence": "high",
+      "doc_file": "peripherals.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "dsp_init"
+      ],
+      "callees": []
+    },
+    "main": {
+      "ea": "0x118145E0",
+      "orig_name": "main",
+      "description": "Standard C entry: calls `dsp_init`, then `dsp_main_loop`; the boot path uses the identical body in `_args_main`, so this copy is not reached.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "_args_main"
+      ],
+      "callees": [
+        "dsp_init",
+        "dsp_main_loop"
+      ]
+    },
+    "free": {
+      "ea": "0x11814600",
+      "orig_name": "sub_11814600",
+      "description": "Heap release: finds the block header before the pointer, returns the block to the size-ordered free list and merges it with the free neighbour before and after it (using the list unlink and insert helpers).",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "operator_delete"
+      ],
+      "callees": [
+        "heap_list_insert",
+        "heap_list_unlink"
+      ]
+    },
+    "atan2f": {
+      "ea": "0x11814880",
+      "orig_name": "sub_11814880",
+      "description": "Four-quadrant arctangent: divides the smaller by the larger magnitude, jumps into the polynomial part of `atanf`, which corrects by ±π/2 or ±π from the signs; returns 0 for y = 0 even when x is negative; used by the FM and CW frequency discriminators.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 2,
+      "out_degree": 1,
+      "callers": [
+        "atanf",
+        "fm_demod"
+      ],
+      "callees": [
+        "atanf"
+      ]
+    },
+    "atanf": {
+      "ea": "0x11814934",
+      "orig_name": "sub_11814934",
+      "description": "Single-precision arctangent: replaces x by its reciprocal when |x| > 1.05, evaluates an odd polynomial of degree 17, and returns ±π/2 for very large arguments.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "atan2f"
+      ],
+      "callees": [
+        "atan2f"
+      ]
+    },
+    "vec_ctor": {
+      "ea": "0x11814A60",
+      "orig_name": "sub_11814A60",
+      "description": "C++ array-construction helper: optionally allocates the array, stores the element-count cookie and fills the memory with zeros, then calls the element constructor through a pointer for each element at the given stride; with a source array it passes the matching source element (copy construction).",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "vec_ctor_simple"
+      ],
+      "callees": [
+        "bzero",
+        "operator_new_array",
+        "vec_ctor_epilogue_part"
+      ]
+    },
+    "vec_ctor_loop_part": {
+      "ea": "0x11814B6E",
+      "orig_name": "sub_11814B6E",
+      "description": "Not a separate function: the element loop in the middle of `vec_ctor` (0x11814A60), split off by the disassembler.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_ctor_epilogue_part": {
+      "ea": "0x11814BE8",
+      "orig_name": "sub_11814BE8",
+      "description": "Not a separate function: the register-restore and return tail of `vec_ctor` (0x11814A60).",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "vec_ctor"
+      ],
+      "callees": []
+    },
+    "malloc": {
+      "ea": "0x11814C20",
+      "orig_name": "sub_11814C20",
+      "description": "Allocates heap memory from the free list, which starts as one block of 0x3FF8 bytes (`__sysmem` 0x11826F50, header written by `.cinit`): rounds the size up to 8 bytes, takes the first free block that is large enough and splits off the rest; returns 0 when none fits.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "operator_new"
+      ],
+      "callees": [
+        "heap_list_insert",
+        "heap_list_unlink"
+      ]
+    },
+    "exp2f": {
+      "ea": "0x11814DC0",
+      "orig_name": "sub_11814DC0",
+      "description": "2^x: multiplies the argument by ln 2 and passes it to `expf`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "expf"
+      ]
+    },
+    "exp10f": {
+      "ea": "0x11814DF0",
+      "orig_name": "sub_11814DF0",
+      "description": "10^x: multiplies the argument by ln 10 and passes it to `expf`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "expf"
+      ]
+    },
+    "expf": {
+      "ea": "0x11814E20",
+      "orig_name": "sub_11814E20",
+      "description": "e^x in single precision: splits the argument into steps of ln2/16, takes 2^(n/16) from a small table at 0x1182DAC0, corrects with a cubic polynomial, and clamps to the largest float above 88.72.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 4,
+      "out_degree": 0,
+      "callers": [
+        "analog_agc_control",
+        "exp10f",
+        "exp2f",
+        "powf"
+      ],
+      "callees": []
+    },
+    "log2f": {
+      "ea": "0x11814F60",
+      "orig_name": "sub_11814F60",
+      "description": "Base-2 logarithm: calls the shared logarithm kernel at 0x11814FA0 with the scale for base 2.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "logf_scaled"
+      ]
+    },
+    "log10f": {
+      "ea": "0x11814F80",
+      "orig_name": "sub_11814F80",
+      "description": "Base-10 logarithm through the same kernel with the scale 1/ln 10; used by the S-meter, the compression meter and the SINAD test.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 4,
+      "out_degree": 1,
+      "callers": [
+        "agc_apply",
+        "level_to_db",
+        "sinad_state_machine",
+        "speech_compressor"
+      ],
+      "callees": [
+        "logf_scaled"
+      ]
+    },
+    "logf_scaled": {
+      "ea": "0x11814FA0",
+      "orig_name": "sub_11814FA0",
+      "description": "Logarithm kernel: reduces the mantissa with a 3-bit reciprocal and the matching logarithm from a table at 0x1182DB20, adds a polynomial and the exponent times ln 2, then applies the caller's scale; zero and negative input give the most negative float.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "log10f",
+        "log2f",
+        "powf"
+      ],
+      "callees": []
+    },
+    "powf": {
+      "ea": "0x11815100",
+      "orig_name": "sub_11815100",
+      "description": "x^y in single precision by exp(y·log x) with the special cases for zero, negative base and overflow; used for level curves of the form 10^(a·n+b).",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 7,
+      "out_degree": 2,
+      "callers": [
+        "acc_usb_output",
+        "agc_gain_from_control",
+        "analog_agc_gain_compensation",
+        "digital_agc_loop",
+        "nb_average_table_init",
+        "rf_gain_agc_params",
+        "tx_chain"
+      ],
+      "callees": [
+        "expf",
+        "logf_scaled"
+      ]
+    },
+    "cosf": {
+      "ea": "0x11815260",
+      "orig_name": "sub_11815260",
+      "description": "Adds π/2 to the argument and falls through into `sinf`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "sinf": {
+      "ea": "0x11815274",
+      "orig_name": "sub_11815274",
+      "description": "Sine in single precision: reduces the argument by multiples of π and evaluates an odd polynomial of degree 9; generates every tone in the DSP.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "fm_dv_modulator",
+        "osc_next",
+        "tx_chain"
+      ],
+      "callees": []
+    },
+    "run_static_dtors": {
+      "ea": "0x11815380",
+      "orig_name": "sub_11815380",
+      "description": "Walks the linked list built by `static_dtor_register` and calls each registered destructor with its object; belongs to program exit.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "_auto_init"
+      ]
+    },
+    "_auto_init": {
+      "ea": "0x11815480",
+      "orig_name": "_auto_init",
+      "description": "Copies all 431 `.cinit` records to their destination addresses, then calls the nine constructor pointers in `.pinit`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 2,
+      "out_degree": 1,
+      "callers": [
+        "_c_int00",
+        "run_static_dtors"
+      ],
+      "callees": [
+        "memcpy"
+      ]
+    },
+    "divi": {
+      "ea": "0x11815560",
+      "orig_name": "sub_11815560",
+      "description": "Signed 32-bit integer division (TI `_divi`) with the conditional-subtract instruction SUBC.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "if_filter_design_fixed"
+      ],
+      "callees": []
+    },
+    "divi_tail": {
+      "ea": "0x118155FC",
+      "orig_name": "sub_118155FC",
+      "description": "Not a separate function: the last part of the signed division at 0x11815560 (result selection and sign correction).",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "exit": {
+      "ea": "0x11815640",
+      "orig_name": "exit",
+      "description": "C library exit: runs the registered exit handlers and static destructors through hook pointers and then `abort`; the firmware main loop never returns, so it is unused.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "_c_int00"
+      ],
+      "callees": [
+        "abort"
+      ]
+    },
+    "memset": {
+      "ea": "0x11815720",
+      "orig_name": "sub_11815720",
+      "description": "Fills a memory block with a byte value, aligned to doublewords where possible; `dsp_init` uses it to clear the 800-byte audio frame structure.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "bzero",
+        "dsp_init",
+        "edma_init"
+      ],
+      "callees": []
+    },
+    "remi": {
+      "ea": "0x11815800",
+      "orig_name": "sub_11815800",
+      "description": "Signed 32-bit remainder (TI `_remi`); used for the ring counters modulo 12 and 80 in the audio frame.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "audio_frame_process"
+      ],
+      "callees": []
+    },
+    "remi_tail": {
+      "ea": "0x11815878",
+      "orig_name": "sub_11815878",
+      "description": "Not a separate function: the closing part of the signed remainder at 0x11815800.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "operator_new": {
+      "ea": "0x118158C0",
+      "orig_name": "sub_118158C0",
+      "description": "C++ `operator new`: calls `malloc` (at least one byte) and, on failure, calls the installed new-handler and tries again; without an installed handler it calls the empty default 0x11815F00 and returns 0.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 11,
+      "out_degree": 1,
+      "callers": [
+        "_word_object_ctor_value",
+        "_word_object_ctor_zero",
+        "fifo_ctor",
+        "filter_ctor",
+        "filter_ctor_twice_wrapped",
+        "operator_new_array",
+        "osc_ctor",
+        "rx_eq_object_ctor",
+        "sinad_ctor",
+        "tone_eq_ctor",
+        "voice_player_ctor"
+      ],
+      "callees": [
+        "malloc"
+      ]
+    },
+    "remu": {
+      "ea": "0x11815960",
+      "orig_name": "sub_11815960",
+      "description": "Unsigned 32-bit remainder (TI `_remu`); used by the noise reducer and delay lines to wrap indices.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 6,
+      "out_degree": 0,
+      "callers": [
+        "cmd_49_vox",
+        "nr_anf_process",
+        "rx_chain",
+        "tx_chain",
+        "vox_delay_line",
+        "vox_params_apply"
+      ],
+      "callees": []
+    },
+    "remu_tail": {
+      "ea": "0x118159D4",
+      "orig_name": "sub_118159D4",
+      "description": "Not a separate function: the end of the unsigned remainder at 0x11815960.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "memcpy": {
+      "ea": "0x11815A00",
+      "orig_name": "memcpy",
+      "description": "Copies a byte count between non-overlapping buffers, with unaligned doubleword loads and stores for the bulk.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "_auto_init"
+      ],
+      "callees": []
+    },
+    "heap_list_insert": {
+      "ea": "0x11815AA0",
+      "orig_name": "sub_11815AA0",
+      "description": "Inserts a free block into the heap's free list at the position given by its size.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "free",
+        "malloc"
+      ],
+      "callees": []
+    },
+    "heap_list_unlink": {
+      "ea": "0x11815B40",
+      "orig_name": "sub_11815B40",
+      "description": "Searches the heap's free list for a given block and removes it, used when a block is allocated or merged.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "free",
+        "malloc"
+      ],
+      "callees": []
+    },
+    "sqrtf": {
+      "ea": "0x11815BE0",
+      "orig_name": "sub_11815BE0",
+      "description": "Square root: starts from the hardware reciprocal-square-root estimate (RSQRSP) and refines it by two Newton iterations; zero gives 0, negative input sets the error flag 0x1181CCA4 and returns the root of the absolute value.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "am_demod",
+        "cw_tuning_error",
+        "tx_chain"
+      ],
+      "callees": []
+    },
+    "float_to_uint": {
+      "ea": "0x11815C80",
+      "orig_name": "sub_11815C80",
+      "description": "Converts a float to an unsigned 32-bit integer in software (TI `_fixfu`) by extracting and shifting the IEEE-754 mantissa and exponent: handles values up to 2^32 − 1, returns 0 for |x| < 1, saturates overflow to 0xFFFFFFFF (positive) or 0x80000000 (negative), and negates negative in-range values.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "agc_apply"
+      ],
+      "callees": []
+    },
+    "_c_int00": {
+      "ea": "0x11815D00",
+      "orig_name": "_c_int00",
+      "description": "Boot entry point: loads the stack pointer 0x11826F48 and data page pointer 0x1182D508, sets the control registers for floating point, runs `_auto_init`, then `_args_main`, then `exit`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "vec_RESET"
+      ],
+      "callees": [
+        "_args_main",
+        "_auto_init",
+        "exit"
+      ]
+    },
+    "vec_ctor_simple": {
+      "ea": "0x11815D80",
+      "orig_name": "sub_11815D80",
+      "description": "Wrapper that calls `vec_ctor` with no cookie and no allocation; builds the arrays of 4 SSB filters and 7 tone filters.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 2,
+      "out_degree": 1,
+      "callers": [
+        "ssb_modulator",
+        "subaudible_filter"
+      ],
+      "callees": [
+        "vec_ctor"
+      ]
+    },
+    "float_div": {
+      "ea": "0x11815DE0",
+      "orig_name": "sub_11815DE0",
+      "description": "Single-precision division a/b: hardware reciprocal estimate (RCPSP) with two Newton steps.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 13,
+      "out_degree": 0,
+      "callers": [
+        "analog_agc_control",
+        "audio_frame_process",
+        "cmd_43_beep",
+        "cw_tuning_error",
+        "fm_demod",
+        "fm_dv_modulator",
+        "isr_host_link",
+        "rf_gain_agc_params",
+        "rtty_modulator",
+        "rtty_twin_peak_filter",
+        "sidetone_and_beep",
+        "speech_compressor",
+        "tx_chain"
+      ],
+      "callees": []
+    },
+    "static_dtor_register": {
+      "ea": "0x11815E40",
+      "orig_name": "sub_11815E40",
+      "description": "Links a `{next, object, destructor}` record into the global list so the object is destroyed at exit.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 4,
+      "out_degree": 0,
+      "callers": [
+        "pinit_ctor_5",
+        "pinit_ctor_7",
+        "rtty_modulator",
+        "sidetone_and_beep"
+      ],
+      "callees": []
+    },
+    "_args_main": {
+      "ea": "0x11815E80",
+      "orig_name": "_args_main",
+      "description": "Would fetch argc and argv for `main`; here it runs the inlined body of `main`, that is `dsp_init` followed by `dsp_main_loop`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "_c_int00"
+      ],
+      "callees": [
+        "main"
+      ]
+    },
+    "copy_words": {
+      "ea": "0x11815EC0",
+      "orig_name": "sub_11815EC0",
+      "description": "Copies a structure word by word with a software-pipelined loop; the analog AGC code uses it to bring its 13-point gain table onto the stack.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "analog_agc_gain_compensation"
+      ],
+      "callees": []
+    },
+    "default_new_handler": {
+      "ea": "0x11815F00",
+      "orig_name": "sub_11815F00",
+      "description": "Empty stub used by `operator_new` (0x118158C0) as the default out-of-memory handler when no user handler is installed in `0x1182DAB8` (tested by pointer equality to abort the retry loop).",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "operator_delete": {
+      "ea": "0x11815F20",
+      "orig_name": "sub_11815F20",
+      "description": "C++ `operator delete`: passes the pointer to `free`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 3,
+      "out_degree": 1,
+      "callers": [
+        "fifo_dtor",
+        "operator_delete_array",
+        "osc_dtor"
+      ],
+      "callees": [
+        "free"
+      ]
+    },
+    "operator_delete_array": {
+      "ea": "0x11815F40",
+      "orig_name": "sub_11815F40",
+      "description": "C++ `operator delete[]`: passes the array pointer to `free`; called when a filter gets a larger coefficient array.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 3,
+      "out_degree": 1,
+      "callers": [
+        "filter_load_fir",
+        "filter_load_iir",
+        "filter_resize"
+      ],
+      "callees": [
+        "operator_delete"
+      ]
+    },
+    "bzero": {
+      "ea": "0x11815F60",
+      "orig_name": "sub_11815F60",
+      "description": "Clears a memory block by calling `memset` with the value 0.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "vec_ctor"
+      ],
+      "callees": [
+        "memset"
+      ]
+    },
+    "operator_new_array": {
+      "ea": "0x11815F80",
+      "orig_name": "sub_11815F80",
+      "description": "C++ `operator new[]`: calls `operator new`; allocates the coefficient and state arrays of the filters.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 7,
+      "out_degree": 1,
+      "callers": [
+        "filter_load_fir",
+        "filter_load_iir",
+        "filter_resize",
+        "rx_hpf_lpf_design",
+        "tone_eq_design_12k",
+        "tone_eq_design_96k",
+        "vec_ctor"
+      ],
+      "callees": [
+        "operator_new"
+      ]
+    },
+    "rts_lock_stub": {
+      "ea": "0x11815FA0",
+      "orig_name": "sub_11815FA0",
+      "description": "Empty stub stored in the RTS lock/unlock pointers (`0x1181CC94` and `0x1181CC98`) and called around `malloc`, `free` and `exit` in this bare-metal build.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "abort": {
+      "ea": "0x11815FC0",
+      "orig_name": "sub_11815FC0",
+      "description": "Endless loop where the program ends if `exit` is ever reached.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "exit"
+      ],
+      "callees": []
+    },
+    "isr_default": {
+      "ea": "0x11815FE0",
+      "orig_name": "isr_default",
+      "description": "Shared target of all unused interrupt vectors: a bare `B B3` return. It does not use `B IRP`, so a stray interrupt would not return correctly; this is harmless because only INT7 is enabled.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 11,
+      "out_degree": 0,
+      "callers": [
+        "vec_INT10",
+        "vec_INT11",
+        "vec_INT12",
+        "vec_INT4",
+        "vec_INT5",
+        "vec_INT6",
+        "vec_INT8",
+        "vec_INT9",
+        "vec_NMI",
+        "vec_RSVD2",
+        "vec_RSVD3"
+      ],
+      "callees": []
+    },
+    "vec_RESET": {
+      "ea": "0x1182DC00",
+      "orig_name": "vec_RESET",
+      "description": "Reset vector: branches to `_c_int00`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "_c_int00"
+      ]
+    },
+    "vec_NMI": {
+      "ea": "0x1182DC20",
+      "orig_name": "vec_NMI",
+      "description": "Non-maskable interrupt slot; no NMI source is used, so it goes to `isr_default`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_RSVD2": {
+      "ea": "0x1182DC40",
+      "orig_name": "vec_RSVD2",
+      "description": "First of the two slots that the C6000 architecture reserves between NMI and the maskable interrupts; filled with the default branch.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_RSVD3": {
+      "ea": "0x1182DC60",
+      "orig_name": "vec_RSVD3",
+      "description": "Second architecture-reserved slot, also filled with a branch to the default handler.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_INT4": {
+      "ea": "0x1182DC80",
+      "orig_name": "vec_INT4",
+      "description": "Maskable interrupt 4: mapped in INTMUX1 to event 4 but never enabled; ends in `isr_default`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_INT5": {
+      "ea": "0x1182DCA0",
+      "orig_name": "vec_INT5",
+      "description": "Vector for CPU interrupt 5, left at its default event and default handler.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_INT6": {
+      "ea": "0x1182DCC0",
+      "orig_name": "vec_INT6",
+      "description": "Vector for CPU interrupt 6: unused by this firmware, points to the common dummy handler.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_INT7": {
+      "ea": "0x1182DCE0",
+      "orig_name": "vec_INT7",
+      "description": "The only active maskable vector: event 0x3D (McASP1) enters `isr_INT7`, the host command and status link.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_host_link"
+      ]
+    },
+    "vec_INT8": {
+      "ea": "0x1182DD00",
+      "orig_name": "vec_INT8",
+      "description": "Unused slot after the active one; a stray interrupt 8 would only run the default handler.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_INT9": {
+      "ea": "0x1182DD20",
+      "orig_name": "vec_INT9",
+      "description": "Interrupt 9 entry, not enabled in IER; default branch only.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_INT10": {
+      "ea": "0x1182DD40",
+      "orig_name": "vec_INT10",
+      "description": "Interrupt 10 entry with no event routed to it; jumps to the dummy ISR.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_INT11": {
+      "ea": "0x1182DD60",
+      "orig_name": "vec_INT11",
+      "description": "Interrupt 11 entry: placeholder that keeps the table complete, branches to `isr_default`.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    },
+    "vec_INT12": {
+      "ea": "0x1182DD80",
+      "orig_name": "vec_INT12",
+      "description": "Last vector present in this image; INT13 to INT15 have no code and INT12 itself is unused.",
+      "confidence": "high",
+      "doc_file": "boot_runtime.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "isr_default"
+      ]
+    }
+  }
+}

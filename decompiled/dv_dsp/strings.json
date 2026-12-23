@@ -1,0 +1,96 @@
+[
+  {
+    "ea": "0x000000C0",
+    "length": 20,
+    "strtype": 1,
+    "value": "1.00-0000",
+    "xrefs_to": [
+      {
+        "from": "0x00013251",
+        "type": "Data_Read",
+        "from_func": "sub_12EBC",
+        "from_func_ea": "0x00012EBC"
+      },
+      {
+        "from": "0x0002267E",
+        "type": "Data_Write",
+        "from_func": "sub_223F0",
+        "from_func_ea": "0x000223F0"
+      },
+      {
+        "from": "0x000226A7",
+        "type": "Data_Write",
+        "from_func": "sub_223F0",
+        "from_func_ea": "0x000223F0"
+      },
+      {
+        "from": "0x000226B1",
+        "type": "Data_Read",
+        "from_func": "sub_223F0",
+        "from_func_ea": "0x000223F0"
+      },
+      {
+        "from": "0x000226B6",
+        "type": "Data_Write",
+        "from_func": "sub_223F0",
+        "from_func_ea": "0x000223F0"
+      },
+      {
+        "from": "0x00022750",
+        "type": "Data_Read",
+        "from_func": "sub_223F0",
+        "from_func_ea": "0x000223F0"
+      },
+      {
+        "from": "0x000283C0",
+        "type": "Data_Write",
+        "from_func": "sub_2839E",
+        "from_func_ea": "0x0002839E"
+      },
+      {
+        "from": "0x000284E1",
+        "type": "Data_Read",
+        "from_func": "sub_2839E",
+        "from_func_ea": "0x0002839E"
+      },
+      {
+        "from": "0x000284E6",
+        "type": "Data_Write",
+        "from_func": "sub_2839E",
+        "from_func_ea": "0x0002839E"
+      },
+      {
+        "from": "0x00028502",
+        "type": "Data_Read",
+        "from_func": "sub_2839E",
+        "from_func_ea": "0x0002839E"
+      },
+      {
+        "from": "0x0002851A",
+        "type": "Data_Read",
+        "from_func": "sub_2839E",
+        "from_func_ea": "0x0002839E"
+      }
+    ]
+  },
+  {
+    "ea": "0x000000D4",
+    "length": 20,
+    "strtype": 1,
+    "value": "2.00-0000",
+    "xrefs_to": [
+      {
+        "from": "0x0001329E",
+        "type": "Data_Read",
+        "from_func": "sub_12EBC",
+        "from_func_ea": "0x00012EBC"
+      },
+      {
+        "from": "0x0002056D",
+        "type": "Data_Read",
+        "from_func": "sub_20500",
+        "from_func_ea": "0x00020500"
+      }
+    ]
+  }
+]

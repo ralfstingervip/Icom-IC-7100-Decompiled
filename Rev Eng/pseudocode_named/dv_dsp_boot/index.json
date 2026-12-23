@@ -1,0 +1,422 @@
+{
+  "0x0000E000": {
+    "name": "load_boot_table",
+    "orig": "sub_E000",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E233": {
+    "name": "start_application",
+    "orig": "sub_E233",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E24A": {
+    "name": "flash_checksum",
+    "orig": "sub_E24A",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E2A6": {
+    "name": "flash_write_page",
+    "orig": "sub_E2A6",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E2E5": {
+    "name": "process_block",
+    "orig": "sub_E2E5",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E36F": {
+    "name": "update_data_received",
+    "orig": "sub_E36F",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E3CE": {
+    "name": "signature_check",
+    "orig": "sub_E3CE",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0000E406": {
+    "name": "erase_and_blank_check",
+    "orig": "sub_E406",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E479": {
+    "name": "erase_application_sectors",
+    "orig": "sub_E479",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E4DE": {
+    "name": "update_begin",
+    "orig": "sub_E4DE",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E51A": {
+    "name": "updater_run",
+    "orig": "sub_E51A",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E55F": {
+    "name": "flash_page_program",
+    "orig": "sub_E55F",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E635": {
+    "name": "flash_write_status",
+    "orig": "sub_E635",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E69C": {
+    "name": "flash_read_status",
+    "orig": "sub_E69C",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E70B": {
+    "name": "flash_read",
+    "orig": "sub_E70B",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E7E9": {
+    "name": "flash_write_enable",
+    "orig": "sub_E7E9",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E828": {
+    "name": "flash_write_disable",
+    "orig": "sub_E828",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E867": {
+    "name": "flash_sector_erase",
+    "orig": "sub_E867",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E8F0": {
+    "name": "flash_chip_erase",
+    "orig": "sub_E8F0",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E92F": {
+    "name": "spi_flash_init",
+    "orig": "sub_E92F",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E95D": {
+    "name": "spi_flash_set_clock_for_app",
+    "orig": "sub_E95D",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E977": {
+    "name": "slave_spi_init",
+    "orig": "sub_E977",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E9ED": {
+    "name": "slave_spi_stop",
+    "orig": "sub_E9ED",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000E9FA": {
+    "name": "link_clear_state",
+    "orig": "sub_E9FA",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EA08": {
+    "name": "send_reply_by_index",
+    "orig": "sub_EA08",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EA2B": {
+    "name": "link_send_pending",
+    "orig": "sub_EA2B",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EB8A": {
+    "name": "queue_ping_reply",
+    "orig": "sub_EB8A",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EBAF": {
+    "name": "link_handle_frame",
+    "orig": "sub_EBAF",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000ECCB": {
+    "name": "link_receive",
+    "orig": "sub_ECCB",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000ED4B": {
+    "name": "link_step",
+    "orig": "sub_ED4B",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000ED68": {
+    "name": "link_init",
+    "orig": "sub_ED68",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000ED75": {
+    "name": "link_force_hello",
+    "orig": "sub_ED75",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000ED7D": {
+    "name": "queue_data_reply",
+    "orig": "sub_ED7D",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000ED86": {
+    "name": "queue_erase_done_reply",
+    "orig": "sub_ED86",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000ED8F": {
+    "name": "tx_ring_put",
+    "orig": "sub_ED8F",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EDB2": {
+    "name": "send_frame",
+    "orig": "sub_EDB2",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EE14": {
+    "name": "tx_ring_has_data",
+    "orig": "sub_EE14",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EE2A": {
+    "name": "rx_ring_read",
+    "orig": "sub_EE2A",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EE91": {
+    "name": "rx_ring_has_data",
+    "orig": "sub_EE91",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EEA7": {
+    "name": "link_rings_init",
+    "orig": "sub_EEA7",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EEC8": {
+    "name": "isr_slave_spi",
+    "orig": "isr_PROG2_3_I2S1",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000EFDE": {
+    "name": "peripheral_reset",
+    "orig": "sub_EFDE",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F011": {
+    "name": "clock_gating_init",
+    "orig": "sub_F011",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F031": {
+    "name": "pin_and_gpio_init",
+    "orig": "sub_F031",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F0B2": {
+    "name": "irq_reset_and_cold_test",
+    "orig": "sub_F0B2",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F0FE": {
+    "name": "boot_main",
+    "orig": "sub_F0FE",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F135": {
+    "name": "pll_configure",
+    "orig": "sub_F135",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F194": {
+    "name": "clock_init",
+    "orig": "sub_F194",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F1AF": {
+    "name": "get_cpu_clock",
+    "orig": "sub_F1AF",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F1B7": {
+    "name": "delay_loop",
+    "orig": "sub_F1B7",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F1CF": {
+    "name": "isr_unused",
+    "orig": "isr_unhandled",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F1D4": {
+    "name": "c_auto_init",
+    "orig": "_auto_init",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F221": {
+    "name": "c_args_main",
+    "orig": "sub_F221",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F26C": {
+    "name": "c_exit",
+    "orig": "sub_F26C",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F2AA": {
+    "name": "_c_int00",
+    "orig": "_c_int00",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F2DE": {
+    "name": "mul32",
+    "orig": "sub_F2DE",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F2F1": {
+    "name": "c_register_unlock",
+    "orig": "sub_F2F1",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F2F9": {
+    "name": "c_register_lock",
+    "orig": "sub_F2F9",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F301": {
+    "name": "c_default_hook",
+    "orig": "__TI_stub_ret",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0000F308": {
+    "name": "c_exit_loop",
+    "orig": "C$$EXIT_loop",
+    "file": "dv_dsp_boot.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  }
+}

@@ -1,0 +1,148 @@
+# ICOM IC-7100 Firmware Reverse Engineering Project
+
+## Project Overview
+
+This project performs a comprehensive reverse engineering analysis of the **ICOM IC-7100** HF/VHF/UHF/D-STAR amateur radio transceiver firmware, extracted from the official Icom Windows Firmware Update Utility Release E5 (`Firm\7100_fu_release_e5.exe`).
+
+The IC-7100 contains **5 distinct programmable processors** across the Main Unit and Remote Controller Head — all 5 firmware images and all 3 RAM flash loaders are embedded inside the single updater executable.
+
+---
+
+## Workspace Structure
+
+```
+./
+├── ARCHITECTURE.md          # Architecture reference, tooling guide, conventions, and workflows
+├── PROGRESS.md              # Phase-by-phase progress tracker, verified metrics, and findings
+├── Firm\                    # READ-ONLY original vendor firmware updater files
+│   ├── 7100_fu_release_e5.exe  (3,205,120 B, Borland C++ Builder 2005 PE32)
+│   ├── RadioSch.dll            (188,416 B, USB radio discovery helper)
+│   └── RadioSch.ini            (179 B, Silicon Labs CP210x / TI PCM2901 / USB Hub VID/PIDs)
+├── scripts\                 # Reproducible Python extraction, audit, decompilation and IDAPython scripts
+│   ├── extract_firmware.py     # Standalone extractor & checksum/container verifier
+│   ├── ida_export_common.py    # Shared IDAPython 9.1 exhaustive exporter
+│   ├── ida_disasm_main_cpu.py  # RX610 Main CPU (SW4 code + BE data) analysis script
+│   ├── ida_disasm_main_loader.py
+│   ├── ida_disasm_controller.py # STM32F101VF Cortex-M3 + Hex-Rays ARM analysis script
+│   ├── ida_disasm_sub_cpu.py   # H8S/20102 Advanced Mode analysis script
+│   ├── ida_disasm_sub_loader.py
+│   ├── ida_disasm_dv_dsp.py    # TI TMS320C55x boot0 + app boot-table analysis script
+│   ├── ida_disasm_if_dsp.py    # TI TMS320C6745 AIS + C674x delay-slot/cinit/DP analysis script
+│   ├── audit_decompiled.py     # Automated Phase 1 integrity & completeness verifier
+│   ├── measure_decompiled.py   # Phase 2/3 coverage, naming, lost-result & documentation verifier
+│   ├── apply_names_to_ida.py   # Applies all 8,528 verified function names & descriptions into .i64 DBs
+│   ├── extract_globals_and_headers.py  # Generates Rev Eng\headers\ (9 .h files + symbols.json)
+│   ├── apply_globals_to_ida.py # Applies 2,146/2,159 verified RAM/MMIO/ROM globals into all 9 .i64 DBs
+│   ├── propagate_names_to_pseudocode.py # Builds named C (7 non-C55x targets) & all 9 named callgraphs
+│   ├── build_pseudocode.py     # Builds Rev Eng\pseudocode\ from patched Ghidra / Hex-Rays / C55x lift
+│   ├── lift_c55x.py            # Line-by-line C55x lifter (incl. 101 hidden parallel double instructions)
+│   ├── lift_c55x_structured.py # Structured named C55x lift into Rev Eng\pseudocode_named\dv_dsp*
+│   ├── dump_band_region_tables.py # Extracts all 11 regions & RX/TX band tables into Rev Eng\guides\
+│   ├── dump_civ_tables.py      # Extracts CI-V, factory adj & Controller service tables into Rev Eng\guides\
+│   ├── decode_protocols.py     # Standalone passive decoder for all 5 inter-CPU/host protocols (--selftest)
+│   ├── verify_firmware_roundtrip.py # Read-only byte-exact PE/C55x/AIS/SW4 round-trip verifier
+│   ├── ghidra\                 # Patched Ghidra 12.2 module scripts (RX, H8S, C6000, cspec) & tests
+│   └── updater_analysis\       # Updater PE IDA database & decompilation notes
+├── extracted\               # Clean decrypted firmware binaries, unpacked sections, and manifest.json
+│   ├── manifest.json           # Master SHA-256, checksum, load address, and section manifest
+│   ├── 01_main_loader.bin .. 08_if_dsp_fw.bin
+│   ├── dv_dsp_sections\        # Unpacked TI C55x boot0 (5) and app (10) sections
+│   └── if_dsp_sections\        # Unpacked TI AIS L2 RAM sections (7)
+├── decompiled\              # Complete IDA Pro 9.1 disassembly (all 9 .i64 DBs: 8,528 funcs + 2,146 globals)
+│   ├── README.md               # Master disassembly index across all 9 targets
+│   ├── main_cpu\               # RX610 Main Firmware (6,769 funcs: 6,446 IDA + 323 extra, 65,301 xrefs)
+│   ├── main_loader\            # RX610 RAM Loader (11 funcs)
+│   ├── controller_cpu\         # STM32F101VF Firmware (578 funcs: 549 IDA Hex-Rays + 29 extra)
+│   ├── controller_loader\      # STM32F101VF RAM Loader (21 funcs + 21 Hex-Rays .c files)
+│   ├── sub_cpu\                # H8S/20102 Firmware (210 funcs: 209 IDA + 1 extra)
+│   ├── sub_loader\             # H8S/20102 RAM Loader (15 funcs)
+│   ├── dv_dsp\                 # TI TMS320C55x DV DSP App (591 funcs)
+│   ├── dv_dsp_boot\            # TI TMS320C55x DV DSP Stage-1 Boot (60 funcs)
+│   └── if_dsp\                 # TI TMS320C6745 IF DSP (273 funcs: 272 IDA + 1 extra)
+└── Rev Eng\                 # Complete Phase 2/3 decompilation, docs, headers, named C & guides (8,528/8,528)
+    ├── README.md               # Top-level radio architecture, inter-CPU links & deliverable index
+    ├── PROGRESS.md             # Live metrics generated by scripts/measure_decompiled.py --write
+    ├── CHECKED_ONCE.md         # Second-pass verification log (1,552/1,552 larger functions verified)
+    ├── NOTES.md                # Closing notes, suspected firmware bugs & Ghidra rebuild notes
+    ├── extra_functions.json    # 354 entry points hidden inside IDA host functions (323+29+1+1)
+    ├── headers\                # C99 .h headers for all 9 targets + symbols.json (8,528 funcs + 2,175 globals)
+    ├── pseudocode\             # Clean C / lifted C for all 9 targets (100.0% Clean C)
+    ├── pseudocode_named\       # Fully named & annotated C for all 8,528 functions (incl. structured C55x)
+    ├── pseudocode_fixes\       # Hand-verified C674x pipelined-loop fixes for 81 IF DSP functions
+    ├── callgraphs\             # Named callgraphs for all 9 targets (8,174 nodes, 16,334 edges) + README.md
+    ├── guides\                 # 4 deep-dive reference guides + extracted JSON tables
+    ├── dv_dsp\C_hidden_parallel_instructions.md # Catalog of all 101 IDA-hidden C55x parallel pairs
+    └── <target>\*.md           # Subsystem documentation covering all 8,528 functions (100.0% Named)
+```
+
+---
+
+## Installer Packaging & Decryption (`7100_fu_release_e5.exe`)
+
+Reverse engineered from updater functions `sub_405908`, `sub_405FDC`, `sub_4088B8`, and `sub_4091EC..0x409504`:
+
+- **Storage:** All 8 blobs sit contiguously in `.data` (`VA 0x004A3750..0x006C2140`, `FileOff = VA - 0x00401400`), with no compression and no PE resource/overlay archive.
+- **Container:** `[uint32_le start_addr][uint32_le end_addr][uint8 encrypted[end_addr - start_addr + 1]]`.
+- **Cipher (`sub_405908`):** 27-byte running-sum XOR stream cipher reset per blob:
+  - Key at `VA 0x006C2140` (`FileOff 0x2C0D40`): `"printf.sprintf.fopen.fclose"` (27 bytes).
+  - For each byte `i`: `acc = (acc + key[i % 27]) & 0xFF; out[i] = in[i] ^ acc`.
+- **Checksum (`sub_4093A0`):** 16-bit unsigned byte sum over the target flash range (unwritten gaps padded with `0xFF`).
+- **Serial Flashing Wire Protocol:** PC-to-Main (SCI2) and Main-to-Controller (SCI1) links run at 38400 8N1 (whereas Main-to-Sub CPU uses clocked serial with Main CPU as master); target IDs `ICOM3393M/F/S/D/I`, challenge-response rolling XOR (`sub_408FD4`), and `FE FE <cmd> <escaped 24-bit BE addr + payload> FD` framing (`>= 0xFA` escaped as `0xFF, b & 0x0F`).
+
+---
+
+## IC-7100 Five-Processor Hardware & Firmware Architecture
+
+### 1. Main CPU (`ICOM3393M`, Main Unit `IC6202`)
+- **MCU:** Renesas **RX610** (`R5F56106WNBG`), RXv1 32-bit core, Big-Endian mode (`MDE=0`), 1 MB Flash (`0xFFF00000..0xFFFFFFFF`), 128 KB on-chip RAM (`0x00000000..0x0001FFFF`), external RAM starting at `0x07000000`, Peripheral I/O (`0x00080000..0x000FFFFF`), FCU (`0x007FC000..0x007FFFFF`; note `0x0008C289`, labelled `FLASH_FASTAT` in Phase 1 scripts, is `FWEPROR`).
+- **Critical Architecture Note (SW4):** In RX600 Big-Endian mode (`MDE=0`), instruction fetch byte-swaps 32-bit bus words (`[b0,b1,b2,b3] -> [b3,b2,b1,b0]`) while data/strings/vectors remain Big-Endian. Therefore `APP_CODE` (`0xFFF004E4..0xFFF7CC24`), `BOOT_CODE` (`0xFFFFC134..0xFFFFE354`), and `main_loader` (`0x0000027C..0x000005EC`) are loaded SW4-swapped in IDA (`-prx`, `inf_set_be(False)`), while all vector/data segments stay raw Big-Endian.
+- **OS, Entry Points & Interrupts:** `Smalight OS for RX600(BIG) Ver3.10`, firmware `1.11-E00` (`6,769` functions: `6,446` IDA + `323` in `extra_functions.json`). Boot reset `0xFFFFC586` (via `0xFFFFFFFC`); App reset `0xFFF030C5` (via `0xFFF0047C`). All interrupts pass through boot-block trampolines (`INTB = 0xFFFFFB80`), except vector 145 (the task time slice), which bypasses `boot_isr_tramp_145` and points straight to `0xFFF01790`.
+
+### 2. Controller / Front CPU (`ICOM3393F`, Display Unit `IC201`)
+- **MCU:** STMicroelectronics **STM32F101VF**, ARM Cortex-M3 (Thumb-2, Little-Endian), 768 KB dual-bank Flash (`0x08000000..0x080BFFFF`), 80 KB SRAM (`0x20000000..0x20013FFF`).
+- **Firmware (`1.10-000`):** Bootloader (`0x08000000..0x08003FFF`, Reset `0x08001000`), Application (`0x08004000..0x080671B0`, trailer entry `0x08066C4E` -> `VTOR=0x08004000`), LCD/kanji fonts & bitmaps (`0x08005668..0x0802E240`), Shift-JIS UI pools (`0x08045400..0x08057900`). Communicates with Main CPU over 38400 8N1 serial.
+- **Functions & Decompilation:** `578` functions (`549` IDA + `29` in `extra_functions.json`) in `controller_cpu` and `21` in `controller_loader`; 100% of IDA functions decompiled by Hex-Rays under `decompiled\controller_*\pseudocode\` and full C under `Rev Eng\pseudocode\`.
+
+### 3. Sub CPU (`ICOM3393S`, Main Unit `IC6401`)
+- **MCU:** Renesas **H8S/20102** (`R4F20102NFA`), H8S/2000 Advanced Mode (24-bit addressing, Big-Endian), 96 KB Flash (`0x000000..0x017FFF`), 8 KB RAM (`0xFFD000..0xFFEFBF`), I/O (`0xFF0000..0xFF07FF`, `0xFFFE80..0xFFFFFF`).
+- **Firmware (`1.00-E00` / `"SX3393 SUB V3.41-E00"`):** `210` functions (`209` IDA + `1` extra) in `sub_cpu`: Bootloader (`0x000000..0x003FFF`, Reset `0x000010D2`, 113-entry VT with trampolines), Application (`0x004000..0x017FFF`, Reset `0x00006324`), RAM loader (`0x00FFE0FC..0x00FFE5AA`, `15` functions). Communicates with Main CPU via clocked serial (Main CPU master), not 38400 8N1.
+
+### 4. DV DSP (`ICOM3393D`, Main Unit `IC5502`)
+- **DSP:** Texas Instruments **TMS320C5517-class** 16-bit fixed-point C55x DSP for D-STAR DV/AMBE (uses a McSPI peripheral that the C5505 and C5515 lack), booted from external 256 KB SPI Flash via TI `hex55 -boot -v5505` (`0x09AA`) boot tables.
+- **Critical Architecture Note:** Boot table section `dest_addr` values are **16-bit word addresses**, while `entry_addr` and IDA's `TMS32055` unified space are **byte addresses (`byte_addr = word_addr * 2`)**.
+- **Two Boot Tables:**
+  - `dv_dsp_boot` (`0x000000..0x0014D7`, preserved by updater): 9 PLL/EBSR register writes, 5 sections, `_c_int00` = `0x00F2AA`, `.ivec` @ `0x00FF00` (`60` functions).
+  - `dv_dsp` (`0x010000..0x02662D`, flashed by updater, `"1.00-0000"` / `"2.00-0000"`): 10 sections, `_c_int00` = `0x019A1C`, `.ivec` @ `0x000100` (`INT0` wakes the DSP, `PROG0`/`PROG1` are I2S0 TX/RX, vectors 9 and 11 are McSPI; `591` functions).
+
+### 5. IF DSP (`ICOM3393I`, Main Unit `IC5001`)
+- **DSP:** Texas Instruments **TMS320C6745** (32-bit C674x floating-point VLIW DSP with 16-bit compact instructions, Little-Endian), booted from an external SPI Flash larger than 256 KB via **TI AIS** (`0x41504954` `"APIT"`) into 256 KB L2 RAM (`0x11800000..0x1183FFFF`).
+- **Firmware (version strings `"3060"` and `"1030"`):** `273` functions (`272` IDA + `1` extra); 7 AIS `SECTION_LOAD` blocks (`.text` `0x11800000`, `.const` IEEE-754 floats `0x1181CCB0`, `.cinit` 431 records `0x1182AF50`, `.const_dbl` `0x1182DAC0`, `.pinit` `0x1182DB58`, `.vecs` ISTP `0x1182DC00`, `.switch` 11 jump tables `0x1182DDA0`). Entry `_c_int00` = `0x11815D00`, `DP (B14)` = `0x1182D508`, `SP (B15)` = `0x11826F48`, `INT7` -> `isr_INT7` (`0x11810D58`, command link to the Main CPU via McASP1).
+
+---
+
+## Project Status Summary
+
+- **Phase 1 (Extraction & Disassembly):** Completed across all 9 targets (`8,174` IDA functions, 0 orphans).
+- **Phase 2 (Decompilation, Documentation & IDA Naming):** Completed across all **8,528** functions (`8,174` IDA + `354` `extra_functions.json`): 100.0% Clean C, 100.0% Documented, 100.0% Named, 0 documentation problems, all 1,552/1,552 larger functions verified twice, and all 8,528 verified function names/descriptions applied to all 9 IDA Pro 9.1 `.i64` databases via `scripts\apply_names_to_ida.py`.
+- **Phase 3 (Static-Analysis Polish & Radio Deep-Dive Guides):** Completed across all 9 targets: closed ~100+ statically solvable open questions (final confidence **`8,145` high / `383` med / `0` low** — zero `[low]` project-wide; `controller_cpu`, `if_dsp`, `dv_dsp`, and `dv_dsp_boot` all 100% `[high]`), generated C99 headers + `symbols.json` (`2,175` globals) and applied `2,146/2,159` in-segment globals to all 9 `.i64` DBs, generated named C pseudocode (`Rev Eng\pseudocode_named\`, all `8,528` functions incl. structured C55x lift), named callgraphs (`Rev Eng\callgraphs\`, `8,174` nodes / `16,334` edges), the DV DSP 101 hidden parallel instructions catalog, and 4 verified deep-dive guides + reproducible extractors/decoders/round-trip verifier in `Rev Eng\guides\` and `scripts\`.
+
+---
+
+## Tooling & Reproducibility Rules
+
+- **IDA Pro:** `<path-to-ida>/idat.exe` (or set `IDAT_PATH`) (headless `-A -c -p<proc> -o"<db>.i64" -L"<log>" -S"<script.py>" "<input>"`).
+- **Python:** Always invoke `py -3.14` (do NOT call bare `python`, which resolves to the Windows Store stub). IDAPython 3 also runs on Python 3.14.7 (`idalib`/`idapro` installed).
+- **Script Encoding:** Save all `.py` scripts and `.md` documents as **UTF-8 without BOM** (PowerShell 5.1 `Set-Content -Encoding UTF8` writes a BOM that breaks IDAPython!).
+- **IDA `-b` Flag:** Specifies load address in **16-byte paragraphs** (hex), not bytes. For non-16-byte-aligned addresses or multi-section images, load segments explicitly in IDAPython.
+- **Source Integrity:** Never modify anything inside `Firm/`.
+
+### Re-running Extraction, Verification & IDA Naming
+```powershell
+py -3.14 scripts/extract_firmware.py
+py -3.14 scripts/audit_decompiled.py
+py -3.14 scripts/measure_decompiled.py
+py -3.14 scripts/verify_firmware_roundtrip.py
+py -3.14 scripts/decode_protocols.py --selftest
+py -3.14 scripts/apply_names_to_ida.py --dry-run
+py -3.14 scripts/apply_globals_to_ida.py --dry-run
+```

@@ -1,0 +1,59 @@
+; ============================================================================
+; Function: sub_8030E08
+; Address:  0x08030E08 - 0x08030E6A (size=98 bytes, chunks=1)
+; Callers (1):
+;   <- 0x080643C2 (sub_80643B8) [Code_Near_Call]
+; Callees (1):
+;   -> 0x080310E4 (sub_80310E4) [Code_Near_Call]
+; Strings referenced (1):
+;   0x08031098: 'SX3393 V0.50-000'
+; ============================================================================
+
+sub_8030E08:
+  ; XREF IN: 0x080643C2(Code_Near_Call)
+  08030E08  10B5              PUSH    {R4,LR}
+  08030E0A  9348              LDR     R0, =byte_20001F6C  ; XREF OUT: 0x08031058:off_8031058, 0x20001F6C:byte_20001F6C
+  08030E0C  FF21              MOVS    R1, #0xFF
+  08030E0E  4180              STRH    R1, [R0,#(word_20001F6E - 0x20001F6C)]  ; XREF OUT: 0x20001F6E:word_20001F6E
+  08030E10  8180              STRH    R1, [R0,#(word_20001F70 - 0x20001F6C)]  ; XREF OUT: 0x20001F70:word_20001F70
+  08030E12  9949              LDR     R1, =byte_20001FBB  ; XREF OUT: 0x08031078:off_8031078, 0x20001FBB:byte_20001FBB
+  08030E14  0022              MOVS    R2, #0
+  08030E16  0A70              STRB    R2, [R1]  ; XREF OUT: 0x20001FBB:byte_20001FBB
+  08030E18  9849              LDR     R1, =byte_20001FBC  ; XREF OUT: 0x0803107C:off_803107C, 0x20001FBC:byte_20001FBC
+  08030E1A  0A70              STRB    R2, [R1]  ; XREF OUT: 0x20001FBC:byte_20001FBC
+  08030E1C  9149              LDR     R1, =byte_20001F94  ; XREF OUT: 0x08031064:off_8031064, 0x20001F94:byte_20001F94
+  08030E1E  0A78              LDRB    R2, [R1]  ; XREF OUT: 0x20001F94:byte_20001F94
+  08030E20  02F0FE02          AND.W   R2, R2, #0xFE
+  08030E24  0A70              STRB    R2, [R1]  ; XREF OUT: 0x20001F94:byte_20001F94
+  08030E26  0021              MOVS    R1, #0
+  08030E28  0170              STRB    R1, [R0]  ; XREF OUT: 0x20001F6C:byte_20001F6C
+  08030E2A  974C              LDR     R4, =word_80BF800  ; XREF OUT: 0x08031088:off_8031088, 0x080BF800:word_80BF800
+  08030E2C  1022              MOVS    R2, #0x10
+  08030E2E  0FF26821          ADR.W   R1, aSx3393V050000; "SX3393 V0.50-000"  ; XREF OUT: 0x08031098:aSx3393V050000
+  08030E32  04F11000          ADD.W   R0, R4, #0x10
+  08030E36  00F055F9          BL      sub_80310E4  ; XREF OUT: 0x080310E4:sub_80310E4
+  08030E3A  08B1              CBZ     R0, loc_8030E40  ; XREF OUT: 0x08030E40:loc_8030E40
+  08030E3C  0FF28C24          ADR.W   R4, word_80310CC  ; XREF OUT: 0x080310CC:word_80310CC
+loc_8030E40:
+  ; XREF IN: 0x08030E3A(Code_Near_Jump)
+  08030E40  8B48              LDR     R0, =word_20001F98  ; XREF OUT: 0x08031070:off_8031070, 0x20001F98:word_20001F98
+  08030E42  2189              LDRH    R1, [R4,#8]  ; XREF OUT: 0x080310D4:word_80310D4, 0x080BF808:word_80BF808
+  08030E44  0180              STRH    R1, [R0]  ; XREF OUT: 0x20001F98:word_20001F98
+  08030E46  2188              LDRH    R1, [R4]  ; XREF OUT: 0x080310CC:word_80310CC, 0x080BF800:word_80BF800
+  08030E48  4180              STRH    R1, [R0,#(word_20001F9A - 0x20001F98)]  ; XREF OUT: 0x20001F9A:word_20001F9A
+  08030E4A  8A48              LDR     R0, =word_20001F9C  ; XREF OUT: 0x08031074:off_8031074, 0x20001F9C:word_20001F9C
+  08030E4C  A189              LDRH    R1, [R4,#0xC]  ; XREF OUT: 0x080310D8:word_80310D8, 0x080BF80C:word_80BF80C
+  08030E4E  0180              STRH    R1, [R0]  ; XREF OUT: 0x20001F9C:word_20001F9C
+  08030E50  A188              LDRH    R1, [R4,#4]  ; XREF OUT: 0x080310D0:word_80310D0, 0x080BF804:word_80BF804
+  08030E52  4180              STRH    R1, [R0,#(word_20001F9E - 0x20001F9C)]  ; XREF OUT: 0x20001F9E:word_20001F9E
+  08030E54  8448              LDR     R0, =word_20001FA4  ; XREF OUT: 0x08031068:off_8031068, 0x20001FA4:word_20001FA4
+  08030E56  E189              LDRH    R1, [R4,#0xE]  ; XREF OUT: 0x080310DA:word_80310DA, 0x080BF80E:word_80BF80E
+  08030E58  0180              STRH    R1, [R0]  ; XREF OUT: 0x20001FA4:word_20001FA4
+  08030E5A  6189              LDRH    R1, [R4,#0xA]  ; XREF OUT: 0x080310D6:word_80310D6, 0x080BF80A:word_80BF80A
+  08030E5C  4180              STRH    R1, [R0,#(word_20001FA6 - 0x20001FA4)]  ; XREF OUT: 0x20001FA6:word_20001FA6
+  08030E5E  8348              LDR     R0, =word_20001FA0  ; XREF OUT: 0x0803106C:off_803106C, 0x20001FA0:word_20001FA0
+  08030E60  E188              LDRH    R1, [R4,#6]  ; XREF OUT: 0x080310D2:word_80310D2, 0x080BF806:word_80BF806
+  08030E62  0180              STRH    R1, [R0]  ; XREF OUT: 0x20001FA0:word_20001FA0
+  08030E64  6188              LDRH    R1, [R4,#2]  ; XREF OUT: 0x080310CE:word_80310CE, 0x080BF802:word_80BF802
+  08030E66  4180              STRH    R1, [R0,#(word_20001FA2 - 0x20001FA0)]  ; XREF OUT: 0x20001FA2:word_20001FA2
+  08030E68  10BD              POP     {R4,PC}

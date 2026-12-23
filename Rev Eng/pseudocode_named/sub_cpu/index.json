@@ -1,0 +1,1892 @@
+{
+  "0x00000572": {
+    "name": "vec_001_unused",
+    "orig_name": "Boot_Vec_001",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 1 via `0x17FFC`, RTE) for the first of the four reserved slots that follow reset; the application points it at its empty default handler."
+  },
+  "0x0000058C": {
+    "name": "vec_002_unused",
+    "orig_name": "Boot_Vec_002",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 2 via `0x17FFC`, RTE) for the second of the four reserved slots that follow reset; the application points it at its empty default handler."
+  },
+  "0x000005A6": {
+    "name": "vec_003_unused",
+    "orig_name": "Boot_Vec_003",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 3 via `0x17FFC`, RTE) for the third of the four reserved slots that follow reset; the application points it at its empty default handler."
+  },
+  "0x000005C0": {
+    "name": "vec_004_unused",
+    "orig_name": "Boot_Vec_004",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 4 via `0x17FFC`, RTE) for the fourth of the four reserved slots that follow reset; the application points it at its empty default handler."
+  },
+  "0x000005DA": {
+    "name": "vec_005_unused",
+    "orig_name": "Boot_Vec_005",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "med",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 5 via `0x17FFC`, RTE) for a CPU system vector (exact source not readable in the manual text); the application points it at its empty default handler."
+  },
+  "0x000005F4": {
+    "name": "vec_006_unused",
+    "orig_name": "Boot_Vec_006",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "med",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 6 via `0x17FFC`, RTE) for the CPU system vector directly before NMI (exact source not readable in the manual text); the application points it at its empty default handler."
+  },
+  "0x0000060E": {
+    "name": "vec_007_unused",
+    "orig_name": "Boot_Vec_007",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 7 via `0x17FFC`, RTE) for the NMI pin; the application points it at its empty default handler."
+  },
+  "0x00000628": {
+    "name": "vec_008_unused",
+    "orig_name": "Boot_Vec_008",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 8 via `0x17FFC`, RTE) for the software trap instruction TRAPA, first of its four vectors; the application points it at its empty default handler."
+  },
+  "0x00000642": {
+    "name": "vec_009_unused",
+    "orig_name": "Boot_Vec_009",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 9 via `0x17FFC`, RTE) for the software trap instruction TRAPA, second of its four vectors; the application points it at its empty default handler."
+  },
+  "0x0000065C": {
+    "name": "vec_010_unused",
+    "orig_name": "Boot_Vec_010",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 10 via `0x17FFC`, RTE) for the software trap instruction TRAPA, third of its four vectors; the application points it at its empty default handler."
+  },
+  "0x00000676": {
+    "name": "vec_011_unused",
+    "orig_name": "Boot_Vec_011",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 11 via `0x17FFC`, RTE) for the software trap instruction TRAPA, fourth of its four vectors; the application points it at its empty default handler."
+  },
+  "0x00000690": {
+    "name": "vec_012_unused",
+    "orig_name": "Boot_Vec_012",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 12 via `0x17FFC`, RTE) for the first reserved slot between the TRAPA and flash vectors; the application points it at its empty default handler."
+  },
+  "0x000006AA": {
+    "name": "vec_013_unused",
+    "orig_name": "Boot_Vec_013",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 13 via `0x17FFC`, RTE) for the second reserved slot between the TRAPA and flash vectors; the application points it at its empty default handler."
+  },
+  "0x000006C4": {
+    "name": "vec_014_unused",
+    "orig_name": "Boot_Vec_014",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 14 via `0x17FFC`, RTE) for the third reserved slot between the TRAPA and flash vectors; the application points it at its empty default handler."
+  },
+  "0x000006DE": {
+    "name": "vec_015_unused",
+    "orig_name": "Boot_Vec_015",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 15 via `0x17FFC`, RTE) for the fourth reserved slot between the TRAPA and flash vectors; the application points it at its empty default handler."
+  },
+  "0x000006F8": {
+    "name": "vec_016_unused",
+    "orig_name": "Boot_Vec_016",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 16 via `0x17FFC`, RTE) for the flash controller's busy-access interrupt (IFMBSYA); the application points it at its empty default handler."
+  },
+  "0x00000712": {
+    "name": "vec_017_unused",
+    "orig_name": "Boot_Vec_017",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 17 via `0x17FFC`, RTE) for the flash controller's ready interrupt (IFLRDY); the application points it at its empty default handler."
+  },
+  "0x0000072C": {
+    "name": "vec_018_unused",
+    "orig_name": "Boot_Vec_018",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 18 via `0x17FFC`, RTE) for the watchdog's interval interrupt (IWDT); the application points it at its empty default handler."
+  },
+  "0x00000746": {
+    "name": "vec_019_unused",
+    "orig_name": "Boot_Vec_019",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 19 via `0x17FFC`, RTE) for low-voltage detector stage one (ILVINT1); the application points it at its empty default handler."
+  },
+  "0x00000760": {
+    "name": "vec_020_unused",
+    "orig_name": "Boot_Vec_020",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 20 via `0x17FFC`, RTE) for low-voltage detector stage two (ILVINT2); the application points it at its empty default handler."
+  },
+  "0x0000077A": {
+    "name": "vec_021_unused",
+    "orig_name": "Boot_Vec_021",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 21 via `0x17FFC`, RTE) for the clock generator's automatic clock switch (ICKSW); the application points it at its empty default handler."
+  },
+  "0x00000794": {
+    "name": "vec_022_unused",
+    "orig_name": "Boot_Vec_022",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 22 via `0x17FFC`, RTE) for external interrupt pin zero; the application points it at its empty default handler."
+  },
+  "0x000007AE": {
+    "name": "vec_irq1_main_request",
+    "orig_name": "Boot_Vec_023",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 23 of the application vector table via `0x17FFC`, calls it, then RTE. Routes external interrupt pin one (P11, the Main CPU's request line) to the live handler `0x42B6`, which only sets a flag; the SPI frame itself is read later in the main loop."
+  },
+  "0x000007C8": {
+    "name": "vec_024_unused",
+    "orig_name": "Boot_Vec_024",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 24 via `0x17FFC`, RTE) for external interrupt pin two; the application points it at its empty default handler."
+  },
+  "0x000007E2": {
+    "name": "vec_025_unused",
+    "orig_name": "Boot_Vec_025",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 25 via `0x17FFC`, RTE) for external interrupt pin three; the application points it at its empty default handler."
+  },
+  "0x000007FC": {
+    "name": "vec_026_unused",
+    "orig_name": "Boot_Vec_026",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 26 via `0x17FFC`, RTE) for external interrupt pin four; the application points it at its empty default handler."
+  },
+  "0x00000816": {
+    "name": "vec_027_unused",
+    "orig_name": "Boot_Vec_027",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 27 via `0x17FFC`, RTE) for external interrupt pin five; the application points it at its empty default handler."
+  },
+  "0x00000830": {
+    "name": "vec_028_unused",
+    "orig_name": "Boot_Vec_028",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 28 via `0x17FFC`, RTE) for external interrupt pin six; the application points it at its empty default handler."
+  },
+  "0x0000084A": {
+    "name": "vec_029_unused",
+    "orig_name": "Boot_Vec_029",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 29 via `0x17FFC`, RTE) for external interrupt pin seven; the application points it at its empty default handler."
+  },
+  "0x00000864": {
+    "name": "vec_030_unused",
+    "orig_name": "Boot_Vec_030",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 30 via `0x17FFC`, RTE) for A/D unit one, conversion end; the application points it at its empty default handler."
+  },
+  "0x0000087E": {
+    "name": "vec_031_unused",
+    "orig_name": "Boot_Vec_031",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 31 via `0x17FFC`, RTE) for A/D unit one, compare condition; the application points it at its empty default handler."
+  },
+  "0x00000898": {
+    "name": "vec_032_unused",
+    "orig_name": "Boot_Vec_032",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 32 via `0x17FFC`, RTE) for A/D unit two (absent on this part); the application points it at its empty default handler."
+  },
+  "0x000008B2": {
+    "name": "vec_033_unused",
+    "orig_name": "Boot_Vec_033",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 33 via `0x17FFC`, RTE) for the DTC software-activated transfer end; the application points it at its empty default handler."
+  },
+  "0x000008CC": {
+    "name": "vec_034_unused",
+    "orig_name": "Boot_Vec_034",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 34 via `0x17FFC`, RTE) for the reserved slot between the DTC and event-link vectors; the application points it at its empty default handler."
+  },
+  "0x000008E6": {
+    "name": "vec_035_unused",
+    "orig_name": "Boot_Vec_035",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 35 via `0x17FFC`, RTE) for event link controller, event one; the application points it at its empty default handler."
+  },
+  "0x00000900": {
+    "name": "vec_036_unused",
+    "orig_name": "Boot_Vec_036",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 36 via `0x17FFC`, RTE) for event link controller, event two; the application points it at its empty default handler."
+  },
+  "0x0000091A": {
+    "name": "vec_037_unused",
+    "orig_name": "Boot_Vec_037",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 37 via `0x17FFC`, RTE) for serial channel SCI3_1, receive error; the application points it at its empty default handler."
+  },
+  "0x00000934": {
+    "name": "vec_038_unused",
+    "orig_name": "Boot_Vec_038",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 38 via `0x17FFC`, RTE) for serial channel SCI3_1, receive full; the application points it at its empty default handler."
+  },
+  "0x0000094E": {
+    "name": "vec_039_unused",
+    "orig_name": "Boot_Vec_039",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 39 via `0x17FFC`, RTE) for serial channel SCI3_1, transmit empty; the application points it at its empty default handler."
+  },
+  "0x00000968": {
+    "name": "vec_040_unused",
+    "orig_name": "Boot_Vec_040",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 40 via `0x17FFC`, RTE) for serial channel SCI3_1, transmit end; the application points it at its empty default handler."
+  },
+  "0x00000982": {
+    "name": "vec_sci3_2_rx_error",
+    "orig_name": "Boot_Vec_041",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 41 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_2 receive error (Main CPU link) to `0x44FA`, which records an overrun."
+  },
+  "0x0000099C": {
+    "name": "vec_sci3_2_rx_full",
+    "orig_name": "Boot_Vec_042",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 42 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_2 receive full to `0x44FA`; because the DTC serves each byte, this only fires when the 21-byte DTC count is exhausted."
+  },
+  "0x000009B6": {
+    "name": "vec_sci3_2_tx_empty",
+    "orig_name": "Boot_Vec_043",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 43 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_2 transmit empty to `0x4522`, reached once the DTC has loaded the last byte of a reply."
+  },
+  "0x000009D0": {
+    "name": "vec_sci3_2_tx_end",
+    "orig_name": "Boot_Vec_044",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 44 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_2 transmit end to `0x453A`, which releases the link after a reply."
+  },
+  "0x000009EA": {
+    "name": "vec_sci3_3_rx_error",
+    "orig_name": "Boot_Vec_045",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 45 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_3 receive error (external 9600 baud input) to `0x5A46`, where the bad byte is dropped."
+  },
+  "0x00000A04": {
+    "name": "vec_sci3_3_rx_full",
+    "orig_name": "Boot_Vec_046",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 46 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_3 receive full to `0x5A46`, which stores the byte in the 60-byte ring."
+  },
+  "0x00000A1E": {
+    "name": "vec_047_unused",
+    "orig_name": "Boot_Vec_047",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 47 via `0x17FFC`, RTE) for serial channel SCI3_3, transmit empty (this channel only receives); the application points it at its empty default handler."
+  },
+  "0x00000A38": {
+    "name": "vec_048_unused",
+    "orig_name": "Boot_Vec_048",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 48 via `0x17FFC`, RTE) for serial channel SCI3_3, transmit end; the application points it at its empty default handler."
+  },
+  "0x00000A52": {
+    "name": "vec_049_unused",
+    "orig_name": "Boot_Vec_049",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 49 via `0x17FFC`, RTE) for the first of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000A6C": {
+    "name": "vec_050_unused",
+    "orig_name": "Boot_Vec_050",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 50 via `0x17FFC`, RTE) for the second of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000A86": {
+    "name": "vec_051_unused",
+    "orig_name": "Boot_Vec_051",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 51 via `0x17FFC`, RTE) for the third of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000AA0": {
+    "name": "vec_052_unused",
+    "orig_name": "Boot_Vec_052",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 52 via `0x17FFC`, RTE) for the fourth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000ABA": {
+    "name": "vec_053_unused",
+    "orig_name": "Boot_Vec_053",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 53 via `0x17FFC`, RTE) for the fifth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000AD4": {
+    "name": "vec_054_unused",
+    "orig_name": "Boot_Vec_054",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 54 via `0x17FFC`, RTE) for the sixth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000AEE": {
+    "name": "vec_055_unused",
+    "orig_name": "Boot_Vec_055",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 55 via `0x17FFC`, RTE) for the seventh of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000B08": {
+    "name": "vec_056_unused",
+    "orig_name": "Boot_Vec_056",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 56 via `0x17FFC`, RTE) for the eighth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000B22": {
+    "name": "vec_057_unused",
+    "orig_name": "Boot_Vec_057",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 57 via `0x17FFC`, RTE) for the ninth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000B3C": {
+    "name": "vec_058_unused",
+    "orig_name": "Boot_Vec_058",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 58 via `0x17FFC`, RTE) for the tenth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler."
+  },
+  "0x00000B56": {
+    "name": "vec_059_unused",
+    "orig_name": "Boot_Vec_059",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 59 via `0x17FFC`, RTE) for the IIC2/SSU block, error and stop conditions; the application points it at its empty default handler."
+  },
+  "0x00000B70": {
+    "name": "vec_060_unused",
+    "orig_name": "Boot_Vec_060",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 60 via `0x17FFC`, RTE) for the IIC2/SSU block, receive full; the application points it at its empty default handler."
+  },
+  "0x00000B8A": {
+    "name": "vec_061_unused",
+    "orig_name": "Boot_Vec_061",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 61 via `0x17FFC`, RTE) for the IIC2/SSU block, transmit empty; the application points it at its empty default handler."
+  },
+  "0x00000BA4": {
+    "name": "vec_062_unused",
+    "orig_name": "Boot_Vec_062",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 62 via `0x17FFC`, RTE) for the IIC2/SSU block, transmit end; the application points it at its empty default handler."
+  },
+  "0x00000BBE": {
+    "name": "vec_063_unused",
+    "orig_name": "Boot_Vec_063",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 63 via `0x17FFC`, RTE) for the first of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler."
+  },
+  "0x00000BD8": {
+    "name": "vec_064_unused",
+    "orig_name": "Boot_Vec_064",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 64 via `0x17FFC`, RTE) for the second of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler."
+  },
+  "0x00000BF2": {
+    "name": "vec_065_unused",
+    "orig_name": "Boot_Vec_065",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 65 via `0x17FFC`, RTE) for the third of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler."
+  },
+  "0x00000C0C": {
+    "name": "vec_066_unused",
+    "orig_name": "Boot_Vec_066",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 66 via `0x17FFC`, RTE) for the fourth of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler."
+  },
+  "0x00000C26": {
+    "name": "vec_067_unused",
+    "orig_name": "Boot_Vec_067",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 67 via `0x17FFC`, RTE) for the fifth of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler."
+  },
+  "0x00000C40": {
+    "name": "vec_068_unused",
+    "orig_name": "Boot_Vec_068",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 68 via `0x17FFC`, RTE) for the sixth of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler."
+  },
+  "0x00000C5A": {
+    "name": "vec_069_unused",
+    "orig_name": "Boot_Vec_069",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 69 via `0x17FFC`, RTE) for Timer RA and the hardware LIN unit; the application points it at its empty default handler."
+  },
+  "0x00000C74": {
+    "name": "vec_070_unused",
+    "orig_name": "Boot_Vec_070",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 70 via `0x17FFC`, RTE) for Timer RB underflow; the application points it at its empty default handler."
+  },
+  "0x00000C8E": {
+    "name": "vec_timer_rc_tick",
+    "orig_name": "Boot_Vec_071",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 71 of the application vector table via `0x17FFC`, calls it, then RTE. Routes Timer RC compare match A to `0x437E`, the 0.5 ms software time base."
+  },
+  "0x00000CA8": {
+    "name": "vec_072_unused",
+    "orig_name": "Boot_Vec_072",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 72 via `0x17FFC`, RTE) for Timer RC compare match B; the application points it at its empty default handler."
+  },
+  "0x00000CC2": {
+    "name": "vec_073_unused",
+    "orig_name": "Boot_Vec_073",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 73 via `0x17FFC`, RTE) for Timer RC compare match C; the application points it at its empty default handler."
+  },
+  "0x00000CDC": {
+    "name": "vec_074_unused",
+    "orig_name": "Boot_Vec_074",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 74 via `0x17FFC`, RTE) for Timer RC compare match D; the application points it at its empty default handler."
+  },
+  "0x00000CF6": {
+    "name": "vec_075_unused",
+    "orig_name": "Boot_Vec_075",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 75 via `0x17FFC`, RTE) for Timer RC overflow; the application points it at its empty default handler."
+  },
+  "0x00000D10": {
+    "name": "vec_076_unused",
+    "orig_name": "Boot_Vec_076",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 76 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, compare match A; the application points it at its empty default handler."
+  },
+  "0x00000D2A": {
+    "name": "vec_077_unused",
+    "orig_name": "Boot_Vec_077",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 77 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, compare match B; the application points it at its empty default handler."
+  },
+  "0x00000D44": {
+    "name": "vec_078_unused",
+    "orig_name": "Boot_Vec_078",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 78 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, compare match C; the application points it at its empty default handler."
+  },
+  "0x00000D5E": {
+    "name": "vec_079_unused",
+    "orig_name": "Boot_Vec_079",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 79 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, compare match D; the application points it at its empty default handler."
+  },
+  "0x00000D78": {
+    "name": "vec_080_unused",
+    "orig_name": "Boot_Vec_080",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 80 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, overflow; the application points it at its empty default handler."
+  },
+  "0x00000D92": {
+    "name": "vec_081_unused",
+    "orig_name": "Boot_Vec_081",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 81 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, underflow; the application points it at its empty default handler."
+  },
+  "0x00000DAC": {
+    "name": "vec_082_unused",
+    "orig_name": "Boot_Vec_082",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 82 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, compare match A; the application points it at its empty default handler."
+  },
+  "0x00000DC6": {
+    "name": "vec_083_unused",
+    "orig_name": "Boot_Vec_083",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 83 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, compare match B; the application points it at its empty default handler."
+  },
+  "0x00000DE0": {
+    "name": "vec_084_unused",
+    "orig_name": "Boot_Vec_084",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 84 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, compare match C; the application points it at its empty default handler."
+  },
+  "0x00000DFA": {
+    "name": "vec_085_unused",
+    "orig_name": "Boot_Vec_085",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 85 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, compare match D; the application points it at its empty default handler."
+  },
+  "0x00000E14": {
+    "name": "vec_086_unused",
+    "orig_name": "Boot_Vec_086",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 86 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, overflow; the application points it at its empty default handler."
+  },
+  "0x00000E2E": {
+    "name": "vec_087_unused",
+    "orig_name": "Boot_Vec_087",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 87 via `0x17FFC`, RTE) for Timer RD unit one, channel two, compare match A; the application points it at its empty default handler."
+  },
+  "0x00000E48": {
+    "name": "vec_088_unused",
+    "orig_name": "Boot_Vec_088",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 88 via `0x17FFC`, RTE) for Timer RD unit one, channel two, compare match B; the application points it at its empty default handler."
+  },
+  "0x00000E62": {
+    "name": "vec_089_unused",
+    "orig_name": "Boot_Vec_089",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 89 via `0x17FFC`, RTE) for Timer RD unit one, channel two, compare match C; the application points it at its empty default handler."
+  },
+  "0x00000E7C": {
+    "name": "vec_090_unused",
+    "orig_name": "Boot_Vec_090",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 90 via `0x17FFC`, RTE) for Timer RD unit one, channel two, compare match D; the application points it at its empty default handler."
+  },
+  "0x00000E96": {
+    "name": "vec_091_unused",
+    "orig_name": "Boot_Vec_091",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 91 via `0x17FFC`, RTE) for Timer RD unit one, channel two, overflow; the application points it at its empty default handler."
+  },
+  "0x00000EB0": {
+    "name": "vec_092_unused",
+    "orig_name": "Boot_Vec_092",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 92 via `0x17FFC`, RTE) for Timer RD unit one, channel two, underflow; the application points it at its empty default handler."
+  },
+  "0x00000ECA": {
+    "name": "vec_093_unused",
+    "orig_name": "Boot_Vec_093",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 93 via `0x17FFC`, RTE) for Timer RD unit one, channel three, compare match A; the application points it at its empty default handler."
+  },
+  "0x00000EE4": {
+    "name": "vec_094_unused",
+    "orig_name": "Boot_Vec_094",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 94 via `0x17FFC`, RTE) for Timer RD unit one, channel three, compare match B; the application points it at its empty default handler."
+  },
+  "0x00000EFE": {
+    "name": "vec_095_unused",
+    "orig_name": "Boot_Vec_095",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 95 via `0x17FFC`, RTE) for Timer RD unit one, channel three, compare match C; the application points it at its empty default handler."
+  },
+  "0x00000F18": {
+    "name": "vec_096_unused",
+    "orig_name": "Boot_Vec_096",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 96 via `0x17FFC`, RTE) for Timer RD unit one, channel three, compare match D; the application points it at its empty default handler."
+  },
+  "0x00000F32": {
+    "name": "vec_097_unused",
+    "orig_name": "Boot_Vec_097",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 97 via `0x17FFC`, RTE) for Timer RD unit one, channel three, overflow; the application points it at its empty default handler."
+  },
+  "0x00000F4C": {
+    "name": "vec_098_unused",
+    "orig_name": "Boot_Vec_098",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 98 via `0x17FFC`, RTE) for the first reserved slot after the Timer RD vectors; the application points it at its empty default handler."
+  },
+  "0x00000F66": {
+    "name": "vec_099_unused",
+    "orig_name": "Boot_Vec_099",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 99 via `0x17FFC`, RTE) for the second reserved slot after the Timer RD vectors; the application points it at its empty default handler."
+  },
+  "0x00000F80": {
+    "name": "vec_100_unused",
+    "orig_name": "Boot_Vec_100",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 100 via `0x17FFC`, RTE) for Timer RE (clock), seconds; the application points it at its empty default handler."
+  },
+  "0x00000F9A": {
+    "name": "vec_101_unused",
+    "orig_name": "Boot_Vec_101",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 101 via `0x17FFC`, RTE) for Timer RE (clock), minutes; the application points it at its empty default handler."
+  },
+  "0x00000FB4": {
+    "name": "vec_102_unused",
+    "orig_name": "Boot_Vec_102",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 102 via `0x17FFC`, RTE) for Timer RE (clock), hours; the application points it at its empty default handler."
+  },
+  "0x00000FCE": {
+    "name": "vec_103_unused",
+    "orig_name": "Boot_Vec_103",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 103 via `0x17FFC`, RTE) for Timer RE (clock), day change; the application points it at its empty default handler."
+  },
+  "0x00000FE8": {
+    "name": "vec_104_unused",
+    "orig_name": "Boot_Vec_104",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 104 via `0x17FFC`, RTE) for Timer RE (clock), week change; the application points it at its empty default handler."
+  },
+  "0x00001002": {
+    "name": "vec_105_unused",
+    "orig_name": "Boot_Vec_105",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "med",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 105 via `0x17FFC`, RTE) for the slot after the Timer RE week vector (source not identified in the manual text); the application points it at its empty default handler."
+  },
+  "0x0000101C": {
+    "name": "vec_106_unused",
+    "orig_name": "Boot_Vec_106",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 106 via `0x17FFC`, RTE) for the first of three reserved slots before Timer RG; the application points it at its empty default handler."
+  },
+  "0x00001036": {
+    "name": "vec_107_unused",
+    "orig_name": "Boot_Vec_107",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 107 via `0x17FFC`, RTE) for the second of three reserved slots before Timer RG; the application points it at its empty default handler."
+  },
+  "0x00001050": {
+    "name": "vec_108_unused",
+    "orig_name": "Boot_Vec_108",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 108 via `0x17FFC`, RTE) for the third of three reserved slots before Timer RG; the application points it at its empty default handler."
+  },
+  "0x0000106A": {
+    "name": "vec_109_unused",
+    "orig_name": "Boot_Vec_109",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 109 via `0x17FFC`, RTE) for Timer RG compare match A; the application points it at its empty default handler."
+  },
+  "0x00001084": {
+    "name": "vec_110_unused",
+    "orig_name": "Boot_Vec_110",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 110 via `0x17FFC`, RTE) for Timer RG compare match B; the application points it at its empty default handler."
+  },
+  "0x0000109E": {
+    "name": "vec_111_unused",
+    "orig_name": "Boot_Vec_111",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 111 via `0x17FFC`, RTE) for Timer RG overflow; the application points it at its empty default handler."
+  },
+  "0x000010B8": {
+    "name": "vec_112_unused",
+    "orig_name": "Boot_Vec_112",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Interrupt trampoline (save ER0/ER1, call application vector 112 via `0x17FFC`, RTE) for Timer RG underflow, the last vector; the application points it at its empty default handler."
+  },
+  "0x000010D2": {
+    "name": "boot_reset",
+    "orig_name": "Boot_Vec_000_Reset",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Reset entry: SP = 0xFFFF80, un-gates the watchdog module, rewrites its control registers (TCSRWD `97 A3 87`, TMWD `F7 F8`) and gates it again, starts the crystal and selects it as system clock, then checks the application signature. Valid: jumps through `0x17FFC` to the application reset. Invalid: port setup and endless update mode."
+  },
+  "0x00001176": {
+    "name": "boot_app_signature_differs",
+    "orig_name": "sub_1176",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Compares 9 bytes at `0x17FF0` with the boot ROM's own `Icom Inc` string at `0x540`; returns 0 when the application image is complete, 1 otherwise."
+  },
+  "0x00001196": {
+    "name": "boot_link_poll_rx_byte",
+    "orig_name": "sub_1196",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Polled receive of one byte from the Main CPU into `*buf` (ER0). If P11 (request, active low) is high it returns 1 at once. Otherwise it routes P26 to RXD_2, enables SCI3_2 receive, drives PB5 low (ready), and waits for P11 to go high. If RDRF or OER is set it stores RDR in `*buf` and sets the result to 0 (else 1), clearing OER/FER/PER (`SSR &= 0xC7`) whenever any of RDRF/OER/FER/PER was set; finally it releases PB5 high, disables receive, returns P26 to port mode and returns the result in R0L."
+  },
+  "0x00001200": {
+    "name": "boot_link_send_byte",
+    "orig_name": "sub_1200",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Polled transmit of one byte (R0L) to the Main CPU. Gives up silently if P11 is low; waits for P26 high, pulls P27 low as send request, and waits for the Main CPU to pull P26 low (if P11 falls meanwhile, releases P27, receives and discards one incoming byte via `0x1196`, and retries). Then switches P27 to TXD_2, enables SCI3_2 transmit, waits for TDRE, writes TDR and clears TDRE, waits for TEND, disables transmit, drives P27 high and returns P27 to port mode."
+  },
+  "0x00001272": {
+    "name": "boot_send_error_and_hang",
+    "orig_name": "sub_1272",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Sends the five characters `ERROR` and loops forever; the only way out is a hardware reset by the Main CPU."
+  },
+  "0x00001292": {
+    "name": "boot_short_delay",
+    "orig_name": "sub_1292",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Busy-wait of `n` outer loops, each running a two-count loop on a stack variable; used as poll spacing in the receive timeout."
+  },
+  "0x000012AC": {
+    "name": "boot_link_rx_byte_timeout",
+    "orig_name": "sub_12AC",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Polls `0x1196` up to 400,000 times with a short delay between attempts; stores the byte and returns 0, or returns 1 on timeout."
+  },
+  "0x000012E4": {
+    "name": "boot_match_target_id",
+    "orig_name": "sub_12E4",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Takes one received byte, shifts it into a 9-byte window and compares the window with `ICOM3393S`. On a match it answers `0x55` and returns 0; otherwise returns 1."
+  },
+  "0x00001346": {
+    "name": "boot_check_mode_code",
+    "orig_name": "sub_1346",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Validates handshake byte B (pointer in ER0) against the unit's 10-byte NUL-terminated tag string at `0x500`. Accepts `0x63` always (and normalises any value to `0x63` if the tag were `P-SCAN ON`), `0x1E` with tag `CTCSS AGC` (this image), `0x28` with tag `MSK TRAIN`; anything else becomes `0x0A`, the reject code. Writes the result back through the pointer and returns it in R0L."
+  },
+  "0x000013BA": {
+    "name": "boot_version_to_number",
+    "orig_name": "sub_13BA",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Packs an ASCII version string of `len` characters into a 32-bit number, 4 bits per character: digits keep their value, `-`, `.`, `A`, `J` and `E` count as 0, any other character makes the result 0."
+  },
+  "0x0000140A": {
+    "name": "boot_version_is_older",
+    "orig_name": "sub_140A",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Returns 1 if the 8-character version offered by the updater is numerically below the minimum version stored at `0x41CD` (`0.00-000`, so nothing is ever refused with this image)."
+  },
+  "0x0000142E": {
+    "name": "boot_cipher_decrypt_byte",
+    "orig_name": "sub_142E",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Rolling cipher: returns `c ^ (state + counter)`, stores the plain byte as the new state and increments the counter."
+  },
+  "0x00001452": {
+    "name": "boot_receive_ram_loader",
+    "orig_name": "sub_1452",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Seven-step state machine for the handshake in the table above: echo, seed, mode code, version check, length, then decrypting the RAM loader into `0xFFE0FC`. When complete it copies the flash routines to `0xFFDF80` and the block table to `0xFFE5FC`, erases all application blocks and answers `0xAA`. Returns 0 on success and 1 on timeout; a rejected mode code or version and an erase failure do not return, they send `0xFF` and hang in `0x1272` (`ERROR`)."
+  },
+  "0x00001638": {
+    "name": "boot_link_init",
+    "orig_name": "sub_1638",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Prepares the Main CPU link for polled use: stops SCI3_3 and gates its clock, clears the IRQ1 pin function, keeps P25 as SCK3_2, leaves P26/P27 as port pins, and sets SCI3_2 to clocked synchronous mode with external clock (SMR `0x80`, SCR3 `0x02`)."
+  },
+  "0x00001674": {
+    "name": "boot_update_mode",
+    "orig_name": "sub_1674",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Update mode, never returns. Disables interrupts, sets up the link, waits for the target ID, receives the RAM loader, then calls it at `0xFFE0FC` with the current cipher state in R0L and counter in R0H. Any failure sends `ERROR`. Also entered from the running application by the `FB 02 FE` command."
+  },
+  "0x000016CC": {
+    "name": "boot_memcmp",
+    "orig_name": "sub_16CC",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Compares two byte strings over a 16-bit length passed on the stack; returns 0 if equal, 1 at the first difference."
+  },
+  "0x000016FA": {
+    "name": "boot_memcpy",
+    "orig_name": "sub_16FA",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Copies a 32-bit byte count (passed on the stack) from ER1 to ER0, one byte at a time."
+  },
+  "0x0000171E": {
+    "name": "port_init_run",
+    "orig_name": "sub_171E",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Sets data and direction registers of all ports for normal operation: P1 dir `E8`, P2 `84`/`9D` (P27 and P22 high), P3 `80`/`BF`, P5 `00`/`3F`, P6 `40`/`C0` (P66 high = DDS held in reset), PB `30`/`F1`, the rest inputs. Used by boot update mode and again by the application after wake-up."
+  },
+  "0x00001760": {
+    "name": "flash_erase_boot_block",
+    "orig_name": "sub_1760",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Runs from RAM at `0xFFDF80`. Calls the class eraser with class 1, i.e. erases the 16 KB boot block. The RAM loader calls it when it finds that the boot area must change."
+  },
+  "0x00001768": {
+    "name": "flash_select_ew1",
+    "orig_name": "sub_1768",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Runs from RAM at `0xFFDF88`. Selects erase/write mode EW1 with 16-bit writes via `0x1882` and returns 0. First step of the application erase."
+  },
+  "0x00001770": {
+    "name": "flash_get_error",
+    "orig_name": "sub_1770",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Decodes FLMSTR after an operation: 1 if FMEBSF and FMPRSF are both set (command sequence error), 2 for FMEBSF alone (erase error), 3 for FMPRSF alone (program error), 0 if clean."
+  },
+  "0x0000179E": {
+    "name": "flash_erase_block",
+    "orig_name": "sub_179E",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Erases block 0..3: enables flash commands, writes the block-erase command to the start address taken from the table copy at `0xFFE5FC`, waits for FMRDY and returns 0, or clears the status and returns 1 on error or if the index is above 3."
+  },
+  "0x000017EC": {
+    "name": "flash_erase_class",
+    "orig_name": "sub_17EC",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Walks blocks 3 down to 0 and erases each whose class word equals the argument (0 = application, 1 = boot), allowing three attempts per block. Returns 1 if a block fails, 0 when done."
+  },
+  "0x0000183E": {
+    "name": "flash_erase_with_retry",
+    "orig_name": "sub_183E",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Takes {block, tries}; repeats the block erase while it returns 1, decrementing `tries`. A non-zero `tries` on return means success."
+  },
+  "0x00001870": {
+    "name": "flash_mode_ew0",
+    "orig_name": "sub_1870",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "FLMCR1: clears FMEWMOD (EW0 mode, CPU keeps running from RAM) and sets FMWUS (word writes). Not called in this image."
+  },
+  "0x00001882": {
+    "name": "flash_mode_ew1",
+    "orig_name": "sub_1882",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "FLMCR1: sets both FMEWMOD (EW1 mode) and FMWUS; reached through `0x1768`."
+  },
+  "0x00001894": {
+    "name": "flash_cmd_block_erase",
+    "orig_name": "sub_1894",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Issues the two-word block-erase command `0x2020`, `0xD0D0` at the flash address in ER0."
+  },
+  "0x000018A2": {
+    "name": "flash_cmd_program_4",
+    "orig_name": "sub_18A2",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Issues the program command `0x4141` followed by the two data words of ER1 at the flash address in ER0 (4 bytes per command). Copied to RAM but unused, since the RAM loader has its own copy."
+  },
+  "0x000018B2": {
+    "name": "flash_cmd_clear_status",
+    "orig_name": "sub_18B2",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Writes the clear-status command `0x5050` to the flash address in ER0 after a failed operation."
+  },
+  "0x000018BA": {
+    "name": "flash_cmd_enable",
+    "orig_name": "sub_18BA",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_and_flash_update.md",
+    "description": "Writes FLMCR1 twice, first with FMCMDEN and FMLBD cleared, then with both set, which is the required unlock sequence for flash commands with lock bits disabled."
+  },
+  "0x000041D6": {
+    "name": "vec_default",
+    "orig_name": "App_Vec_Default",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Empty handler (a single `rts`) installed for all application vectors that are not used."
+  },
+  "0x000041D8": {
+    "name": "bcd_byte_to_bin",
+    "orig_name": "sub_41D8",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Converts one packed BCD byte (0..99) to binary with shifts and adds."
+  },
+  "0x000041EA": {
+    "name": "bcd4_to_bin",
+    "orig_name": "sub_41EA",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Converts two packed BCD bytes at ER0, high byte first, to 0..9999; works on both bytes in parallel in one 16-bit register."
+  },
+  "0x00004222": {
+    "name": "bcd8_to_bin",
+    "orig_name": "sub_4222",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Converts four packed BCD bytes to a 32-bit value: first pair x 10,000 plus second pair."
+  },
+  "0x00004248": {
+    "name": "bcd10_to_bin",
+    "orig_name": "sub_4248",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Converts five packed BCD bytes (up to 10 digits) to a 32-bit value: first byte x 100,000,000 plus the remaining eight digits. Turns the received frequency into Hz."
+  },
+  "0x00004272": {
+    "name": "app_main",
+    "orig_name": "sub_4272",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Standby loop and main loop. Sleeps in software standby with IRQ1 enabled until a frame `FB 01 FE` arrives, then initialises ports, timer, TX-line cache, diode scan, band-edge copy, D/A and serial input, sets all \"force update\" flags plus the \"no frequency yet\" TX block, and runs the eight-step main loop forever. The C listing shows the loop tail at 0x4B0A as part of this function."
+  },
+  "0x000042B6": {
+    "name": "isr_irq1_main_request",
+    "orig_name": "App_Vec_023",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "IRQ1 handler: sets `FFE1D5` = 1 and clears the interrupt flag. The transfer itself is done by the main loop."
+  },
+  "0x00004310": {
+    "name": "port_init_standby",
+    "orig_name": "sub_4310",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Loads data and direction registers for the low-power state: most synthesizer pins become inputs, only P13/P15-P17 (low), P27, P66, PB4 and PB5 (high) and the P30-P35 group stay driven."
+  },
+  "0x0000434E": {
+    "name": "timebase_init",
+    "orig_name": "sub_434E",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Clears the tick dividers, un-gates Timer RC, selects clock/4, sets compare A to now + 2457 counts (0.5 ms at the inferred 19.6608 MHz), starts it and enables the compare interrupt."
+  },
+  "0x0000437E": {
+    "name": "isr_timebase_tick",
+    "orig_name": "App_Vec_071",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Timer RC compare A: advances GRA (`0xFFFF82`) by 2457, clears IMFA (`0xFFFF8D` bit 0), and increments cascaded counters for 0.5, 1 (8- and 16-bit), 2, 4, 10 (mod-5 divider off 2 ms) and 100 ms (8- and 16-bit; master divider wraps at 200 ticks). Nothing in the firmware reads the counters."
+  },
+  "0x00004418": {
+    "name": "sci_set_baud",
+    "orig_name": "sub_4418",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Arguments: R0L = SCI channel index, R0H = rate index, R1L = 1 to wait one bit time. Writes SMR and BRR of that channel from the table at 0x61BC through the register pointers at 0x61D4."
+  },
+  "0x00004462": {
+    "name": "freq_to_band_index",
+    "orig_name": "sub_4462",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Returns the row 0..8 of the VCO table for a frequency in Hz, using the limits 15, 30, 60, 74.8, 108, 115.513, 148.000001 and 400 MHz; starts from the middle entry to save compares."
+  },
+  "0x000044AE": {
+    "name": "link_init",
+    "orig_name": "sub_44AE",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Clears the 28-byte receive state block, keeps P25 as serial clock with P26/P27 as port pins, un-gates SCI3_2 and sets clocked synchronous mode with external clock."
+  },
+  "0x000044EE": {
+    "name": "dtc_enable_clock",
+    "orig_name": "sub_44EE",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Clears the DTC module-stop bit (MSTCR1 bit 2) so that link transfers can run without CPU help."
+  },
+  "0x000044F4": {
+    "name": "link_get_state",
+    "orig_name": "sub_44F4",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Returns the link state byte `FFE285`: 0 idle, 1 receiving, 2 sending, 3 receive overrun."
+  },
+  "0x000044FA": {
+    "name": "isr_link_rx",
+    "orig_name": "App_Vec_041_042",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "SCI3_2 receive-full/error handler: clears RDRF and the receive interrupt enable; if an overrun occurred clears it and sets link state 3, else state 0. Runs only when the DTC count expires or on error."
+  },
+  "0x00004522": {
+    "name": "isr_link_tx_empty",
+    "orig_name": "App_Vec_043",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "SCI3_2 transmit-empty handler, reached after the DTC loaded the last byte: disables that interrupt and enables transmit-end instead."
+  },
+  "0x0000453A": {
+    "name": "isr_link_tx_end",
+    "orig_name": "App_Vec_044",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "SCI3_2 transmit-end handler: disables the transmitter, drives P27 high again, returns it to port function and marks the link idle."
+  },
+  "0x0000455C": {
+    "name": "link_receive_frame",
+    "orig_name": "sub_455C",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Waits for an idle link (`FFE285 == 0`), arms DTC descriptor `FFEF68` for up to 21 bytes into `FFE26A`, routes P26 to RXD_2, enables SCI3_2 RIE/RE, drives PB5 low and waits until P11 returns high or overrun (`FFE285 == 3`). Releases PB5, disables RE, returns P26 to port mode, disarms the DTC, stores `21 - remaining` in `FFE284`, checks length >= 3, first byte `FB`/`FC`, last byte `FE` and no overrun, dispatches via `0x4982`, and resets `FFE285` to 0. Returns 1 = invalid, 2 = wake-up command, 3 = update command, 4 = parameters stored."
+  },
+  "0x00004648": {
+    "name": "link_store_parameters",
+    "orig_name": "sub_4648",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Parses an `FC` frame: byte 1 is the first parameter number (0..15), the rest are stored by a fall-through switch into `FFE142..E151`, each setting its pending bit in `FFE1D7`. Masks parameters 0, 7 and 12 to a nibble, maps the mode code through table 0x6254 and un-escapes `FF n` for the two D/A values."
+  },
+  "0x000048C0": {
+    "name": "apply_flag_byte",
+    "orig_name": "sub_48C0",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Runs when parameter 15 was received (`FFE1D7` bit 2). Bit 6 copies to `FFE141` bit 6 and schedules synthesizer init plus retune; a change of bit 0 or 1 (or the first pass, `FFE1D8` bit 4) schedules a retune; a change of bit 2 (or the first pass) updates `FFE141` bit 2 and switches the external serial receiver via `0x5972`; bits 5 and 4 queue a version or input report. One-shot bits (4..6 in `FFE151`) and `FFE1D8` bit 4 are cleared afterwards."
+  },
+  "0x00004982": {
+    "name": "link_dispatch_frame",
+    "orig_name": "sub_4982",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Looks at the first two bytes of a received frame: `FB 01` returns 2, `FB 02` returns 3, `FC` stores the parameters and returns 4, everything else returns 1."
+  },
+  "0x000049B6": {
+    "name": "link_send_frame",
+    "orig_name": "sub_49B6",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Starts a DTC transmission (descriptor `FFEF74`) of `len` (R1L) bytes from `buf` (ER0). Requires no pending IRQ1 request (`FFE1D5 == 0`) and P26 high; arms DTC, pulls P27 low, waits for P26 low (or `FFE1D5 != 0`), then sets link state 2, routes P27 to TXD_2 and enables SCI3_2 TIE/TE. Returns 1 if started, 0 if refused or interrupted by an incoming request (P27 released high, DTC disarmed)."
+  },
+  "0x00004A4C": {
+    "name": "poll_port6_inputs",
+    "orig_name": "sub_4A4C",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Copies pins P60..P65 into `FFE195`; on the first pass or when P60 or P61 changed it queues an input report. Always saves the sample to `FFE173`."
+  },
+  "0x00004AF0": {
+    "name": "poll_main_request",
+    "orig_name": "sub_4AF0",
+    "file": "00000572-00004AF0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "If IRQ1 has flagged a request, receives and stores the frame; when it was `FB 02 FE`, calls the boot ROM's update mode and never comes back."
+  },
+  "0x00004B2A": {
+    "name": "dds1_write_register",
+    "orig_name": "sub_4B2A",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Writes one AD995x register: R0L = register address, R0H = data length 1..4, ER1 = data bytes. Frames the transfer with P32 low and sends the address first."
+  },
+  "0x00004B84": {
+    "name": "dds1_write_ftw",
+    "orig_name": "sub_4B84",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Writes the four-byte tuning word at ER0 to AD995x register 4 (FTW0), chip select on P32."
+  },
+  "0x00004BB4": {
+    "name": "dds1_write_amplitude",
+    "orig_name": "sub_4BB4",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Writes a two-byte amplitude scale factor at ER0 to AD995x register 2 (ASF)."
+  },
+  "0x00004BDC": {
+    "name": "dds2_write_word",
+    "orig_name": "sub_4BDC",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Sends one 16-bit word to the AD9833 type generator, high byte first, with FSYNC (P35) low; leaves the clock high."
+  },
+  "0x00004BFC": {
+    "name": "select_vco_pins",
+    "orig_name": "sub_4BFC",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Looks up the VCO, divider and P67 settings for the current band (in WFM for f + 10.245 MHz) and stores them in `FFE2AB..AD` for the pin writer."
+  },
+  "0x00004C4C": {
+    "name": "synth_init",
+    "orig_name": "sub_4C4C",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Releases the AD995x from reset (P66), loads its six registers from 0x6276, applies them, turns all VCO/divider pins off, sends the eight AD9833 start-up words from 0x6266, and marks both cached tuning words invalid so that the next tune rewrites them."
+  },
+  "0x00004D80": {
+    "name": "synth_task",
+    "orig_name": "sub_4D80",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Main-loop step. If initialisation was requested, drops the TX lines and runs `synth_init`. Then, if tuning data is pending and the synthesizer is up, applies the parameters and programs the first and third LO unless the parameter step defers the change."
+  },
+  "0x00004DC4": {
+    "name": "lo1_program_entry",
+    "orig_name": "sub_4DC4",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Takes a snapshot of frequency, mode, RIT enable (forced off while TX or flag bit 1 is set), RIT offset and RTTY shift index into `FFE28E..E29E`, then jumps to the first-LO calculation at 0x4E36."
+  },
+  "0x00004E06": {
+    "name": "lo1_lo3_program",
+    "orig_name": "sub_4E06",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Contains three parts. 0x4E06: snapshot for the third LO and jump to 0x526C. 0x4E36: first LO, computes FTW = round(LO1/N * 2^32 / 372.096 MHz) with N = 2, 4 or 8, picks the amplitude, writes only changed registers to the AD995x and only changed VCO/divider pins. 0x526C: third LO, computes round(LO3 * 2^28 / 10.336 MHz) around 419 kHz with CW pitch and RTTY terms, writes it to the idle AD9833 frequency register and toggles the select bit, or sets sleep in WFM. Returns without writing when nothing changed."
+  },
+  "0x000054BE": {
+    "name": "apply_tuning_parameters",
+    "orig_name": "sub_54BE",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Converts the received BCD parameters to binary working values with range checks (mode <= 10, tone indices < 3, pitch 300..900 else 600), updates the band index and the TX and mode state. Returns 1 to proceed with programming, or 0 after requesting that the TX lines be dropped first, when they are active but TX is no longer allowed."
+  },
+  "0x00005692": {
+    "name": "dac_init",
+    "orig_name": "sub_5692",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Un-gates the D/A converter, zeroes both channels and enables outputs DA0 (PB6) and DA1 (PB7)."
+  },
+  "0x000056B6": {
+    "name": "update_dac_outputs",
+    "orig_name": "sub_56B6",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Runs when parameters 12..14 arrived (`FFE1D7` bit 5). Writes PB0 from parameter 12 bit 0, DADR0 from 13, and DADR1 from 14 — all three unconditionally on the first run (`FFE1D8` bit 6, cleared afterwards), and only changed values compared to `FFE13E..40` thereafter."
+  },
+  "0x00005738": {
+    "name": "send_status_report",
+    "orig_name": "sub_5738",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "If a report is pending and the link idle, builds the `FC` frame: sub-code 00 with diode bytes, version digits picked from `SX3393 SUB V3.41-E00` and `1.00-E00` and 16 zero bytes, or sub-code 20 with the port 6 byte, then sends it. On failure the pending bit is set again; on success the request bits are cleared."
+  },
+  "0x00005972": {
+    "name": "ext_serial_enable",
+    "orig_name": "sub_5972",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Argument non-zero: empties the ring, marks the relay active, clears SCI3_3 errors and enables its receiver and interrupt. Zero: disables both and marks the relay inactive."
+  },
+  "0x000059CC": {
+    "name": "ext_serial_init",
+    "orig_name": "sub_59CC",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Clears the relay buffers, un-gates SCI3_3, unlocks the pin mux and assigns P36/P37 to RXD_3/TXD_3, and sets 9600 baud, 8 data bits, no parity. Reception stays off until the Main CPU asks for it."
+  },
+  "0x00005A46": {
+    "name": "isr_ext_serial_rx",
+    "orig_name": "App_Vec_045_046",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "SCI3_3 receive/error handler: reads the byte, clears the status, and unless overrun or framing error was set stores it in the 60-byte ring at `FFE196` and flags relay work. No overflow check: old data is overwritten."
+  },
+  "0x00005A8E": {
+    "name": "ext_serial_relay",
+    "orig_name": "sub_5A8E",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Atomically (interrupts masked via CCR) clears `FFE1D7` bit 3 and snapshots ring write/read indices (`FFE1D2`/`FFE1D3`), then copies all bytes up to the snapshot into an `FD ... FE` frame at `FFE1DB` (length in `FFE255`), escaping values >= `FB` as `FF` plus low nibble. Sends via `0x49B6` when length >= 3; advances `FFE1D3` only if accepted, otherwise re-sets `FFE1D7` bit 3."
+  },
+  "0x00005B48": {
+    "name": "ext_serial_poll",
+    "orig_name": "sub_5B48",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Main-loop step: calls the relay when bytes are waiting, the relay is enabled and the link to the Main CPU is idle."
+  },
+  "0x00005B64": {
+    "name": "tx_lines_cache_invalidate",
+    "orig_name": "sub_5B64",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "C_recovered_functions.md",
+    "description": "Sets the TX output cache `FFE2B2` to FF, a value the pins can never have, so that the next `tx_lines_update` writes them. Called by `tx_lines_init` (0x5BD6)."
+  },
+  "0x00005B6C": {
+    "name": "tx_lines_update",
+    "orig_name": "sub_5B6C",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Computes the wanted TX outputs: none, or P13 plus P15, P16 or P17 according to the band's TX class (HF/50, VHF, UHF), provided the synthesizer is initialised and TX is active; writes port 1 only on change."
+  },
+  "0x00005BD6": {
+    "name": "tx_lines_init",
+    "orig_name": "sub_5BD6",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Clears the TX-active flag and sets the TX output cache `FFE2B2` to FF, so that the first `tx_lines_update` really writes the pins low."
+  },
+  "0x00005BE2": {
+    "name": "tx_gate_task",
+    "orig_name": "sub_5BE2",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Main-loop step. Compares pin P12 with the TX-active flag; goes active only if P12 is high, the TX flag is set, a frequency was received and the mode is not WFM. If the tuner asked for it, drops TX and requests a retune. Finally updates the TX lines."
+  },
+  "0x00005C52": {
+    "name": "band_edges_load",
+    "orig_name": "sub_5C52",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Fills a 33-entry table at `FFE2B8` with FFFFFFFF, then copies the TX band-edge list from 0x62F8 up to its FFFFFFFF terminator."
+  },
+  "0x00005C9C": {
+    "name": "band_edge_vhf_uhf",
+    "orig_name": "sub_5C9C",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Returns one edge of the 144 MHz pair (R0L = 0) or the 430 MHz pair (R0L non-zero); R0H = 0 for the lower, 1 for the upper edge. Reads ROM entries 6..9 at 0x62F8. Never called."
+  },
+  "0x00005CC0": {
+    "name": "scan_config_diodes",
+    "orig_name": "sub_5CC0",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Drives the eight matrix lines one at a time, reads PA4..PA7 with a 10-sample debounce, collects four bytes, stores them inverted at `FFE2B4..B7` and restores the port levels."
+  },
+  "0x00005E8C": {
+    "name": "mark_frequency_received",
+    "orig_name": "sub_5E8C",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Clears bit 4 of `FFE1D6`, which has blocked transmission since start-up; called when the first new frequency is applied."
+  },
+  "0x00005E94": {
+    "name": "bin_to_bcd3",
+    "orig_name": "sub_5E94",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Converts 0..255 to BCD: hundreds in R0H, tens and units in R0L. Unused in this image."
+  },
+  "0x00005EAC": {
+    "name": "bin16_to_bcd5",
+    "orig_name": "sub_5EAC",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Converts a 16-bit value to five BCD digits in ER0, the ten-thousands digit in E0. Unused in this image."
+  },
+  "0x00005EDC": {
+    "name": "bcd_add",
+    "orig_name": "sub_5EDC",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Adds two packed BCD numbers of `n` bytes, most significant byte first, using `daa`; result replaces the second operand, final carry is returned in R0L. No callers."
+  },
+  "0x00005F12": {
+    "name": "bcd_subtract",
+    "orig_name": "sub_5F12",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Subtracts the first packed BCD number from the second (`das`), result in the second operand, final borrow in R0L. No callers."
+  },
+  "0x00005F48": {
+    "name": "bcd_negate",
+    "orig_name": "sub_5F48",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Replaces a packed BCD number by its ten's complement and returns the borrow; used for signed display values elsewhere in Icom code, but without callers here."
+  },
+  "0x00005F74": {
+    "name": "memcpy_short",
+    "orig_name": "sub_5F74",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Copies up to 255 bytes from ER0 to ER1 with the `eepmov.b` block instruction; count on the stack. No callers."
+  },
+  "0x00005F8A": {
+    "name": "delay_long",
+    "orig_name": "sub_5F8A",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Nested busy-wait: R0L outer passes of 246 inner passes, each with a push/pop pair to slow it down. No callers."
+  },
+  "0x00005FA0": {
+    "name": "delay_loop",
+    "orig_name": "sub_5FA0",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Decrements R0 (16 bit) to zero; used for the baud-rate settle time and the diode matrix settle time."
+  },
+  "0x00005FA6": {
+    "name": "empty_function",
+    "orig_name": "nullsub_2",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "A lone `rts` after the delay routine; nothing refers to it."
+  },
+  "0x00005FA8": {
+    "name": "spi_send_byte_rising",
+    "orig_name": "sub_5FA8",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Shifts out R0L, MSB first, on P31 with clock P30 low-then-high per bit (receiver latches on the rising edge); used for the AD995x. Interrupts disabled during the byte."
+  },
+  "0x00006020": {
+    "name": "spi_send_byte_falling",
+    "orig_name": "sub_6020",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "synthesizer_and_tx_control.md",
+    "description": "Same bus with opposite clock polarity: shifts out R0L, MSB first, setting data on P31 while P30 is high and latching on the falling edge (leaving P30 low); used for the AD9833 type chip. Interrupts disabled during the byte."
+  },
+  "0x00006098": {
+    "name": "udiv32",
+    "orig_name": "sub_6098",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Unsigned 32/32 divide: quotient in ER0, remainder in ER1. Uses two `divxu.w` steps when the divisor fits in 16 bits, else a 16-step shift-and-subtract loop. In the C listings the remainder appears as `extraout_er1` or `extraout_r1` after the call."
+  },
+  "0x000060D4": {
+    "name": "mul32",
+    "orig_name": "sub_60D4",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "32 x 32 multiply returning the low 32 bits, built from three 16 x 16 products."
+  },
+  "0x000060EC": {
+    "name": "memcpy_fast",
+    "orig_name": "sub_60EC",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Copies ER2 bytes from ER0 to ER1, preserving ER0..ER3 (used by `0x6154` to recover the destination pointer). Aligns destination to even first (assumes ER2 > 0 if ER1 is odd), then moves long words and an optional trailing word — directly when ER0 is even, or assembled from byte reads when ER0 is odd — plus a final odd byte. The byte count in ER2 is a hidden argument in the Ghidra C."
+  },
+  "0x00006154": {
+    "name": "memcpy",
+    "orig_name": "sub_6154",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "C library form (destination ER0, source ER1, count on the stack): skips empty or self copies, otherwise swaps the arguments and calls the fast copy. Returns the destination."
+  },
+  "0x0000617E": {
+    "name": "memset",
+    "orig_name": "sub_617E",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "runtime_library.md",
+    "description": "Fills a buffer (ER0, value R1L, count on the stack) from the end towards the start, long words in the middle and single bytes at both ends."
+  },
+  "0x00006324": {
+    "name": "app_reset",
+    "orig_name": "App_Vec_000_Reset",
+    "file": "00004B2A-00006324.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_link_and_system.md",
+    "description": "Application entry called by the boot ROM: routes P11 to IRQ1, sets all nine interrupt priority registers to `0xFF`, clears pending IRQs, initialises the link and DTC, zeroes the working RAM, loads the standby port state and calls `app_main`."
+  }
+}

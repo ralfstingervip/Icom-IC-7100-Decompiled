@@ -1,0 +1,322 @@
+{
+  "target": "main_loader",
+  "summary": {
+    "nodes": 11,
+    "edges": 12,
+    "raw_edges": 12,
+    "documented_functions_total": 11,
+    "extra_functions_not_in_ida_cg": 0,
+    "roots": 1,
+    "leaves": 4,
+    "isolated": 0,
+    "duplicate_name_groups": 0,
+    "unmapped_nodes": 0,
+    "unmapped_edges": 0,
+    "asymmetric_edges": 0,
+    "dummy_names_remaining": 0
+  },
+  "top_callees": [
+    {
+      "name": "fcu_wait_ready",
+      "ea": "0x00000480",
+      "in_degree": 3,
+      "out_degree": 1,
+      "doc_file": "main_loader.md",
+      "description": "Waits for FSTATR0 ready with a poll limit (limit 0 = check errors only). Returns 0 if clean, 1 after clearing an illegal, erase or program error, 2 after a timeout or FCU error, for which it resets the FCU."
+    },
+    {
+      "name": "sci_send_byte",
+      "ea": "0x00000320",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "main_loader.md",
+      "description": "Sends one byte on SCI2 with the receiver disabled, waits for transmit end, reads RDR once to discard anything pending and enables the receiver again."
+    },
+    {
+      "name": "delay_ms",
+      "ea": "0x00000341",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "main_loader.md",
+      "description": "Busy-wait of R1 outer passes with 0x125C inner passes each. The unit of about one millisecond is inferred from the loop length, not measured."
+    },
+    {
+      "name": "cmd_dispatch",
+      "ea": "0x00000359",
+      "in_degree": 1,
+      "out_degree": 4,
+      "doc_file": "main_loader.md",
+      "description": "Executes one frame: `00` program and verify (260 bytes), `01` big-endian 16-bit byte sum over the 1 MB flash (3 bytes, resets the 20-command counter), `08` compare (260 bytes), `0F` delayed watchdog reset (2 bytes). Frames of the wrong length perform no flash action and send no reply (for `00`/`08`, the unused 20-command counter still increments)."
+    },
+    {
+      "name": "verify_flash_page",
+      "ea": "0x0000040C",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "main_loader.md",
+      "description": "Compares 256 frame bytes with flash, sets the session flag on a difference and then, because its address test is always true, calls the routine at RAM address 0 and returns the flag. Hangs if that routine reports a failure."
+    },
+    {
+      "name": "fcu_reset",
+      "ea": "0x00000460",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "main_loader.md",
+      "description": "Resets the flash control unit: FRESETR = `CC01`, a delay of 0x286 loops, FRESETR = `CC00`."
+    },
+    {
+      "name": "fcu_enter_read_mode",
+      "ea": "0x000004F9",
+      "in_degree": 1,
+      "out_degree": 1,
+      "doc_file": "main_loader.md",
+      "description": "Waits for the FCU, leaves program/erase mode through FENTRYR, waits until the register reads 0 and re-enables write protection (FWEPROR = 2)."
+    },
+    {
+      "name": "fcu_enter_pe_mode",
+      "ea": "0x0000051E",
+      "in_degree": 1,
+      "out_degree": 1,
+      "doc_file": "main_loader.md",
+      "description": "Enters program/erase mode (FENTRYR `AA00`, `AA01`), permits writing (FWEPROR = 1) and returns the result of an error check."
+    },
+    {
+      "name": "fcu_program_256b",
+      "ea": "0x0000053D",
+      "in_degree": 1,
+      "out_degree": 3,
+      "doc_file": "main_loader.md",
+      "description": "Programs one 256-byte page with the command sequence `E8`, `80`, 128 words, `D0` and waits for completion. Returns the wait result, and goes back to read mode only on success."
+    },
+    {
+      "name": "flash_program_and_verify",
+      "ea": "0x00000597",
+      "in_degree": 1,
+      "out_degree": 1,
+      "doc_file": "main_loader.md",
+      "description": "Programs the page addressed by frame bytes 1..3 and reads it back; repeats up to 999 times on a mismatch or program error, but gives up at once after an FCU timeout. Returns 0 on success, 1 on failure."
+    }
+  ],
+  "top_callers": [
+    {
+      "name": "cmd_dispatch",
+      "ea": "0x00000359",
+      "out_degree": 4,
+      "in_degree": 1,
+      "doc_file": "main_loader.md",
+      "description": "Executes one frame: `00` program and verify (260 bytes), `01` big-endian 16-bit byte sum over the 1 MB flash (3 bytes, resets the 20-command counter), `08` compare (260 bytes), `0F` delayed watchdog reset (2 bytes). Frames of the wrong length perform no flash action and send no reply (for `00`/`08`, the unused 20-command counter still increments)."
+    },
+    {
+      "name": "fcu_program_256b",
+      "ea": "0x0000053D",
+      "out_degree": 3,
+      "in_degree": 1,
+      "doc_file": "main_loader.md",
+      "description": "Programs one 256-byte page with the command sequence `E8`, `80`, 128 words, `D0` and waits for completion. Returns the wait result, and goes back to read mode only on success."
+    },
+    {
+      "name": "loader_main",
+      "ea": "0x0000027C",
+      "out_degree": 1,
+      "in_degree": 0,
+      "doc_file": "main_loader.md",
+      "description": "Endless receive loop on SCI2: checks the abort input, clears framing/parity errors, decrypts each byte, handles `FE`, `FD` and `FF`, stores up to 260 bytes on the stack (resetting the buffer on overflow and ignoring empty frames) and calls the dispatcher when a frame ends."
+    },
+    {
+      "name": "fcu_wait_ready",
+      "ea": "0x00000480",
+      "out_degree": 1,
+      "in_degree": 3,
+      "doc_file": "main_loader.md",
+      "description": "Waits for FSTATR0 ready with a poll limit (limit 0 = check errors only). Returns 0 if clean, 1 after clearing an illegal, erase or program error, 2 after a timeout or FCU error, for which it resets the FCU."
+    },
+    {
+      "name": "fcu_enter_read_mode",
+      "ea": "0x000004F9",
+      "out_degree": 1,
+      "in_degree": 1,
+      "doc_file": "main_loader.md",
+      "description": "Waits for the FCU, leaves program/erase mode through FENTRYR, waits until the register reads 0 and re-enables write protection (FWEPROR = 2)."
+    },
+    {
+      "name": "fcu_enter_pe_mode",
+      "ea": "0x0000051E",
+      "out_degree": 1,
+      "in_degree": 1,
+      "doc_file": "main_loader.md",
+      "description": "Enters program/erase mode (FENTRYR `AA00`, `AA01`), permits writing (FWEPROR = 1) and returns the result of an error check."
+    },
+    {
+      "name": "flash_program_and_verify",
+      "ea": "0x00000597",
+      "out_degree": 1,
+      "in_degree": 1,
+      "doc_file": "main_loader.md",
+      "description": "Programs the page addressed by frame bytes 1..3 and reads it back; repeats up to 999 times on a mismatch or program error, but gives up at once after an FCU timeout. Returns 0 on success, 1 on failure."
+    }
+  ],
+  "nodes": {
+    "loader_main": {
+      "ea": "0x0000027C",
+      "orig_name": "loader_main",
+      "description": "Endless receive loop on SCI2: checks the abort input, clears framing/parity errors, decrypts each byte, handles `FE`, `FD` and `FF`, stores up to 260 bytes on the stack (resetting the buffer on overflow and ignoring empty frames) and calls the dispatcher when a frame ends.",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "cmd_dispatch"
+      ]
+    },
+    "sci_send_byte": {
+      "ea": "0x00000320",
+      "orig_name": "sci_send_byte",
+      "description": "Sends one byte on SCI2 with the receiver disabled, waits for transmit end, reads RDR once to discard anything pending and enables the receiver again.",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "cmd_dispatch"
+      ],
+      "callees": []
+    },
+    "delay_ms": {
+      "ea": "0x00000341",
+      "orig_name": "delay_ms",
+      "description": "Busy-wait of R1 outer passes with 0x125C inner passes each. The unit of about one millisecond is inferred from the loop length, not measured.",
+      "confidence": "med",
+      "doc_file": "main_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "cmd_dispatch"
+      ],
+      "callees": []
+    },
+    "cmd_dispatch": {
+      "ea": "0x00000359",
+      "orig_name": "cmd_dispatch",
+      "description": "Executes one frame: `00` program and verify (260 bytes), `01` big-endian 16-bit byte sum over the 1 MB flash (3 bytes, resets the 20-command counter), `08` compare (260 bytes), `0F` delayed watchdog reset (2 bytes). Frames of the wrong length perform no flash action and send no reply (for `00`/`08`, the unused 20-command counter still increments).",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 1,
+      "out_degree": 4,
+      "callers": [
+        "loader_main"
+      ],
+      "callees": [
+        "delay_ms",
+        "flash_program_and_verify",
+        "sci_send_byte",
+        "verify_flash_page"
+      ]
+    },
+    "verify_flash_page": {
+      "ea": "0x0000040C",
+      "orig_name": "verify_flash_page",
+      "description": "Compares 256 frame bytes with flash, sets the session flag on a difference and then, because its address test is always true, calls the routine at RAM address 0 and returns the flag. Hangs if that routine reports a failure.",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "cmd_dispatch"
+      ],
+      "callees": []
+    },
+    "fcu_reset": {
+      "ea": "0x00000460",
+      "orig_name": "fcu_reset",
+      "description": "Resets the flash control unit: FRESETR = `CC01`, a delay of 0x286 loops, FRESETR = `CC00`.",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "fcu_wait_ready"
+      ],
+      "callees": []
+    },
+    "fcu_wait_ready": {
+      "ea": "0x00000480",
+      "orig_name": "fcu_wait_ready",
+      "description": "Waits for FSTATR0 ready with a poll limit (limit 0 = check errors only). Returns 0 if clean, 1 after clearing an illegal, erase or program error, 2 after a timeout or FCU error, for which it resets the FCU.",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 3,
+      "out_degree": 1,
+      "callers": [
+        "fcu_enter_pe_mode",
+        "fcu_enter_read_mode",
+        "fcu_program_256b"
+      ],
+      "callees": [
+        "fcu_reset"
+      ]
+    },
+    "fcu_enter_read_mode": {
+      "ea": "0x000004F9",
+      "orig_name": "fcu_enter_read_mode",
+      "description": "Waits for the FCU, leaves program/erase mode through FENTRYR, waits until the register reads 0 and re-enables write protection (FWEPROR = 2).",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "fcu_program_256b"
+      ],
+      "callees": [
+        "fcu_wait_ready"
+      ]
+    },
+    "fcu_enter_pe_mode": {
+      "ea": "0x0000051E",
+      "orig_name": "fcu_enter_pe_mode",
+      "description": "Enters program/erase mode (FENTRYR `AA00`, `AA01`), permits writing (FWEPROR = 1) and returns the result of an error check.",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "fcu_program_256b"
+      ],
+      "callees": [
+        "fcu_wait_ready"
+      ]
+    },
+    "fcu_program_256b": {
+      "ea": "0x0000053D",
+      "orig_name": "fcu_program_256b",
+      "description": "Programs one 256-byte page with the command sequence `E8`, `80`, 128 words, `D0` and waits for completion. Returns the wait result, and goes back to read mode only on success.",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "flash_program_and_verify"
+      ],
+      "callees": [
+        "fcu_enter_pe_mode",
+        "fcu_enter_read_mode",
+        "fcu_wait_ready"
+      ]
+    },
+    "flash_program_and_verify": {
+      "ea": "0x00000597",
+      "orig_name": "flash_program_and_verify",
+      "description": "Programs the page addressed by frame bytes 1..3 and reads it back; repeats up to 999 times on a mismatch or program error, but gives up at once after an FCU timeout. Returns 0 on success, 1 on failure.",
+      "confidence": "high",
+      "doc_file": "main_loader.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "cmd_dispatch"
+      ],
+      "callees": [
+        "fcu_program_256b"
+      ]
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "0x2000000C": {
+    "name": "usart_send_wait",
+    "orig_name": "sub_2000000C",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Writes one byte to USART3 and waits until the transmission-complete flag (SR bit 6) is set."
+  },
+  "0x20000026": {
+    "name": "usart_send_half_duplex",
+    "orig_name": "sub_20000026",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Disables the USART3 receiver, sends one byte and enables the receiver again. Used for every reply."
+  },
+  "0x20000042": {
+    "name": "send_error_and_hang",
+    "orig_name": "sub_20000042",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Sends the text `ERROR` and stops in an endless loop."
+  },
+  "0x20000064": {
+    "name": "usart_receive",
+    "orig_name": "sub_20000064",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Waits without timeout for RXNE (SR bit 5) and returns the received byte."
+  },
+  "0x2000007E": {
+    "name": "flash_program_page",
+    "orig_name": "sub_2000007E",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Programs 64 halfwords from the frame at the 24-bit offset in frame bytes 1..3. Returns 4 (complete) immediately for offsets below `0x1000`; otherwise unlocks, writes until the first status other than 4, locks and returns that status."
+  },
+  "0x200000C8": {
+    "name": "compare_boot_page",
+    "orig_name": "sub_200000C8",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Compares 128 frame bytes with flash (loop unrolled by eight) and sets the session flag on a difference. From `0x08002780` up it calls the bootloader's boot-page eraser if the flag is set and returns the flag; for lower addresses it returns 0."
+  },
+  "0x20000168": {
+    "name": "command_dispatch",
+    "orig_name": "sub_20000168",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Executes one frame: program (`00`), checksum (`01`), boot compare (`08`), end of session (`0F`, with a system reset for argument 1). Frames of the wrong length get no reply."
+  },
+  "0x2000023A": {
+    "name": "loader_main",
+    "orig_name": "Loader_Main",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Endless loop: receives and decrypts bytes, handles start, end and escape bytes, collects the frame on the stack and calls the dispatcher with the byte count plus one."
+  },
+  "0x200002AE": {
+    "name": "loader_entry",
+    "orig_name": "sub_200002AE",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Entry thunk placed after the main function; only calls `Loader_Main`."
+  },
+  "0x200002D4": {
+    "name": "usart_write_data",
+    "orig_name": "sub_200002D4",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Writes the low 9 bits of the argument to the USART data register at offset 4."
+  },
+  "0x200002DC": {
+    "name": "usart_read_data",
+    "orig_name": "sub_200002DC",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Reads the USART data register and returns its low 9 bits."
+  },
+  "0x200002E4": {
+    "name": "usart_flag_is_set",
+    "orig_name": "sub_200002E4",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Returns 1 if any bit of the given mask is set in the USART status register."
+  },
+  "0x200002F4": {
+    "name": "flash_unlock_both_banks",
+    "orig_name": "sub_200002F4",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Writes the two unlock keys to FLASH_KEYR and then to FLASH_KEYR2 (64 bytes higher)."
+  },
+  "0x20000304": {
+    "name": "flash_lock_both_banks",
+    "orig_name": "sub_20000304",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Sets the LOCK bit (0x80) in FLASH_CR and FLASH_CR2."
+  },
+  "0x20000318": {
+    "name": "flash_program_halfword",
+    "orig_name": "sub_20000318",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Programs one halfword: waits for bank 1, chooses CR or CR2 by address, sets PG, writes, waits for that bank and clears PG. Returns the status code. The first wait looks at bank 1 even for bank 2 addresses."
+  },
+  "0x20000374": {
+    "name": "flash_clear_flags",
+    "orig_name": "sub_20000374",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Writes a flag mask to FLASH_SR, or to FLASH_SR2 if bit 31 of the mask is set, the convention of ST's peripheral library."
+  },
+  "0x20000382": {
+    "name": "flash_status_bank1",
+    "orig_name": "sub_20000382",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Reads FLASH_SR and returns 1 for BSY, 2 for PGERR, 3 for WRPRTERR, otherwise 4."
+  },
+  "0x200003A4": {
+    "name": "flash_status_bank2",
+    "orig_name": "sub_200003A4",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "The same decoding for the second bank's register FLASH_SR2."
+  },
+  "0x200003E4": {
+    "name": "flash_wait_ready",
+    "orig_name": "sub_200003E4",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Polls the bank 1 status while it is busy, up to the given count; returns the final status or 5 on timeout. Used before a write."
+  },
+  "0x20000400": {
+    "name": "flash_wait_bank1",
+    "orig_name": "sub_20000400",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Second copy of the bank 1 wait, used after a write to the lower 512 KB."
+  },
+  "0x20000420": {
+    "name": "flash_wait_bank2",
+    "orig_name": "sub_20000420",
+    "file": "2000000C-20000420.c",
+    "decompiler": "hexrays",
+    "confidence": "high",
+    "doc_file": "controller_loader.md",
+    "description": "Wait after a write to the upper bank, polling the FLASH_SR2 decoder; 5 means timeout."
+  }
+}

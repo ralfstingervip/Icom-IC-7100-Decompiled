@@ -1,0 +1,1343 @@
+{
+  "Boot_Vec_001": {
+    "ea": "0x00000572",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_002": {
+    "ea": "0x0000058C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_003": {
+    "ea": "0x000005A6",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_004": {
+    "ea": "0x000005C0",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_005": {
+    "ea": "0x000005DA",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_006": {
+    "ea": "0x000005F4",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_007": {
+    "ea": "0x0000060E",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_008": {
+    "ea": "0x00000628",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_009": {
+    "ea": "0x00000642",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_010": {
+    "ea": "0x0000065C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_011": {
+    "ea": "0x00000676",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_012": {
+    "ea": "0x00000690",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_013": {
+    "ea": "0x000006AA",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_014": {
+    "ea": "0x000006C4",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_015": {
+    "ea": "0x000006DE",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_016": {
+    "ea": "0x000006F8",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_017": {
+    "ea": "0x00000712",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_018": {
+    "ea": "0x0000072C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_019": {
+    "ea": "0x00000746",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_020": {
+    "ea": "0x00000760",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_021": {
+    "ea": "0x0000077A",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_022": {
+    "ea": "0x00000794",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_023": {
+    "ea": "0x000007AE",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_024": {
+    "ea": "0x000007C8",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_025": {
+    "ea": "0x000007E2",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_026": {
+    "ea": "0x000007FC",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_027": {
+    "ea": "0x00000816",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_028": {
+    "ea": "0x00000830",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_029": {
+    "ea": "0x0000084A",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_030": {
+    "ea": "0x00000864",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_031": {
+    "ea": "0x0000087E",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_032": {
+    "ea": "0x00000898",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_033": {
+    "ea": "0x000008B2",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_034": {
+    "ea": "0x000008CC",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_035": {
+    "ea": "0x000008E6",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_036": {
+    "ea": "0x00000900",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_037": {
+    "ea": "0x0000091A",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_038": {
+    "ea": "0x00000934",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_039": {
+    "ea": "0x0000094E",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_040": {
+    "ea": "0x00000968",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_041": {
+    "ea": "0x00000982",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_042": {
+    "ea": "0x0000099C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_043": {
+    "ea": "0x000009B6",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_044": {
+    "ea": "0x000009D0",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_045": {
+    "ea": "0x000009EA",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_046": {
+    "ea": "0x00000A04",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_047": {
+    "ea": "0x00000A1E",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_048": {
+    "ea": "0x00000A38",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_049": {
+    "ea": "0x00000A52",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_050": {
+    "ea": "0x00000A6C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_051": {
+    "ea": "0x00000A86",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_052": {
+    "ea": "0x00000AA0",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_053": {
+    "ea": "0x00000ABA",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_054": {
+    "ea": "0x00000AD4",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_055": {
+    "ea": "0x00000AEE",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_056": {
+    "ea": "0x00000B08",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_057": {
+    "ea": "0x00000B22",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_058": {
+    "ea": "0x00000B3C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_059": {
+    "ea": "0x00000B56",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_060": {
+    "ea": "0x00000B70",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_061": {
+    "ea": "0x00000B8A",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_062": {
+    "ea": "0x00000BA4",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_063": {
+    "ea": "0x00000BBE",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_064": {
+    "ea": "0x00000BD8",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_065": {
+    "ea": "0x00000BF2",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_066": {
+    "ea": "0x00000C0C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_067": {
+    "ea": "0x00000C26",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_068": {
+    "ea": "0x00000C40",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_069": {
+    "ea": "0x00000C5A",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_070": {
+    "ea": "0x00000C74",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_071": {
+    "ea": "0x00000C8E",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_072": {
+    "ea": "0x00000CA8",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_073": {
+    "ea": "0x00000CC2",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_074": {
+    "ea": "0x00000CDC",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_075": {
+    "ea": "0x00000CF6",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_076": {
+    "ea": "0x00000D10",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_077": {
+    "ea": "0x00000D2A",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_078": {
+    "ea": "0x00000D44",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_079": {
+    "ea": "0x00000D5E",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_080": {
+    "ea": "0x00000D78",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_081": {
+    "ea": "0x00000D92",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_082": {
+    "ea": "0x00000DAC",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_083": {
+    "ea": "0x00000DC6",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_084": {
+    "ea": "0x00000DE0",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_085": {
+    "ea": "0x00000DFA",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_086": {
+    "ea": "0x00000E14",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_087": {
+    "ea": "0x00000E2E",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_088": {
+    "ea": "0x00000E48",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_089": {
+    "ea": "0x00000E62",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_090": {
+    "ea": "0x00000E7C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_091": {
+    "ea": "0x00000E96",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_092": {
+    "ea": "0x00000EB0",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_093": {
+    "ea": "0x00000ECA",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_094": {
+    "ea": "0x00000EE4",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_095": {
+    "ea": "0x00000EFE",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_096": {
+    "ea": "0x00000F18",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_097": {
+    "ea": "0x00000F32",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_098": {
+    "ea": "0x00000F4C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_099": {
+    "ea": "0x00000F66",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_100": {
+    "ea": "0x00000F80",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_101": {
+    "ea": "0x00000F9A",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_102": {
+    "ea": "0x00000FB4",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_103": {
+    "ea": "0x00000FCE",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_104": {
+    "ea": "0x00000FE8",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_105": {
+    "ea": "0x00001002",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_106": {
+    "ea": "0x0000101C",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_107": {
+    "ea": "0x00001036",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_108": {
+    "ea": "0x00001050",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_109": {
+    "ea": "0x0000106A",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_110": {
+    "ea": "0x00001084",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_111": {
+    "ea": "0x0000109E",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_112": {
+    "ea": "0x000010B8",
+    "callers": [],
+    "callees": []
+  },
+  "Boot_Vec_000_Reset": {
+    "ea": "0x000010D2",
+    "callers": [],
+    "callees": [
+      "sub_1176",
+      "sub_1674",
+      "sub_171E"
+    ]
+  },
+  "sub_1176": {
+    "ea": "0x00001176",
+    "callers": [
+      "Boot_Vec_000_Reset"
+    ],
+    "callees": [
+      "sub_16CC"
+    ]
+  },
+  "sub_1196": {
+    "ea": "0x00001196",
+    "callers": [
+      "sub_1200",
+      "sub_12AC",
+      "sub_12E4"
+    ],
+    "callees": []
+  },
+  "sub_1200": {
+    "ea": "0x00001200",
+    "callers": [
+      "sub_1272",
+      "sub_12E4",
+      "sub_1452"
+    ],
+    "callees": [
+      "sub_1196"
+    ]
+  },
+  "sub_1272": {
+    "ea": "0x00001272",
+    "callers": [
+      "sub_1452",
+      "sub_1674"
+    ],
+    "callees": [
+      "sub_1200"
+    ]
+  },
+  "sub_1292": {
+    "ea": "0x00001292",
+    "callers": [
+      "sub_12AC"
+    ],
+    "callees": []
+  },
+  "sub_12AC": {
+    "ea": "0x000012AC",
+    "callers": [
+      "sub_1452"
+    ],
+    "callees": [
+      "sub_1196",
+      "sub_1292"
+    ]
+  },
+  "sub_12E4": {
+    "ea": "0x000012E4",
+    "callers": [
+      "sub_1674"
+    ],
+    "callees": [
+      "sub_1196",
+      "sub_1200",
+      "sub_16CC"
+    ]
+  },
+  "sub_1346": {
+    "ea": "0x00001346",
+    "callers": [
+      "sub_1452"
+    ],
+    "callees": [
+      "sub_16CC"
+    ]
+  },
+  "sub_13BA": {
+    "ea": "0x000013BA",
+    "callers": [
+      "sub_140A"
+    ],
+    "callees": []
+  },
+  "sub_140A": {
+    "ea": "0x0000140A",
+    "callers": [
+      "sub_1452"
+    ],
+    "callees": [
+      "sub_13BA"
+    ]
+  },
+  "sub_142E": {
+    "ea": "0x0000142E",
+    "callers": [
+      "sub_1452"
+    ],
+    "callees": []
+  },
+  "sub_1452": {
+    "ea": "0x00001452",
+    "callers": [
+      "sub_1674"
+    ],
+    "callees": [
+      "sub_1200",
+      "sub_1272",
+      "sub_12AC",
+      "sub_1346",
+      "sub_140A",
+      "sub_142E",
+      "sub_16FA"
+    ]
+  },
+  "sub_1638": {
+    "ea": "0x00001638",
+    "callers": [
+      "sub_1674"
+    ],
+    "callees": []
+  },
+  "sub_1674": {
+    "ea": "0x00001674",
+    "callers": [
+      "Boot_Vec_000_Reset",
+      "sub_4AF0"
+    ],
+    "callees": [
+      "sub_1272",
+      "sub_12E4",
+      "sub_1452",
+      "sub_1638"
+    ]
+  },
+  "sub_16CC": {
+    "ea": "0x000016CC",
+    "callers": [
+      "sub_1176",
+      "sub_12E4",
+      "sub_1346"
+    ],
+    "callees": []
+  },
+  "sub_16FA": {
+    "ea": "0x000016FA",
+    "callers": [
+      "sub_1452"
+    ],
+    "callees": []
+  },
+  "sub_171E": {
+    "ea": "0x0000171E",
+    "callers": [
+      "Boot_Vec_000_Reset",
+      "sub_4272"
+    ],
+    "callees": []
+  },
+  "sub_1760": {
+    "ea": "0x00001760",
+    "callers": [],
+    "callees": []
+  },
+  "sub_1768": {
+    "ea": "0x00001768",
+    "callers": [],
+    "callees": []
+  },
+  "sub_1770": {
+    "ea": "0x00001770",
+    "callers": [
+      "sub_179E"
+    ],
+    "callees": []
+  },
+  "sub_179E": {
+    "ea": "0x0000179E",
+    "callers": [],
+    "callees": [
+      "sub_1770"
+    ]
+  },
+  "sub_17EC": {
+    "ea": "0x000017EC",
+    "callers": [],
+    "callees": [
+      "sub_183E"
+    ]
+  },
+  "sub_183E": {
+    "ea": "0x0000183E",
+    "callers": [
+      "sub_17EC"
+    ],
+    "callees": []
+  },
+  "sub_1870": {
+    "ea": "0x00001870",
+    "callers": [],
+    "callees": []
+  },
+  "sub_1882": {
+    "ea": "0x00001882",
+    "callers": [],
+    "callees": []
+  },
+  "sub_1894": {
+    "ea": "0x00001894",
+    "callers": [],
+    "callees": []
+  },
+  "sub_18A2": {
+    "ea": "0x000018A2",
+    "callers": [],
+    "callees": []
+  },
+  "sub_18B2": {
+    "ea": "0x000018B2",
+    "callers": [],
+    "callees": []
+  },
+  "sub_18BA": {
+    "ea": "0x000018BA",
+    "callers": [],
+    "callees": []
+  },
+  "App_Vec_Default": {
+    "ea": "0x000041D6",
+    "callers": [],
+    "callees": []
+  },
+  "sub_41D8": {
+    "ea": "0x000041D8",
+    "callers": [
+      "sub_4248",
+      "sub_4648"
+    ],
+    "callees": []
+  },
+  "sub_41EA": {
+    "ea": "0x000041EA",
+    "callers": [
+      "sub_4222",
+      "sub_54BE"
+    ],
+    "callees": []
+  },
+  "sub_4222": {
+    "ea": "0x00004222",
+    "callers": [
+      "sub_4248"
+    ],
+    "callees": [
+      "sub_41EA",
+      "sub_60D4"
+    ]
+  },
+  "sub_4248": {
+    "ea": "0x00004248",
+    "callers": [
+      "sub_54BE"
+    ],
+    "callees": [
+      "sub_41D8",
+      "sub_4222",
+      "sub_60D4"
+    ]
+  },
+  "sub_4272": {
+    "ea": "0x00004272",
+    "callers": [
+      "App_Vec_000_Reset"
+    ],
+    "callees": [
+      "sub_171E",
+      "sub_434E",
+      "sub_455C",
+      "sub_48C0",
+      "sub_4A4C",
+      "sub_4AF0",
+      "sub_4D80",
+      "sub_5692",
+      "sub_56B6",
+      "sub_5738",
+      "sub_59CC",
+      "sub_5B48",
+      "sub_5BD6",
+      "sub_5BE2",
+      "sub_5C52",
+      "sub_5CC0"
+    ]
+  },
+  "App_Vec_023": {
+    "ea": "0x000042B6",
+    "callers": [],
+    "callees": []
+  },
+  "sub_4310": {
+    "ea": "0x00004310",
+    "callers": [
+      "App_Vec_000_Reset"
+    ],
+    "callees": []
+  },
+  "sub_434E": {
+    "ea": "0x0000434E",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": []
+  },
+  "App_Vec_071": {
+    "ea": "0x0000437E",
+    "callers": [],
+    "callees": []
+  },
+  "sub_4418": {
+    "ea": "0x00004418",
+    "callers": [
+      "sub_59CC"
+    ],
+    "callees": [
+      "sub_5FA0"
+    ]
+  },
+  "sub_4462": {
+    "ea": "0x00004462",
+    "callers": [
+      "sub_4BFC",
+      "sub_54BE"
+    ],
+    "callees": []
+  },
+  "sub_44AE": {
+    "ea": "0x000044AE",
+    "callers": [
+      "App_Vec_000_Reset"
+    ],
+    "callees": [
+      "sub_617E"
+    ]
+  },
+  "sub_44EE": {
+    "ea": "0x000044EE",
+    "callers": [
+      "App_Vec_000_Reset"
+    ],
+    "callees": []
+  },
+  "sub_44F4": {
+    "ea": "0x000044F4",
+    "callers": [
+      "sub_5738",
+      "sub_5B48"
+    ],
+    "callees": []
+  },
+  "App_Vec_041_042": {
+    "ea": "0x000044FA",
+    "callers": [],
+    "callees": []
+  },
+  "App_Vec_043": {
+    "ea": "0x00004522",
+    "callers": [],
+    "callees": []
+  },
+  "App_Vec_044": {
+    "ea": "0x0000453A",
+    "callers": [],
+    "callees": []
+  },
+  "sub_455C": {
+    "ea": "0x0000455C",
+    "callers": [
+      "sub_4272",
+      "sub_4AF0"
+    ],
+    "callees": [
+      "sub_4982"
+    ]
+  },
+  "sub_4648": {
+    "ea": "0x00004648",
+    "callers": [
+      "sub_4982"
+    ],
+    "callees": [
+      "sub_41D8"
+    ]
+  },
+  "sub_48C0": {
+    "ea": "0x000048C0",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": [
+      "sub_5972"
+    ]
+  },
+  "sub_4982": {
+    "ea": "0x00004982",
+    "callers": [
+      "sub_455C"
+    ],
+    "callees": [
+      "sub_4648"
+    ]
+  },
+  "sub_49B6": {
+    "ea": "0x000049B6",
+    "callers": [
+      "sub_5738",
+      "sub_5A8E"
+    ],
+    "callees": []
+  },
+  "sub_4A4C": {
+    "ea": "0x00004A4C",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": []
+  },
+  "sub_4AF0": {
+    "ea": "0x00004AF0",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": [
+      "sub_1674",
+      "sub_455C"
+    ]
+  },
+  "sub_4B2A": {
+    "ea": "0x00004B2A",
+    "callers": [
+      "sub_4C4C"
+    ],
+    "callees": []
+  },
+  "sub_4B84": {
+    "ea": "0x00004B84",
+    "callers": [
+      "sub_4E06"
+    ],
+    "callees": []
+  },
+  "sub_4BB4": {
+    "ea": "0x00004BB4",
+    "callers": [
+      "sub_4E06"
+    ],
+    "callees": []
+  },
+  "sub_4BDC": {
+    "ea": "0x00004BDC",
+    "callers": [
+      "sub_4C4C",
+      "sub_4E06"
+    ],
+    "callees": [
+      "sub_6020"
+    ]
+  },
+  "sub_4BFC": {
+    "ea": "0x00004BFC",
+    "callers": [
+      "sub_4E06"
+    ],
+    "callees": [
+      "sub_4462"
+    ]
+  },
+  "sub_4C4C": {
+    "ea": "0x00004C4C",
+    "callers": [
+      "sub_4D80"
+    ],
+    "callees": [
+      "sub_4B2A",
+      "sub_4BDC",
+      "sub_617E"
+    ]
+  },
+  "sub_4D80": {
+    "ea": "0x00004D80",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": [
+      "sub_4C4C",
+      "sub_4DC4",
+      "sub_4E06",
+      "sub_54BE",
+      "sub_5B6C"
+    ]
+  },
+  "sub_4DC4": {
+    "ea": "0x00004DC4",
+    "callers": [
+      "sub_4D80"
+    ],
+    "callees": [
+      "sub_4E06"
+    ]
+  },
+  "sub_4E06": {
+    "ea": "0x00004E06",
+    "callers": [
+      "sub_4D80",
+      "sub_4DC4"
+    ],
+    "callees": [
+      "sub_4B84",
+      "sub_4BB4",
+      "sub_4BDC",
+      "sub_4BFC",
+      "sub_6098",
+      "sub_60D4"
+    ]
+  },
+  "sub_54BE": {
+    "ea": "0x000054BE",
+    "callers": [
+      "sub_4D80"
+    ],
+    "callees": [
+      "sub_41EA",
+      "sub_4248",
+      "sub_4462",
+      "sub_5E8C"
+    ]
+  },
+  "sub_5692": {
+    "ea": "0x00005692",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": []
+  },
+  "sub_56B6": {
+    "ea": "0x000056B6",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": []
+  },
+  "sub_5738": {
+    "ea": "0x00005738",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": [
+      "sub_44F4",
+      "sub_49B6",
+      "sub_60EC",
+      "sub_6154",
+      "sub_617E"
+    ]
+  },
+  "sub_5972": {
+    "ea": "0x00005972",
+    "callers": [
+      "sub_48C0"
+    ],
+    "callees": []
+  },
+  "sub_59CC": {
+    "ea": "0x000059CC",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": [
+      "sub_4418",
+      "sub_617E"
+    ]
+  },
+  "App_Vec_045_046": {
+    "ea": "0x00005A46",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5A8E": {
+    "ea": "0x00005A8E",
+    "callers": [
+      "sub_5B48"
+    ],
+    "callees": [
+      "sub_49B6"
+    ]
+  },
+  "sub_5B48": {
+    "ea": "0x00005B48",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": [
+      "sub_44F4",
+      "sub_5A8E"
+    ]
+  },
+  "sub_5B6C": {
+    "ea": "0x00005B6C",
+    "callers": [
+      "sub_4D80",
+      "sub_5BE2"
+    ],
+    "callees": []
+  },
+  "sub_5BD6": {
+    "ea": "0x00005BD6",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": []
+  },
+  "sub_5BE2": {
+    "ea": "0x00005BE2",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": [
+      "sub_5B6C"
+    ]
+  },
+  "sub_5C52": {
+    "ea": "0x00005C52",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": [
+      "sub_617E"
+    ]
+  },
+  "sub_5C9C": {
+    "ea": "0x00005C9C",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5CC0": {
+    "ea": "0x00005CC0",
+    "callers": [
+      "sub_4272"
+    ],
+    "callees": [
+      "sub_5FA0",
+      "sub_60EC"
+    ]
+  },
+  "sub_5E8C": {
+    "ea": "0x00005E8C",
+    "callers": [
+      "sub_54BE"
+    ],
+    "callees": []
+  },
+  "sub_5E94": {
+    "ea": "0x00005E94",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5EAC": {
+    "ea": "0x00005EAC",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5EDC": {
+    "ea": "0x00005EDC",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5F12": {
+    "ea": "0x00005F12",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5F48": {
+    "ea": "0x00005F48",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5F74": {
+    "ea": "0x00005F74",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5F8A": {
+    "ea": "0x00005F8A",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5FA0": {
+    "ea": "0x00005FA0",
+    "callers": [
+      "sub_4418",
+      "sub_5CC0"
+    ],
+    "callees": []
+  },
+  "nullsub_2": {
+    "ea": "0x00005FA6",
+    "callers": [],
+    "callees": []
+  },
+  "sub_5FA8": {
+    "ea": "0x00005FA8",
+    "callers": [],
+    "callees": []
+  },
+  "sub_6020": {
+    "ea": "0x00006020",
+    "callers": [
+      "sub_4BDC"
+    ],
+    "callees": []
+  },
+  "sub_6098": {
+    "ea": "0x00006098",
+    "callers": [
+      "sub_4E06"
+    ],
+    "callees": []
+  },
+  "sub_60D4": {
+    "ea": "0x000060D4",
+    "callers": [
+      "sub_4222",
+      "sub_4248",
+      "sub_4E06"
+    ],
+    "callees": []
+  },
+  "sub_60EC": {
+    "ea": "0x000060EC",
+    "callers": [
+      "sub_5738",
+      "sub_5CC0",
+      "sub_6154"
+    ],
+    "callees": []
+  },
+  "sub_6154": {
+    "ea": "0x00006154",
+    "callers": [
+      "sub_5738"
+    ],
+    "callees": [
+      "sub_60EC"
+    ]
+  },
+  "sub_617E": {
+    "ea": "0x0000617E",
+    "callers": [
+      "sub_44AE",
+      "sub_4C4C",
+      "sub_5738",
+      "sub_59CC",
+      "sub_5C52"
+    ],
+    "callees": []
+  },
+  "App_Vec_000_Reset": {
+    "ea": "0x00006324",
+    "callers": [],
+    "callees": [
+      "sub_4272",
+      "sub_4310",
+      "sub_44AE",
+      "sub_44EE"
+    ]
+  }
+}

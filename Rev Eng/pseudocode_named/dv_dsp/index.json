@@ -1,0 +1,4139 @@
+{
+  "0x0000A654": {
+    "name": "dsplib_fir2",
+    "orig": "sub_A654",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 3
+  },
+  "0x0000A6DF": {
+    "name": "dsplib_fir",
+    "orig": "sub_A6DF",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010000": {
+    "name": "dstar_rx_copy_slow_packet",
+    "orig": "sub_10000",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001000D": {
+    "name": "dstar_rx_decode_csql_code",
+    "orig": "sub_1000D",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010046": {
+    "name": "dstar_rx_process_slow_packet",
+    "orig": "sub_10046",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000100EC": {
+    "name": "dstar_rx_get_slow_type",
+    "orig": "sub_100EC",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000100F3": {
+    "name": "dstar_rx_copy_dd_block",
+    "orig": "sub_100F3",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010106": {
+    "name": "dstar_tx_request_end",
+    "orig": "sub_10106",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001010E": {
+    "name": "dstar_scramble_bit",
+    "orig": "sub_1010E",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010133": {
+    "name": "dstar_tx_write_csql_bcd",
+    "orig": "sub_10133",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001017B": {
+    "name": "dstar_tx_bit_generator",
+    "orig": "sub_1017B",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010ABE": {
+    "name": "dstar_tx_load_user_packet",
+    "orig": "sub_10ABE",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010AD1": {
+    "name": "dstar_tx_encode_header",
+    "orig": "sub_10AD1",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010B8E": {
+    "name": "dstar_tx_start",
+    "orig": "sub_10B8E",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010BE5": {
+    "name": "dstar_tx_load_dd_block",
+    "orig": "sub_10BE5",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010BFE": {
+    "name": "dstar_tx_get_voice_buffer",
+    "orig": "sub_10BFE",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010C1D": {
+    "name": "dstar_rx_reset_status",
+    "orig": "sub_10C1D",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010C58": {
+    "name": "popcount32",
+    "orig": "sub_10C58",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010C6A": {
+    "name": "dstar_rx_enter_hunt",
+    "orig": "sub_10C6A",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00010CDC": {
+    "name": "dstar_rx_bit_machine",
+    "orig": "sub_10CDC",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x000115A1": {
+    "name": "dstar_rx_arm",
+    "orig": "sub_115A1",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000115DA": {
+    "name": "dstar_rx_set_header_result",
+    "orig": "sub_115DA",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000115E1": {
+    "name": "dstar_rx_get_header_result",
+    "orig": "sub_115E1",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000115E8": {
+    "name": "dstar_rx_clear_header_result",
+    "orig": "sub_115E8",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000115F0": {
+    "name": "history_match_call8",
+    "orig": "sub_115F0",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00011645": {
+    "name": "history_match_mycall12",
+    "orig": "sub_11645",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0001169A": {
+    "name": "crc_ccitt_step",
+    "orig": "sub_1169A",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000116BE": {
+    "name": "crc_ccitt_range",
+    "orig": "sub_116BE",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000116EC": {
+    "name": "dstar_header_crc_check",
+    "orig": "sub_116EC",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011713": {
+    "name": "header_repair_from_history_b",
+    "orig": "sub_11713",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001178A": {
+    "name": "match_direct_keyword",
+    "orig": "sub_1178A",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x000117C9": {
+    "name": "match_cqcqcq_keyword",
+    "orig": "sub_117C9",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00011808": {
+    "name": "header_repair_all_fields",
+    "orig": "sub_11808",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001190D": {
+    "name": "dstar_rx_get_header_result_2",
+    "orig": "sub_1190D",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011914": {
+    "name": "history_restore_exact_header",
+    "orig": "sub_11914",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011980": {
+    "name": "history_lookup_wrapper",
+    "orig": "sub_11980",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000119B9": {
+    "name": "header_bruteforce_letter",
+    "orig": "sub_119B9",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011A12": {
+    "name": "header_bruteforce_digit",
+    "orig": "sub_11A12",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011A4D": {
+    "name": "header_repair_single_char",
+    "orig": "sub_11A4D",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011B29": {
+    "name": "history_update_lru",
+    "orig": "sub_11B29",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011C2A": {
+    "name": "dstar_rx_copy_header",
+    "orig": "sub_11C2A",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011C37": {
+    "name": "dstar_rx_load_blank_header",
+    "orig": "sub_11C37",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011C50": {
+    "name": "dstar_header_conv_decode",
+    "orig": "sub_11C50",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011D2F": {
+    "name": "dstar_rx_evaluate_header",
+    "orig": "sub_11D2F",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011E14": {
+    "name": "dstar_rx_begin_reception",
+    "orig": "sub_11E14",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011E26": {
+    "name": "dstar_rx_start_on_header_sync",
+    "orig": "sub_11E26",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011E35": {
+    "name": "dstar_rx_start_on_data_sync",
+    "orig": "sub_11E35",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011E4A": {
+    "name": "dstar_rx_full_reset",
+    "orig": "sub_11E4A",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011E9A": {
+    "name": "dstar_tx_set_header",
+    "orig": "sub_11E9A",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011ED0": {
+    "name": "dstar_framing_defaults",
+    "orig": "sub_11ED0",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011F27": {
+    "name": "dstar_tx_set_inhibit_user_data",
+    "orig": "sub_11F27",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011F2E": {
+    "name": "dstar_tx_set_csql_code",
+    "orig": "sub_11F2E",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011F35": {
+    "name": "dstar_set_sync_params",
+    "orig": "sub_11F35",
+    "file": "A_dstar_framing.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00011F4C": {
+    "name": "apply_gain_code",
+    "orig": "sub_11F4C",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001208E": {
+    "name": "apply_playback_gain",
+    "orig": "sub_1208E",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001209C": {
+    "name": "set_record_playback_gain",
+    "orig": "sub_1209C",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000120A8": {
+    "name": "select_tone_filters",
+    "orig": "sub_120A8",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012151": {
+    "name": "set_volume_mic_gain",
+    "orig": "sub_12151",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001215D": {
+    "name": "record_send_silence",
+    "orig": "sub_1215D",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001219D": {
+    "name": "record_tap_sample",
+    "orig": "sub_1219D",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012256": {
+    "name": "record_start_pcm",
+    "orig": "sub_12256",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001226F": {
+    "name": "record_stop_tx_source",
+    "orig": "sub_1226F",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001228B": {
+    "name": "record_start_ambe_mic",
+    "orig": "sub_1228B",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000122B8": {
+    "name": "clear_gain_settings",
+    "orig": "sub_122B8",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000122C5": {
+    "name": "pcm_playback_push_block",
+    "orig": "sub_122C5",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001238E": {
+    "name": "pcm_playback_pop_tx",
+    "orig": "sub_1238E",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000123F7": {
+    "name": "pcm_playback_pop_speaker",
+    "orig": "sub_123F7",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012460": {
+    "name": "pcm_playback_reset",
+    "orig": "sub_12460",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012482": {
+    "name": "pcm_playback_flow_control",
+    "orig": "sub_12482",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000124DB": {
+    "name": "pcm_playback_ready_tx",
+    "orig": "sub_124DB",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000124F9": {
+    "name": "pcm_playback_ready_speaker",
+    "orig": "sub_124F9",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012517": {
+    "name": "playback_stop",
+    "orig": "sub_12517",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012548": {
+    "name": "ambe_playback_push",
+    "orig": "sub_12548",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000125E0": {
+    "name": "ambe_playback_next",
+    "orig": "sub_125E0",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012618": {
+    "name": "ambe_playback_start",
+    "orig": "sub_12618",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012646": {
+    "name": "ambe_playback_flow_control",
+    "orig": "sub_12646",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000126B5": {
+    "name": "ambe_playback_available",
+    "orig": "sub_126B5",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000126D3": {
+    "name": "biquad_cascade",
+    "orig": "sub_126D3",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012737": {
+    "name": "mic_chain_process",
+    "orig": "sub_12737",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001295E": {
+    "name": "mic_chain_reset",
+    "orig": "sub_1295E",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012993": {
+    "name": "analog_tx_get_stop",
+    "orig": "sub_12993",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001299A": {
+    "name": "analog_tx_request_stop",
+    "orig": "sub_1299A",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000129A2": {
+    "name": "analog_tx_ring_clear",
+    "orig": "sub_129A2",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000129BC": {
+    "name": "analog_tx_ring_ready",
+    "orig": "sub_129BC",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000129E2": {
+    "name": "analog_rx_filter_clear",
+    "orig": "sub_129E2",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012A04": {
+    "name": "analog_tx_ring_pop",
+    "orig": "sub_12A04",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012A38": {
+    "name": "interpolate_x6_tx",
+    "orig": "sub_12A38",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012A5F": {
+    "name": "analog_rx_record_process",
+    "orig": "sub_12A5F",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012AEA": {
+    "name": "tone_filter_defaults",
+    "orig": "sub_12AEA",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012B3D": {
+    "name": "rx_voice_enhance",
+    "orig": "sub_12B3D",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012D5C": {
+    "name": "speaker_output_block",
+    "orig": "sub_12D5C",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012DCC": {
+    "name": "rx_audio_reset",
+    "orig": "sub_12DCC",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012E62": {
+    "name": "host_link_resume",
+    "orig": "sub_12E62",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012E6C": {
+    "name": "host_reset_duplicate_filters",
+    "orig": "sub_12E6C",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012E84": {
+    "name": "host_message_area_reset",
+    "orig": "sub_12E84",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012E99": {
+    "name": "host_send_item",
+    "orig": "sub_12E99",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00012EBC": {
+    "name": "host_tx_scheduler",
+    "orig": "sub_12EBC",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013355": {
+    "name": "host_status_set_playback_busy",
+    "orig": "sub_13355",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001336D": {
+    "name": "host_queue_clock_reply",
+    "orig": "sub_1336D",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013392": {
+    "name": "host_cancel_delayed_end",
+    "orig": "sub_13392",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001339B": {
+    "name": "host_status_clear_playback_busy",
+    "orig": "sub_1339B",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000133B3": {
+    "name": "host_command_dispatch",
+    "orig": "sub_133B3",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001384F": {
+    "name": "host_rx_task",
+    "orig": "sub_1384F",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000138CF": {
+    "name": "host_link_task",
+    "orig": "sub_138CF",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000138F1": {
+    "name": "host_link_init",
+    "orig": "sub_138F1",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000138FE": {
+    "name": "host_link_enable",
+    "orig": "sub_138FE",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013906": {
+    "name": "host_queue_ber",
+    "orig": "sub_13906",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013927": {
+    "name": "host_reset_ber_filter",
+    "orig": "sub_13927",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001393B": {
+    "name": "host_status_set_tx",
+    "orig": "sub_1393B",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013967": {
+    "name": "host_force_status",
+    "orig": "sub_13967",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013970": {
+    "name": "host_queue_slow_data",
+    "orig": "sub_13970",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000139B7": {
+    "name": "host_status_set_packet_loss",
+    "orig": "sub_139B7",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000139DA": {
+    "name": "host_queue_rx_header",
+    "orig": "sub_139DA",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013A3D": {
+    "name": "host_queue_dd_block",
+    "orig": "sub_13A3D",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013A84": {
+    "name": "host_report_end_of_rx",
+    "orig": "sub_13A84",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013ACC": {
+    "name": "host_status_set_dv_signal",
+    "orig": "sub_13ACC",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013B01": {
+    "name": "host_queue_csql_code",
+    "orig": "sub_13B01",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013B17": {
+    "name": "host_queue_pcm_block",
+    "orig": "sub_13B17",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013B60": {
+    "name": "host_send_delayed_end",
+    "orig": "sub_13B60",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013B7A": {
+    "name": "host_queue_ambe_frame",
+    "orig": "sub_13B7A",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013BBC": {
+    "name": "vocoder_fetch_input_frame",
+    "orig": "sub_13BBC",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013C83": {
+    "name": "vocoder_queue_encoded_frame",
+    "orig": "sub_13C83",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013D0B": {
+    "name": "vocoder_encode_task",
+    "orig": "sub_13D0B",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013D96": {
+    "name": "pack_48_bits",
+    "orig": "sub_13D96",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013DE1": {
+    "name": "ber_update",
+    "orig": "sub_13DE1",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013E46": {
+    "name": "vocoder_store_decoded_pcm",
+    "orig": "sub_13E46",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00013EEE": {
+    "name": "vocoder_decode_frame",
+    "orig": "sub_13EEE",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001406C": {
+    "name": "vocoder_set_param_5A0C_5A0E",
+    "orig": "sub_1406C",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014078": {
+    "name": "vocoder_set_param_5A0A",
+    "orig": "sub_14078",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014088": {
+    "name": "vocoder_set_param_5A08",
+    "orig": "sub_14088",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001408F": {
+    "name": "vocoder_set_param_5A04",
+    "orig": "sub_1408F",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014096": {
+    "name": "vocoder_set_param_5A06",
+    "orig": "sub_14096",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001409D": {
+    "name": "vocoder_set_param_5A02",
+    "orig": "sub_1409D",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000140A4": {
+    "name": "vocoder_clear_output_ring",
+    "orig": "sub_140A4",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000140B2": {
+    "name": "vocoder_load_playback_frame",
+    "orig": "sub_140B2",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000140BF": {
+    "name": "vocoder_param_defaults",
+    "orig": "sub_140BF",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000140ED": {
+    "name": "vocoder_workspace_init",
+    "orig": "sub_140ED",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001411E": {
+    "name": "vocoder_drop_encoded_frame",
+    "orig": "sub_1411E",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001413A": {
+    "name": "encoder_set_option_bit14",
+    "orig": "sub_1413A",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001414E": {
+    "name": "encoder_tone_configure",
+    "orig": "sub_1414E",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014175": {
+    "name": "vocoder_set_silence_mode",
+    "orig": "sub_14175",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014198": {
+    "name": "vocoder_pack_tx_frame_for_host",
+    "orig": "sub_14198",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014201": {
+    "name": "vocoder_build_tx_frame",
+    "orig": "sub_14201",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000142CA": {
+    "name": "vocoder_encoded_available",
+    "orig": "sub_142CA",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000142E0": {
+    "name": "encoder_set_option_bit6",
+    "orig": "sub_142E0",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000142FA": {
+    "name": "encoder_set_option_bit11",
+    "orig": "sub_142FA",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014314": {
+    "name": "encoder_set_option_bit12",
+    "orig": "sub_14314",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001432E": {
+    "name": "encoder_start",
+    "orig": "sub_1432E",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000143A1": {
+    "name": "vocoder_push_mic_sample",
+    "orig": "sub_143A1",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014401": {
+    "name": "encoder_stop",
+    "orig": "sub_14401",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014409": {
+    "name": "vocoder_store_soft_bit",
+    "orig": "sub_14409",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014425": {
+    "name": "decoder_start_playback",
+    "orig": "sub_14425",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014466": {
+    "name": "decoder_resume_after_playback",
+    "orig": "sub_14466",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000144B0": {
+    "name": "decoder_start_rx",
+    "orig": "sub_144B0",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000144ED": {
+    "name": "decoder_end_rx",
+    "orig": "sub_144ED",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014515": {
+    "name": "vocoder_pop_decoded_sample",
+    "orig": "sub_14515",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001457D": {
+    "name": "vocoder_decoded_available",
+    "orig": "sub_1457D",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000145A7": {
+    "name": "vocoder_output_has_room",
+    "orig": "sub_145A7",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000145EF": {
+    "name": "squelch_tail_timer_start",
+    "orig": "sub_145EF",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014605": {
+    "name": "end_of_rx_timer_start",
+    "orig": "sub_14605",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014615": {
+    "name": "tx_drained",
+    "orig": "sub_14615",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001463B": {
+    "name": "mic_path_update",
+    "orig": "sub_1463B",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014686": {
+    "name": "tx_end",
+    "orig": "sub_14686",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001469B": {
+    "name": "tx_begin",
+    "orig": "sub_1469B",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000146EF": {
+    "name": "audio_rings_reset",
+    "orig": "sub_146EF",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001473C": {
+    "name": "analog_tx_pump",
+    "orig": "sub_1473C",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001480D": {
+    "name": "pn9_next_bit",
+    "orig": "sub_1480D",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001483C": {
+    "name": "alternating_test_bit",
+    "orig": "sub_1483C",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001486F": {
+    "name": "dv_tx_pump",
+    "orig": "sub_1486F",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000149C0": {
+    "name": "audio_pull_mic_block",
+    "orig": "sub_149C0",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014A30": {
+    "name": "timer_task",
+    "orig": "sub_14A30",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014AC5": {
+    "name": "tx_load_dc_offset",
+    "orig": "sub_14AC5",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014AD4": {
+    "name": "rx_ring_clear",
+    "orig": "sub_14AD4",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014AE7": {
+    "name": "rx_path_enable",
+    "orig": "sub_14AE7",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014B09": {
+    "name": "rx_tick_clear",
+    "orig": "sub_14B09",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014B17": {
+    "name": "rx_pump",
+    "orig": "sub_14B17",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014CEA": {
+    "name": "dv_tx_mic_enable",
+    "orig": "sub_14CEA",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014CF8": {
+    "name": "speaker_pump",
+    "orig": "sub_14CF8",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014E58": {
+    "name": "speaker_ring_clear",
+    "orig": "sub_14E58",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014E72": {
+    "name": "speaker_underrun_clear",
+    "orig": "sub_14E72",
+    "file": "A_audio_paths.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014E7A": {
+    "name": "gmsk_tx_clear_filter",
+    "orig": "sub_14E7A",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014E87": {
+    "name": "gmsk_modulate_symbol",
+    "orig": "sub_14E87",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014EE6": {
+    "name": "gmsk_load_defaults",
+    "orig": "sub_14EE6",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014F1A": {
+    "name": "gmsk_get_dc_offset",
+    "orig": "sub_14F1A",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014F21": {
+    "name": "gmsk_get_symbol",
+    "orig": "sub_14F21",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014F28": {
+    "name": "gmsk_demod_reset",
+    "orig": "sub_14F28",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00014F5A": {
+    "name": "gmsk_sync_correlate",
+    "orig": "sub_14F5A",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015006": {
+    "name": "gmsk_track_center_level",
+    "orig": "sub_15006",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015091": {
+    "name": "gmsk_demodulate_sample",
+    "orig": "sub_15091",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000156AE": {
+    "name": "gmsk_set_params",
+    "orig": "sub_156AE",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000156C5": {
+    "name": "ambe_playback_pump",
+    "orig": "sub_156C5",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015705": {
+    "name": "dv_tx_queue_slow_packet",
+    "orig": "sub_15705",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015752": {
+    "name": "dv_tx_queue_dd_block",
+    "orig": "sub_15752",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001579F": {
+    "name": "dv_tx_request_stop",
+    "orig": "sub_1579F",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000157BB": {
+    "name": "dv_tx_start",
+    "orig": "sub_157BB",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000157E1": {
+    "name": "dv_tx_next_bit",
+    "orig": "sub_157E1",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000159DC": {
+    "name": "dv_rx_is_receiving",
+    "orig": "sub_159DC",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000159EB": {
+    "name": "dv_tx_get_underrun",
+    "orig": "sub_159EB",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000159F2": {
+    "name": "dv_tx_get_done",
+    "orig": "sub_159F2",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000159F9": {
+    "name": "dv_rx_get_active",
+    "orig": "sub_159F9",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015A00": {
+    "name": "dv_rx_abort",
+    "orig": "sub_15A00",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015A36": {
+    "name": "dv_rx_restart",
+    "orig": "sub_15A36",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015A70": {
+    "name": "dv_rx_bit_controller",
+    "orig": "sub_15A70",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015CEB": {
+    "name": "dv_rx_get_status",
+    "orig": "sub_15CEB",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015CF2": {
+    "name": "dv_controller_reset",
+    "orig": "sub_15CF2",
+    "file": "A_dv_controller.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015D28": {
+    "name": "isr_i2s0_tx",
+    "orig": "isr_PROG0_I2S0_TX",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00015FAD": {
+    "name": "isr_i2s0_rx",
+    "orig": "isr_PROG1_I2S0_RX",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016171": {
+    "name": "irq_disable_and_clear",
+    "orig": "sub_16171",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001618D": {
+    "name": "set_system_state",
+    "orig": "sub_1618D",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001619A": {
+    "name": "application_start",
+    "orig": "sub_1619A",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000161FC": {
+    "name": "check_cold_boot",
+    "orig": "sub_161FC",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001623F": {
+    "name": "tx_rx_changeover",
+    "orig": "sub_1623F",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016355": {
+    "name": "audio_task",
+    "orig": "sub_16355",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001638A": {
+    "name": "main",
+    "orig": "sub_1638A",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016413": {
+    "name": "spi_tx_put_byte",
+    "orig": "sub_16413",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016437": {
+    "name": "spi_send_frame",
+    "orig": "sub_16437",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016499": {
+    "name": "spi_tx_not_empty",
+    "orig": "sub_16499",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000164AF": {
+    "name": "spi_rx_read",
+    "orig": "sub_164AF",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016523": {
+    "name": "spi_rx_not_empty",
+    "orig": "sub_16523",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016539": {
+    "name": "spi_link_init",
+    "orig": "sub_16539",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001655A": {
+    "name": "packed2_write",
+    "orig": "sub_1655A",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016594": {
+    "name": "packed2_read",
+    "orig": "sub_16594",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000165CE": {
+    "name": "bitarray8_write",
+    "orig": "sub_165CE",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000165FE": {
+    "name": "bitarray16_write",
+    "orig": "sub_165FE",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001662E": {
+    "name": "bitarray8_test",
+    "orig": "sub_1662E",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001665C": {
+    "name": "bitarray16_test",
+    "orig": "sub_1665C",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001668A": {
+    "name": "isr_mcspi_host",
+    "orig": "isr_PROG2_3_I2S1",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000167A6": {
+    "name": "debug_capture_store",
+    "orig": "sub_167A6",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016807": {
+    "name": "debug_capture_replay",
+    "orig": "sub_16807",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001689E": {
+    "name": "debug_capture_clear",
+    "orig": "sub_1689E",
+    "file": "A_gmsk_modem.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000168AC": {
+    "name": "sleep_prepare",
+    "orig": "sub_168AC",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016912": {
+    "name": "apply_clock_gating_idle",
+    "orig": "sub_16912",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016932": {
+    "name": "wake_reinitialise",
+    "orig": "sub_16932",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001695C": {
+    "name": "sleep_if_requested",
+    "orig": "sub_1695C",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016995": {
+    "name": "power_init",
+    "orig": "sub_16995",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000169AA": {
+    "name": "adc_read_channel",
+    "orig": "sub_169AA",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016A20": {
+    "name": "adc_init",
+    "orig": "sub_16A20",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016A52": {
+    "name": "get_strap_flags",
+    "orig": "sub_16A52",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016A5A": {
+    "name": "read_board_straps",
+    "orig": "sub_16A5A",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016A9A": {
+    "name": "mcspi_slave_init",
+    "orig": "sub_16A9A",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016B10": {
+    "name": "mcspi_channel_disable",
+    "orig": "sub_16B10",
+    "file": "A_host_link.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016B1D": {
+    "name": "i2s0_init",
+    "orig": "sub_16B1D",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016B47": {
+    "name": "empty_after_i2s0_init",
+    "orig": "nullsub_3",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016B49": {
+    "name": "mcbsp_shutdown_unused",
+    "orig": "sub_16B49",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016B6E": {
+    "name": "pll_program",
+    "orig": "sub_16B6E",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016BD0": {
+    "name": "pll_set_multiplier",
+    "orig": "sub_16BD0",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016BDE": {
+    "name": "pll_get_multiplier",
+    "orig": "sub_16BDE",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016BE5": {
+    "name": "pll_bypass",
+    "orig": "sub_16BE5",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016BF5": {
+    "name": "clock_init_from_strap",
+    "orig": "sub_16BF5",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016C16": {
+    "name": "get_cpu_clock_hz",
+    "orig": "sub_16C16",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016C1E": {
+    "name": "board_init_clock",
+    "orig": "sub_16C1E",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016C3E": {
+    "name": "pin_init",
+    "orig": "sub_16C3E",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016CBF": {
+    "name": "ambe_encode_frame",
+    "orig": "sub_16CBF",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016CD0": {
+    "name": "ambe_decode_frame",
+    "orig": "sub_16CD0",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016CE1": {
+    "name": "ambe_encoder_set_tone",
+    "orig": "sub_16CE1",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016CEB": {
+    "name": "ambe_decoder_set_tone",
+    "orig": "sub_16CEB",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016CF5": {
+    "name": "ambe_decoder_set_error_stats",
+    "orig": "sub_16CF5",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016CFF": {
+    "name": "ambe_lib_empty_1",
+    "orig": "nullsub_4",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D01": {
+    "name": "ambe_lib_empty_2",
+    "orig": "nullsub_5",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D03": {
+    "name": "ambe_encoder_init",
+    "orig": "sub_16D03",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D0D": {
+    "name": "ambe_decoder_init",
+    "orig": "sub_16D0D",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D17": {
+    "name": "ambe_lib_empty_3",
+    "orig": "nullsub_6",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D19": {
+    "name": "ambe_decoder_get_frame_info",
+    "orig": "sub_16D19",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D23": {
+    "name": "ambe_encoder_get_tone",
+    "orig": "sub_16D23",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D2D": {
+    "name": "ambe_lib_return0_a",
+    "orig": "sub_16D2D",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D31": {
+    "name": "ambe_lib_return0_b",
+    "orig": "sub_16D31",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D35": {
+    "name": "ambe_lib_return0_c",
+    "orig": "sub_16D35",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D39": {
+    "name": "ambe_lib_return0_d",
+    "orig": "sub_16D39",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D3D": {
+    "name": "unpack_words_to_bytes",
+    "orig": "sub_16D3D",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D63": {
+    "name": "pack_bytes_to_words",
+    "orig": "sub_16D63",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D90": {
+    "name": "fec_lib_return0_a",
+    "orig": "sub_16D90",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D94": {
+    "name": "fec_init",
+    "orig": "sub_16D94",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016D9E": {
+    "name": "fec_get_error_stats",
+    "orig": "sub_16D9E",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016DA8": {
+    "name": "fec_lib_return0_b",
+    "orig": "sub_16DA8",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016DAC": {
+    "name": "fec_lib_return0_c",
+    "orig": "sub_16DAC",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016DB0": {
+    "name": "fec_encode_frame_016DB0",
+    "orig": "sub_16DB0",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016DBA": {
+    "name": "fec_decode_frame_016DBA",
+    "orig": "sub_16DBA",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016DCB": {
+    "name": "isr_int0_wake",
+    "orig": "isr_INT0",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016DFD": {
+    "name": "popcount_words",
+    "orig": "sub_16DFD",
+    "file": "A_vocoder_interface.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00016E1C": {
+    "name": "isr_unhandled",
+    "orig": "isr_unhandled",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019770": {
+    "name": "rts_udiv32",
+    "orig": "sub_19770",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019811": {
+    "name": "rts_umod32",
+    "orig": "sub_19811",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019883": {
+    "name": "_auto_init",
+    "orig": "_auto_init",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000198D0": {
+    "name": "rts_args_main",
+    "orig": "sub_198D0",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0001991B": {
+    "name": "rts_sdiv32",
+    "orig": "sub_1991B",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019963": {
+    "name": "rts_memcpy",
+    "orig": "sub_19963",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000199A2": {
+    "name": "rts_exit",
+    "orig": "sub_199A2",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000199E0": {
+    "name": "rts_sdiv16",
+    "orig": "sub_199E0",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000199FF": {
+    "name": "rts_smod16",
+    "orig": "sub_199FF",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019A1C": {
+    "name": "_c_int00",
+    "orig": "_c_int00",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019A50": {
+    "name": "rts_mul32",
+    "orig": "sub_19A50",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019A63": {
+    "name": "rts_register_unlock",
+    "orig": "sub_19A63",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019A6B": {
+    "name": "rts_register_lock",
+    "orig": "sub_19A6B",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019A73": {
+    "name": "rts_default_lock_stub",
+    "orig": "__TI_stub_ret",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00019A7A": {
+    "name": "rts_exit_loop",
+    "orig": "C$$EXIT_loop",
+    "file": "A_platform_runtime.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020000": {
+    "name": "frame_level_log",
+    "orig": "sub_20000",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020087": {
+    "name": "band_weight_compute",
+    "orig": "sub_20087",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020144": {
+    "name": "noise_minimum_track",
+    "orig": "sub_20144",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x000201FE": {
+    "name": "noise_floor_update",
+    "orig": "sub_201FE",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x000202B2": {
+    "name": "band_excess_accumulate",
+    "orig": "sub_202B2",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0002036D": {
+    "name": "band_snr_accumulate",
+    "orig": "sub_2036D",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x00020500": {
+    "name": "band_noise_analysis",
+    "orig": "sub_20500",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00020981": {
+    "name": "speech_level_update",
+    "orig": "sub_20981",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020A10": {
+    "name": "vad_threshold_decision",
+    "orig": "sub_20A10",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020B31": {
+    "name": "vad_noise_analysis",
+    "orig": "sub_20B31",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 7
+  },
+  "0x00020D15": {
+    "name": "comfort_noise_update_check",
+    "orig": "sub_20D15",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020DE7": {
+    "name": "vad_recent_speech",
+    "orig": "sub_20DE7",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020E07": {
+    "name": "tone_select_detected",
+    "orig": "sub_20E07",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020E59": {
+    "name": "sum_energy_scaled",
+    "orig": "sub_20E59",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020EA3": {
+    "name": "tone_pick_strongest",
+    "orig": "sub_20EA3",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020EEE": {
+    "name": "tone_pair_powers",
+    "orig": "sub_20EEE",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020F5B": {
+    "name": "weighted_index_sum",
+    "orig": "sub_20F5B",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020F74": {
+    "name": "tone_frequency_check",
+    "orig": "sub_20F74",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00020FDC": {
+    "name": "tone_pair_frequency_check",
+    "orig": "sub_20FDC",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002106A": {
+    "name": "tone_amplitude_code",
+    "orig": "sub_2106A",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000210AF": {
+    "name": "tone_detect_dual",
+    "orig": "sub_210AF",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 4
+  },
+  "0x0002134A": {
+    "name": "tone_spread_check",
+    "orig": "sub_2134A",
+    "file": "A_vocoder_frontend.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000213DB": {
+    "name": "detect_single_tone",
+    "orig": "sub_213DB",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021562": {
+    "name": "pick_call_progress_pair",
+    "orig": "sub_21562",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021602": {
+    "name": "detect_call_progress",
+    "orig": "sub_21602",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002181A": {
+    "name": "classify_tone_spectrum",
+    "orig": "sub_2181A",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000218BF": {
+    "name": "parabolic_peak_interp",
+    "orig": "sub_218BF",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021918": {
+    "name": "harmonic_search_window",
+    "orig": "sub_21918",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021995": {
+    "name": "peak_weight",
+    "orig": "sub_21995",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000219F2": {
+    "name": "lsq_f0_accumulate",
+    "orig": "sub_219F2",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021A7C": {
+    "name": "estimate_f0_from_peaks",
+    "orig": "sub_21A7C",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021B63": {
+    "name": "harmonic_error",
+    "orig": "sub_21B63",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021BC1": {
+    "name": "check_f0_in_spectrum",
+    "orig": "sub_21BC1",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021CA8": {
+    "name": "resolve_pitch_octave",
+    "orig": "sub_21CA8",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021EC4": {
+    "name": "update_pitch_tracker",
+    "orig": "sub_21EC4",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00021FE4": {
+    "name": "track_pitch",
+    "orig": "sub_21FE4",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002211F": {
+    "name": "merge_onset_blocks",
+    "orig": "sub_2211F",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000222F2": {
+    "name": "onset_rise_detect",
+    "orig": "sub_222F2",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002236C": {
+    "name": "onset_centroid",
+    "orig": "sub_2236C",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000223F0": {
+    "name": "locate_onset",
+    "orig": "sub_223F0",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 15
+  },
+  "0x00022943": {
+    "name": "predictor_init",
+    "orig": "sub_22943",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00022994": {
+    "name": "write_tone_skirt",
+    "orig": "sub_22994",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00022A1D": {
+    "name": "quantise_gain_and_amps",
+    "orig": "sub_22A1D",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00022A89": {
+    "name": "encode_tone_frame",
+    "orig": "sub_22A89",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 3
+  },
+  "0x00022BEB": {
+    "name": "decode_voice_frame",
+    "orig": "sub_22BEB",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00022EE6": {
+    "name": "extract_half_frame_params",
+    "orig": "sub_22EE6",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00022F67": {
+    "name": "estimate_amplitudes",
+    "orig": "sub_22F67",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00022FE6": {
+    "name": "encode_voice_frame",
+    "orig": "sub_22FE6",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x00023159": {
+    "name": "add_windowed_cycle",
+    "orig": "sub_23159",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000231C1": {
+    "name": "add_pitch_pulse",
+    "orig": "sub_231C1",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000233A0": {
+    "name": "pitch_track_setup",
+    "orig": "sub_233A0",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00023474": {
+    "name": "phase_halve",
+    "orig": "sub_23474",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000234A7": {
+    "name": "phase_double",
+    "orig": "sub_234A7",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00023560": {
+    "name": "voiced_synthesis",
+    "orig": "sub_23560",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000238E0": {
+    "name": "combine_voicing_measures",
+    "orig": "sub_238E0",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 4
+  },
+  "0x00023A2B": {
+    "name": "short_window_spectrum",
+    "orig": "sub_23A2B",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x00023BA2": {
+    "name": "filterbank_and_onset",
+    "orig": "sub_23BA2",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00023CEF": {
+    "name": "pitch_and_voicing",
+    "orig": "sub_23CEF",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00023EEB": {
+    "name": "analyse_filterbank_pitch",
+    "orig": "sub_23EEB",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00023F6F": {
+    "name": "fsub",
+    "orig": "sub_23F6F",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00023FE0": {
+    "name": "fmul",
+    "orig": "sub_23FE0",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002400E": {
+    "name": "ldiv_trunc",
+    "orig": "sub_2400E",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024034": {
+    "name": "fix_trunc",
+    "orig": "sub_24034",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024059": {
+    "name": "fsqrt",
+    "orig": "sub_24059",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002408C": {
+    "name": "fsqrt_q",
+    "orig": "sub_2408C",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000240A9": {
+    "name": "prng_next",
+    "orig": "sub_240A9",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000240B8": {
+    "name": "lfrac",
+    "orig": "sub_240B8",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000240D0": {
+    "name": "log2_l",
+    "orig": "sub_240D0",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002410F": {
+    "name": "log2_q",
+    "orig": "sub_2410F",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024126": {
+    "name": "floor_q",
+    "orig": "sub_24126",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024134": {
+    "name": "ceil_q",
+    "orig": "sub_24134",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024152": {
+    "name": "fdiv",
+    "orig": "sub_24152",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000241A1": {
+    "name": "fcmp_gt",
+    "orig": "sub_241A1",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000241D2": {
+    "name": "fadd",
+    "orig": "sub_241D2",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024241": {
+    "name": "atan_q",
+    "orig": "sub_24241",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000243B8": {
+    "name": "atan2_q",
+    "orig": "sub_243B8",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024488": {
+    "name": "pow2_l",
+    "orig": "sub_24488",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000244D7": {
+    "name": "pow2_q",
+    "orig": "sub_244D7",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000244FA": {
+    "name": "ldiv_sat",
+    "orig": "sub_244FA",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024538": {
+    "name": "ldiv16",
+    "orig": "sub_24538",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002455E": {
+    "name": "cos_q",
+    "orig": "sub_2455E",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024585": {
+    "name": "fcmp_lt",
+    "orig": "sub_24585",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000245B8": {
+    "name": "band32_magnitudes",
+    "orig": "sub_245B8",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024618": {
+    "name": "vec_scale_l",
+    "orig": "sub_24618",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024641": {
+    "name": "vec_add_bfp_l",
+    "orig": "sub_24641",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024674": {
+    "name": "channel_modulation_fft",
+    "orig": "sub_24674",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x00024734": {
+    "name": "noise_gate_decision",
+    "orig": "sub_24734",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024778": {
+    "name": "low_band_gain",
+    "orig": "sub_24778",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024804": {
+    "name": "modulation_spectrum",
+    "orig": "sub_24804",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000249EC": {
+    "name": "spectrum_energy_ratio",
+    "orig": "sub_249EC",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024A3C": {
+    "name": "bias_low_band_voicing",
+    "orig": "sub_24A3C",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024AA4": {
+    "name": "bias_voicing_for_noise",
+    "orig": "sub_24AA4",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00024B1C": {
+    "name": "interpolate_mid_pitch",
+    "orig": "sub_24B1C",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024BF4": {
+    "name": "analyse_half_frame",
+    "orig": "sub_24BF4",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024CE8": {
+    "name": "encode_half_frame",
+    "orig": "sub_24CE8",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024D41": {
+    "name": "encoder_force_tone",
+    "orig": "sub_24D41",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00024D78": {
+    "name": "encoder_init",
+    "orig": "sub_24D78",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x000250C6": {
+    "name": "encoder_get_detected_tone",
+    "orig": "sub_250C6",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025148": {
+    "name": "init_silence_params",
+    "orig": "sub_25148",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00025180": {
+    "name": "params_copy_synth",
+    "orig": "sub_25180",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x000251BC": {
+    "name": "set_harmonic_states",
+    "orig": "sub_251BC",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002525B": {
+    "name": "attenuate_below_cutoff",
+    "orig": "sub_2525B",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000252F0": {
+    "name": "boost_high_harmonics",
+    "orig": "sub_252F0",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000253D6": {
+    "name": "synthesise_half_frame",
+    "orig": "sub_253D6",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000255A7": {
+    "name": "align_block_exponents",
+    "orig": "sub_255A7",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000255EB": {
+    "name": "align_block_exponents_l",
+    "orig": "sub_255EB",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025629": {
+    "name": "one_minus_ratio",
+    "orig": "sub_25629",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025662": {
+    "name": "band_noise_ratios",
+    "orig": "sub_25662",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002577F": {
+    "name": "spectral_voicing",
+    "orig": "sub_2577F",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025824": {
+    "name": "band_harmonic_ratio",
+    "orig": "sub_25824",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x000258FD": {
+    "name": "band_voicing_from_modulation",
+    "orig": "sub_258FD",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00025A08": {
+    "name": "fft_bit_reverse",
+    "orig": "sub_25A08",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025A46": {
+    "name": "fft_first_stage_scaled",
+    "orig": "sub_25A46",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00025A88": {
+    "name": "fft_first_stage",
+    "orig": "sub_25A88",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00025AB1": {
+    "name": "rfft_apply_split_twiddles",
+    "orig": "sub_25AB1",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x00025B0D": {
+    "name": "rfft_split_forward",
+    "orig": "sub_25B0D",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025B52": {
+    "name": "rfft_split_inverse",
+    "orig": "sub_25B52",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025B96": {
+    "name": "cfft_bfp",
+    "orig": "sub_25B96",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x00025D22": {
+    "name": "irfft",
+    "orig": "sub_25D22",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025D49": {
+    "name": "rfft",
+    "orig": "sub_25D49",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025D72": {
+    "name": "rfft_split",
+    "orig": "sub_25D72",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025E54": {
+    "name": "spectral_moments",
+    "orig": "sub_25E54",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025F30": {
+    "name": "smooth_frame_energy",
+    "orig": "sub_25F30",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00025F78": {
+    "name": "enhancement_constants",
+    "orig": "sub_25F78",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026048": {
+    "name": "enhance_amplitudes",
+    "orig": "sub_26048",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002613C": {
+    "name": "restore_energy",
+    "orig": "sub_2613C",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000261C8": {
+    "name": "spectral_enhancement",
+    "orig": "sub_261C8",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002625C": {
+    "name": "max_amp_with_state",
+    "orig": "sub_2625C",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026282": {
+    "name": "build_pitch_cycle",
+    "orig": "sub_26282",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000263DC": {
+    "name": "solve_pulse_positions",
+    "orig": "sub_263DC",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002650F": {
+    "name": "mix_fade_in",
+    "orig": "sub_2650F",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026543": {
+    "name": "mix_fade_out",
+    "orig": "sub_26543",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026577": {
+    "name": "wavetable_step",
+    "orig": "sub_26577",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000265AA": {
+    "name": "wavetable_step_ret_bclr_frct",
+    "orig": "sub_265AA",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000265AC": {
+    "name": "raised_cosine_weight",
+    "orig": "sub_265AC",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000265EF": {
+    "name": "add_pulse_train",
+    "orig": "sub_265EF",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026664": {
+    "name": "fec_stats_copy",
+    "orig": "sub_26664",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002668F": {
+    "name": "golay24_soft_decode",
+    "orig": "sub_2668F",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026766": {
+    "name": "golay_decode_pair",
+    "orig": "sub_26766",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0002682F": {
+    "name": "fec_update_stats",
+    "orig": "sub_2682F",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026916": {
+    "name": "fec_decode_72_to_48",
+    "orig": "sub_26916",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x000269B9": {
+    "name": "fec_decode_frame_0269B9",
+    "orig": "sub_269B9",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026A16": {
+    "name": "fec_stats_init",
+    "orig": "sub_26A16",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026A31": {
+    "name": "amps_to_prba_dct",
+    "orig": "sub_26A31",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x00026B22": {
+    "name": "quantise_hoc",
+    "orig": "sub_26B22",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00026BD1": {
+    "name": "quantise_spectrum",
+    "orig": "sub_26BD1",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00026CEB": {
+    "name": "quantise_amplitudes",
+    "orig": "sub_26CEB",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026DB0": {
+    "name": "max_unvoiced_amp",
+    "orig": "sub_26DB0",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026DCF": {
+    "name": "resample_window",
+    "orig": "sub_26DCF",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026E50": {
+    "name": "band_noise_gain",
+    "orig": "sub_26E50",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026EF4": {
+    "name": "make_windowed_noise",
+    "orig": "sub_26EF4",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026F69": {
+    "name": "noise_overlap_add",
+    "orig": "sub_26F69",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00026FE2": {
+    "name": "unvoiced_synthesis",
+    "orig": "sub_26FE2",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000270E2": {
+    "name": "clip_voicing_error_peaks",
+    "orig": "sub_270E2",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00027148": {
+    "name": "reduce_error_after_voiced",
+    "orig": "sub_27148",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000271C8": {
+    "name": "voicing_error_to_strength",
+    "orig": "sub_271C8",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00027260": {
+    "name": "voiced_strengths",
+    "orig": "sub_27260",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002739A": {
+    "name": "pulsed_strengths",
+    "orig": "sub_2739A",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00027400": {
+    "name": "noise_spectrum_update",
+    "orig": "sub_27400",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00027573": {
+    "name": "noise_suppress_amplitudes",
+    "orig": "sub_27573",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000276E2": {
+    "name": "scale_remove_mean",
+    "orig": "sub_276E2",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002772B": {
+    "name": "interp_amps_to_L",
+    "orig": "sub_2772B",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000277B7": {
+    "name": "predictor_age_inc",
+    "orig": "sub_277B7",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000277BF": {
+    "name": "block_lengths_from_L",
+    "orig": "sub_277BF",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000277D8": {
+    "name": "predict_amps",
+    "orig": "sub_277D8",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000277FA": {
+    "name": "add_clamp_extend",
+    "orig": "sub_277FA",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00027841": {
+    "name": "prba_dct_to_amps",
+    "orig": "sub_27841",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000278FD": {
+    "name": "amps_to_prba_dct_sat",
+    "orig": "sub_278FD",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x000279B2": {
+    "name": "spectral_subtraction_gains",
+    "orig": "sub_279B2",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00027A8E": {
+    "name": "smooth_gains_3x3",
+    "orig": "sub_27A8E",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00027AF4": {
+    "name": "limit_suppression_gains",
+    "orig": "sub_27AF4",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00027B5D": {
+    "name": "apply_gains_to_harmonics",
+    "orig": "sub_27B5D",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00027C6E": {
+    "name": "filterbank_16ch",
+    "orig": "sub_27C6E",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x00027D85": {
+    "name": "filterbank_analyse",
+    "orig": "sub_27D85",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00027F12": {
+    "name": "average_spectra",
+    "orig": "sub_27F12",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00027F89": {
+    "name": "harmonic_log_amps",
+    "orig": "sub_27F89",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000280CB": {
+    "name": "lift_low_harmonics",
+    "orig": "sub_280CB",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002814E": {
+    "name": "add_amp_offset",
+    "orig": "sub_2814E",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002816E": {
+    "name": "vec_norm_l",
+    "orig": "sub_2816E",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002818E": {
+    "name": "vec_sqr_l",
+    "orig": "sub_2818E",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000281B1": {
+    "name": "vec_shr",
+    "orig": "sub_281B1",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000281D3": {
+    "name": "vec_norm",
+    "orig": "sub_281D3",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000281F5": {
+    "name": "vec_shl",
+    "orig": "sub_281F5",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002821D": {
+    "name": "vec_normalize",
+    "orig": "sub_2821D",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002824A": {
+    "name": "vec_argmax",
+    "orig": "sub_2824A",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028272": {
+    "name": "vec_max",
+    "orig": "sub_28272",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002828E": {
+    "name": "vec_round_l2s",
+    "orig": "sub_2828E",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000282AA": {
+    "name": "vec_normalize_l2s",
+    "orig": "sub_282AA",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000282CB": {
+    "name": "vec_argmax_l",
+    "orig": "sub_282CB",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000282FB": {
+    "name": "vec_rescale_sat",
+    "orig": "sub_282FB",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028311": {
+    "name": "vec_rescale",
+    "orig": "sub_28311",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028327": {
+    "name": "vec_sum",
+    "orig": "sub_28327",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028338": {
+    "name": "vec_scale",
+    "orig": "sub_28338",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002835D": {
+    "name": "vec_scale_exp",
+    "orig": "sub_2835D",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00028383": {
+    "name": "vec_mean",
+    "orig": "sub_28383",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002839E": {
+    "name": "search_voicing_codebook",
+    "orig": "sub_2839E",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00028560": {
+    "name": "quantise_voicing",
+    "orig": "sub_28560",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000285CD": {
+    "name": "scalar_refine_encode",
+    "orig": "sub_285CD",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028689": {
+    "name": "scalar_refine_alloc_encode",
+    "orig": "sub_28689",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028756": {
+    "name": "quantise_vector",
+    "orig": "sub_28756",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x000287E7": {
+    "name": "decode_tone_frame",
+    "orig": "sub_287E7",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00028A00": {
+    "name": "build_forced_tone_params",
+    "orig": "sub_28A00",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00028B1C": {
+    "name": "amp_to_log2_clamped",
+    "orig": "sub_28B1C",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028B54": {
+    "name": "params_get_tone",
+    "orig": "sub_28B54",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028C0C": {
+    "name": "decode_half_frame",
+    "orig": "sub_28C0C",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028C83": {
+    "name": "decoder_force_tone",
+    "orig": "sub_28C83",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028CBA": {
+    "name": "decoder_set_fec_status",
+    "orig": "sub_28CBA",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028CF4": {
+    "name": "decoder_init",
+    "orig": "sub_28CF4",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x00028DF5": {
+    "name": "decoder_get_received_tone",
+    "orig": "sub_28DF5",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028E10": {
+    "name": "find_least_reliable",
+    "orig": "sub_28E10",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028F38": {
+    "name": "soft_to_hard_word",
+    "orig": "sub_28F38",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028F54": {
+    "name": "chase_make_candidates",
+    "orig": "sub_28F54",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028FC3": {
+    "name": "soft_metric",
+    "orig": "sub_28FC3",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00028FF2": {
+    "name": "shape_noise_spectrum",
+    "orig": "sub_28FF2",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x000291D3": {
+    "name": "scalar_refine_decode",
+    "orig": "sub_291D3",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00029252": {
+    "name": "scalar_refine_alloc_decode",
+    "orig": "sub_29252",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002931F": {
+    "name": "dequantise_vector",
+    "orig": "sub_2931F",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x000293A1": {
+    "name": "harmonics_from_f0",
+    "orig": "sub_293A1",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00029413": {
+    "name": "period_log_to_f0_L",
+    "orig": "sub_29413",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000294C5": {
+    "name": "mid_frame_pitch",
+    "orig": "sub_294C5",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000294E6": {
+    "name": "dequantise_pitch",
+    "orig": "sub_294E6",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00029519": {
+    "name": "decode_pitch_pow2",
+    "orig": "sub_29519",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002955C": {
+    "name": "harmonic_center_energies",
+    "orig": "sub_2955C",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002961C": {
+    "name": "harmonic_interval_energies",
+    "orig": "sub_2961C",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000296D7": {
+    "name": "harmonic_sum",
+    "orig": "sub_296D7",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00029717": {
+    "name": "adaptive_smoothing",
+    "orig": "sub_29717",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x000298B1": {
+    "name": "encode_frame_20ms",
+    "orig": "sub_298B1",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00029A46": {
+    "name": "encode_native_tone",
+    "orig": "sub_29A46",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 2
+  },
+  "0x00029BCB": {
+    "name": "dequantise_spectrum",
+    "orig": "sub_29BCB",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 3
+  },
+  "0x00029D0C": {
+    "name": "decode_amplitudes",
+    "orig": "sub_29D0C",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00029D3B": {
+    "name": "vec_sum_satnorm_l",
+    "orig": "sub_29D3B",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00029D9B": {
+    "name": "harmonic_comb_energy",
+    "orig": "sub_29D9B",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x00029EAB": {
+    "name": "decode_frame",
+    "orig": "sub_29EAB",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A01B": {
+    "name": "expand_band_states",
+    "orig": "sub_2A01B",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0002A0A7": {
+    "name": "track_low_cutoff",
+    "orig": "sub_2A0A7",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A0EB": {
+    "name": "log_amps_to_linear",
+    "orig": "sub_2A0EB",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A187": {
+    "name": "window_symmetric",
+    "orig": "sub_2A187",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0002A1F8": {
+    "name": "windowed_power_spectrum",
+    "orig": "sub_2A1F8",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A24D": {
+    "name": "pcm_to_spectrum",
+    "orig": "sub_2A24D",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A2B8": {
+    "name": "highpass3_filter",
+    "orig": "sub_2A2B8",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A36F": {
+    "name": "encoder_input_filter",
+    "orig": "sub_2A36F",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A3E6": {
+    "name": "extend_log_envelope",
+    "orig": "sub_2A3E6",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A476": {
+    "name": "hilbert_phase_filter",
+    "orig": "sub_2A476",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0002A4E5": {
+    "name": "regenerate_phases",
+    "orig": "sub_2A4E5",
+    "file": "B_Decoder_Synthesis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A509": {
+    "name": "golay23_hard_decode",
+    "orig": "sub_2A509",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A589": {
+    "name": "golay_error_trap",
+    "orig": "sub_2A589",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A629": {
+    "name": "vec_sum_norm_l",
+    "orig": "sub_2A629",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A6B1": {
+    "name": "vec_dot_norm",
+    "orig": "sub_2A6B1",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A734": {
+    "name": "bits_unpack",
+    "orig": "sub_2A734",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A751": {
+    "name": "words_to_bits",
+    "orig": "sub_2A751",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A796": {
+    "name": "bits_unpack_l",
+    "orig": "sub_2A796",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A7B2": {
+    "name": "bits_pack",
+    "orig": "sub_2A7B2",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A7C7": {
+    "name": "bits_to_words",
+    "orig": "sub_2A7C7",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0002A823": {
+    "name": "bits_pack_l",
+    "orig": "sub_2A823",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A837": {
+    "name": "select_smoothed_pitch",
+    "orig": "sub_2A837",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A937": {
+    "name": "tone_class",
+    "orig": "sub_2A937",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A983": {
+    "name": "tone_db_to_log2",
+    "orig": "sub_2A983",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A9B6": {
+    "name": "tone_level_to_log2",
+    "orig": "sub_2A9B6",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002A9F6": {
+    "name": "log2_to_tone_db",
+    "orig": "sub_2A9F6",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002AA2C": {
+    "name": "dct_forward",
+    "orig": "sub_2AA2C",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002AB1D": {
+    "name": "pitch_to_index",
+    "orig": "sub_2AB1D",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002AB5B": {
+    "name": "encode_pitch_index",
+    "orig": "sub_2AB5B",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002ABFB": {
+    "name": "predictor_update",
+    "orig": "sub_2ABFB",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002AC80": {
+    "name": "average_amps",
+    "orig": "sub_2AC80",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002ACCC": {
+    "name": "dft32_to_16ch",
+    "orig": "sub_2ACCC",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002AD9C": {
+    "name": "encoder_tone_detect",
+    "orig": "sub_2AD9C",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002AE60": {
+    "name": "quantise_gain",
+    "orig": "sub_2AE60",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002AEBF": {
+    "name": "quantise_frame_gain",
+    "orig": "sub_2AEBF",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002AF19": {
+    "name": "measure_amplitudes",
+    "orig": "sub_2AF19",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002AFD2": {
+    "name": "dequantise_voicing",
+    "orig": "sub_2AFD2",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B089": {
+    "name": "copy_bits_dir",
+    "orig": "sub_2B089",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B0A8": {
+    "name": "param_bit_reorder",
+    "orig": "sub_2B0A8",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B133": {
+    "name": "fec_encode_codewords",
+    "orig": "sub_2B133",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B1B9": {
+    "name": "fec_encode_frame_02B1B9",
+    "orig": "sub_2B1B9",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B1DC": {
+    "name": "magnitudes_from_power",
+    "orig": "sub_2B1DC",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B229": {
+    "name": "envelope_decimate_fir",
+    "orig": "sub_2B229",
+    "file": "B_Encoder_Analysis.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B276": {
+    "name": "dct_inverse",
+    "orig": "sub_2B276",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B303": {
+    "name": "decode_pitch_field",
+    "orig": "sub_2B303",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B371": {
+    "name": "dequantise_gain",
+    "orig": "sub_2B371",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B3CB": {
+    "name": "vq_search",
+    "orig": "sub_2B3CB",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B420": {
+    "name": "tone_level_to_db",
+    "orig": "sub_2B420",
+    "file": "B_Tone_Frames.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B463": {
+    "name": "next_pulse_position",
+    "orig": "sub_2B463",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B49E": {
+    "name": "udiv_n",
+    "orig": "sub_2B49E",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B4B1": {
+    "name": "uniform_dequant",
+    "orig": "sub_2B4B1",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B4D3": {
+    "name": "stride_scatter",
+    "orig": "sub_2B4D3",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B505": {
+    "name": "stride_gather",
+    "orig": "sub_2B505",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B538": {
+    "name": "gf2_matmul",
+    "orig": "sub_2B538",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B564": {
+    "name": "gf2_matmul_ret_or_info",
+    "orig": "sub_2B564",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B566": {
+    "name": "pn_whiten_soft",
+    "orig": "sub_2B566",
+    "file": "B_FEC.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B593": {
+    "name": "mbe_params_copy",
+    "orig": "sub_2B593",
+    "file": "B_Quantiser_And_Params.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0002B5C0": {
+    "name": "vec_fill",
+    "orig": "sub_2B5C0",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B5D4": {
+    "name": "vec_copy",
+    "orig": "sub_2B5D4",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B5E8": {
+    "name": "bitstream_get",
+    "orig": "sub_2B5E8",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 1
+  },
+  "0x0002B60B": {
+    "name": "bitstream_put",
+    "orig": "sub_2B60B",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B624": {
+    "name": "popcount_n",
+    "orig": "sub_2B624",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  },
+  "0x0002B62F": {
+    "name": "bitstream_init",
+    "orig": "sub_2B62F",
+    "file": "B_Fixed_Point_Math.c",
+    "conf": "high",
+    "hidden_parallel": 0
+  }
+}

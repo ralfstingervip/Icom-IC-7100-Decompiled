@@ -1,0 +1,387 @@
+[
+  {
+    "ea": "0x01800000",
+    "name": "DSP_INTC_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01C00000",
+    "name": "EDMA3CC_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01C10000",
+    "name": "PSC0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01C11000",
+    "name": "PLLC0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01C14000",
+    "name": "SYSCFG0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01C22000",
+    "name": "I2C0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01C22018",
+    "name": "I2C0_ICDRR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01C41000",
+    "name": "SPI0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01D00000",
+    "name": "MCASP0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01D02000",
+    "name": "MCASP0_DATA_PORT",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01D04000",
+    "name": "MCASP1_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01D06000",
+    "name": "MCASP1_DATA_PORT",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01D08000",
+    "name": "MCASP2_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01E12000",
+    "name": "SPI1_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01E26000",
+    "name": "GPIO_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01E27000",
+    "name": "PSC1_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01E28000",
+    "name": "I2C1_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x01E28020",
+    "name": "I2C1_ICDXR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x11810D58",
+    "name": "isr_INT7",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x118113A8",
+    "name": "dsp_main_loop",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11811850",
+    "name": "pinit_ctor_0",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1181186C",
+    "name": "pinit_ctor_1",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11811894",
+    "name": "pinit_ctor_2",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x118118D0",
+    "name": "pinit_ctor_3",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11811930",
+    "name": "pinit_ctor_4",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11811950",
+    "name": "pinit_ctor_5",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x118119E0",
+    "name": "pinit_ctor_6",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11811AC4",
+    "name": "pinit_ctor_7",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11811AE0",
+    "name": "pinit_ctor_8",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11811F60",
+    "name": "dsp_init",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x118145E0",
+    "name": "main",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11815480",
+    "name": "_auto_init",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11815640",
+    "name": "exit",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11815A00",
+    "name": "memcpy",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11815D00",
+    "name": "_c_int00",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11815E80",
+    "name": "_args_main",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11815FE0",
+    "name": "isr_default",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x11822F50",
+    "name": "__stack",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x11826F48",
+    "name": "__STACK_END",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x11826F50",
+    "name": "__sysmem",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182AF50",
+    "name": "__cinit_table",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182D508",
+    "name": "__bss_dp_base",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA4C",
+    "name": "pDSP_INTC_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA50",
+    "name": "pGPIO_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA54",
+    "name": "pSYSCFG0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA58",
+    "name": "pI2C0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA5C",
+    "name": "pI2C1_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA60",
+    "name": "pEDMA3CC_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA64",
+    "name": "pMCASP0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA68",
+    "name": "pMCASP1_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA6C",
+    "name": "pMCASP2_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA70",
+    "name": "pSPI0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA74",
+    "name": "pSPI1_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA78",
+    "name": "pPLLC0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA7C",
+    "name": "pPSC0_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA80",
+    "name": "pPSC1_REGS",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA84",
+    "name": "pMCASP0_DATA_TX",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA88",
+    "name": "pMCASP0_DATA_RX",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA8C",
+    "name": "pMCASP1_DATA_TX",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA90",
+    "name": "pMCASP1_DATA_RX",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA94",
+    "name": "pI2C0_ICDRR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DA98",
+    "name": "pI2C1_ICDXR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DB58",
+    "name": "__pinit_table",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x1182DC00",
+    "name": "vec_RESET",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DC20",
+    "name": "vec_NMI",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DC40",
+    "name": "vec_RSVD2",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DC60",
+    "name": "vec_RSVD3",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DC80",
+    "name": "vec_INT4",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DCA0",
+    "name": "vec_INT5",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DCC0",
+    "name": "vec_INT6",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DCE0",
+    "name": "vec_INT7",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DD00",
+    "name": "vec_INT8",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DD20",
+    "name": "vec_INT9",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DD40",
+    "name": "vec_INT10",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DD60",
+    "name": "vec_INT11",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DD80",
+    "name": "vec_INT12",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x1182DDA0",
+    "name": "__switch_tables",
+    "is_func_start": false
+  }
+]

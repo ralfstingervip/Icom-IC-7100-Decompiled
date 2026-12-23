@@ -1,0 +1,1120 @@
+{
+  "target": "dv_dsp_boot",
+  "summary": {
+    "nodes": 60,
+    "edges": 61,
+    "raw_edges": 61,
+    "documented_functions_total": 60,
+    "extra_functions_not_in_ida_cg": 0,
+    "roots": 10,
+    "leaves": 36,
+    "isolated": 9,
+    "duplicate_name_groups": 0,
+    "unmapped_nodes": 0,
+    "unmapped_edges": 0,
+    "asymmetric_edges": 0,
+    "dummy_names_remaining": 0
+  },
+  "top_callees": [
+    {
+      "name": "flash_read",
+      "ea": "0x0000E70B",
+      "in_degree": 4,
+      "out_degree": 0,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Reads 1 to 128 bytes from a 24-bit address with command `03`, one byte per word of the buffer. Does nothing for other lengths or a null buffer."
+    },
+    {
+      "name": "flash_read_status",
+      "ea": "0x0000E69C",
+      "in_degree": 3,
+      "out_degree": 0,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Sends `05` (RDSR) and returns the status byte; callers test bit 0, the busy flag."
+    },
+    {
+      "name": "flash_write_enable",
+      "ea": "0x0000E7E9",
+      "in_degree": 3,
+      "out_degree": 0,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Sends the single-byte command `06` (WREN) to the SPI flash."
+    },
+    {
+      "name": "flash_write_disable",
+      "ea": "0x0000E828",
+      "in_degree": 3,
+      "out_degree": 0,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Sends the single-byte command `04` (WRDI), ending a write or erase sequence."
+    },
+    {
+      "name": "update_begin",
+      "ea": "0x0000E4DE",
+      "in_degree": 2,
+      "out_degree": 3,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Arms and erases the application sectors, hangs if that failed, waits briefly, queues the \"erase done\" reply and prepares to receive data from flash address `0x10000`."
+    },
+    {
+      "name": "rx_ring_read",
+      "ea": "0x0000EE2A",
+      "in_degree": 2,
+      "out_degree": 0,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Copies up to T0 bytes from the receive ring to a buffer and returns the number copied, 0 if the ring is empty."
+    },
+    {
+      "name": "load_boot_table",
+      "ea": "0x0000E000",
+      "in_degree": 1,
+      "out_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "State machine that reads the application's boot table from flash `0x10000`: magic `09AA`, skipped entry address and register count, then size, destination and data of each section, copied in 128-byte pieces. Returns 0 at the end marker, 1 if the magic is wrong."
+    },
+    {
+      "name": "start_application",
+      "ea": "0x0000E233",
+      "in_degree": 1,
+      "out_degree": 2,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Loads the application; on success reconfigures the SPI port and calls the address stored at byte address `0x100`. Returns only if the load failed."
+    },
+    {
+      "name": "flash_checksum",
+      "ea": "0x0000E24A",
+      "in_degree": 1,
+      "out_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Returns the 16-bit byte sum of flash `0x10000..0x3FFFF`."
+    },
+    {
+      "name": "flash_write_page",
+      "ea": "0x0000E2A6",
+      "in_degree": 1,
+      "out_degree": 4,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Complete page write: write enable, wait until not busy, program, write disable. Does not wait for the programming to finish; the next write does."
+    },
+    {
+      "name": "process_block",
+      "ea": "0x0000E2E5",
+      "in_degree": 1,
+      "out_degree": 2,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Type 0: programs 128 bytes at the write address, only if it is above `0xFFFF`, and advances the address. Type 1: compares the flash checksum with the two bytes after the type and, if equal and data was written, writes the `ICOM` signature. No code in this program produces type 1."
+    },
+    {
+      "name": "update_data_received",
+      "ea": "0x0000E36F",
+      "in_degree": 1,
+      "out_degree": 2,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Appends the 8 bytes of a data frame to the block buffer while the state is 4. After 128 bytes it sets block type 0 and has the page written. Queues the \"data accepted\" reply."
+    },
+    {
+      "name": "signature_check",
+      "ea": "0x0000E3CE",
+      "in_degree": 1,
+      "out_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Reads 4 bytes from flash `0x3FFFC` and compares them with `ICOM`. Returns 0 if they match, 1 if not."
+    },
+    {
+      "name": "erase_and_blank_check",
+      "ea": "0x0000E406",
+      "in_degree": 1,
+      "out_degree": 5,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Erases one 64 KB sector, waits for the flash, then reads it in 128-byte pieces and decrements the error allowance for every byte that is not `FF`. When the counter reaches 0 only the current piece is abandoned; the scan goes on and later bad bytes wrap the counter below 0, which hides the failure from the caller."
+    },
+    {
+      "name": "erase_application_sectors",
+      "ea": "0x0000E479",
+      "in_degree": 1,
+      "out_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "If the update is armed (`0x593A` = 2), erases sectors 3, 2 and 1 in this order and leaves sector 0 alone. Returns 0, or 1 when not armed or when the bad-byte counter of a sector is exactly 0 after the blank check."
+    }
+  ],
+  "top_callers": [
+    {
+      "name": "boot_main",
+      "ea": "0x0000F0FE",
+      "out_degree": 10,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Start-up sequence and boot decision: cold/warm test, peripheral reset, PLL, pins, clock gates, SPI flash. On a cold start with a valid signature it starts the application. Otherwise, or if loading fails, it opens the Main CPU link and enters the updater, telling it whether to erase at once."
+    },
+    {
+      "name": "updater_run",
+      "ea": "0x0000E51A",
+      "out_degree": 7,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Removes the flash write protection (status register = 0), clears the block buffer and, when called with 0 (warm entry), starts the erase immediately. Then runs the link handler forever."
+    },
+    {
+      "name": "erase_and_blank_check",
+      "ea": "0x0000E406",
+      "out_degree": 5,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Erases one 64 KB sector, waits for the flash, then reads it in 128-byte pieces and decrements the error allowance for every byte that is not `FF`. When the counter reaches 0 only the current piece is abandoned; the scan goes on and later bad bytes wrap the counter below 0, which hides the failure from the caller."
+    },
+    {
+      "name": "flash_write_page",
+      "ea": "0x0000E2A6",
+      "out_degree": 4,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Complete page write: write enable, wait until not busy, program, write disable. Does not wait for the programming to finish; the next write does."
+    },
+    {
+      "name": "link_handle_frame",
+      "ea": "0x0000EBAF",
+      "out_degree": 4,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Collects the frame body, checks the closing `FF` and executes the command: hello, ping, begin update with the key `33 93`, or data. Before the hello all other commands are dropped."
+    },
+    {
+      "name": "update_begin",
+      "ea": "0x0000E4DE",
+      "out_degree": 3,
+      "in_degree": 2,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Arms and erases the application sectors, hangs if that failed, waits briefly, queues the \"erase done\" reply and prepares to receive data from flash address `0x10000`."
+    },
+    {
+      "name": "link_receive",
+      "ea": "0x0000ECCB",
+      "out_degree": 3,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Start of frame reception: takes the length byte, accepts 3 to 165 and continues with the frame body. An invalid length starts resynchronisation, which skips all bytes up to the next `FF`; idle `FF` bytes are ignored."
+    },
+    {
+      "name": "_c_int00",
+      "ea": "0x0000F2AA",
+      "out_degree": 3,
+      "in_degree": 0,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "C entry point: sets both stack pointers and the CPU mode bits, runs the variable initialisation, `main` and the exit routine."
+    },
+    {
+      "name": "start_application",
+      "ea": "0x0000E233",
+      "out_degree": 2,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Loads the application; on success reconfigures the SPI port and calls the address stored at byte address `0x100`. Returns only if the load failed."
+    },
+    {
+      "name": "process_block",
+      "ea": "0x0000E2E5",
+      "out_degree": 2,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Type 0: programs 128 bytes at the write address, only if it is above `0xFFFF`, and advances the address. Type 1: compares the flash checksum with the two bytes after the type and, if equal and data was written, writes the `ICOM` signature. No code in this program produces type 1."
+    },
+    {
+      "name": "update_data_received",
+      "ea": "0x0000E36F",
+      "out_degree": 2,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Appends the 8 bytes of a data frame to the block buffer while the state is 4. After 128 bytes it sets block type 0 and has the page written. Queues the \"data accepted\" reply."
+    },
+    {
+      "name": "link_send_pending",
+      "ea": "0x0000EA2B",
+      "out_degree": 2,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "When the transmit ring is empty, scans the 15 reply slots round-robin from the last position, sends the first one that is due and clears its bit. Slot 0 is the hello answer, 6 ping, 12 erase done, 14 data accepted."
+    },
+    {
+      "name": "link_step",
+      "ea": "0x0000ED4B",
+      "out_degree": 2,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "One pass of the link: before the hello has arrived discards queued replies, afterwards sends the next reply that is due; then handles received bytes."
+    },
+    {
+      "name": "link_init",
+      "ea": "0x0000ED68",
+      "out_degree": 2,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "Clears the protocol state and starts the slave port."
+    },
+    {
+      "name": "load_boot_table",
+      "ea": "0x0000E000",
+      "out_degree": 1,
+      "in_degree": 1,
+      "doc_file": "dv_dsp_boot.md",
+      "description": "State machine that reads the application's boot table from flash `0x10000`: magic `09AA`, skipped entry address and register count, then size, destination and data of each section, copied in 128-byte pieces. Returns 0 at the end marker, 1 if the magic is wrong."
+    }
+  ],
+  "nodes": {
+    "load_boot_table": {
+      "ea": "0x0000E000",
+      "orig_name": "sub_E000",
+      "description": "State machine that reads the application's boot table from flash `0x10000`: magic `09AA`, skipped entry address and register count, then size, destination and data of each section, copied in 128-byte pieces. Returns 0 at the end marker, 1 if the magic is wrong.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "start_application"
+      ],
+      "callees": [
+        "flash_read"
+      ]
+    },
+    "start_application": {
+      "ea": "0x0000E233",
+      "orig_name": "sub_E233",
+      "description": "Loads the application; on success reconfigures the SPI port and calls the address stored at byte address `0x100`. Returns only if the load failed.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": [
+        "load_boot_table",
+        "spi_flash_set_clock_for_app"
+      ]
+    },
+    "flash_checksum": {
+      "ea": "0x0000E24A",
+      "orig_name": "sub_E24A",
+      "description": "Returns the 16-bit byte sum of flash `0x10000..0x3FFFF`.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "process_block"
+      ],
+      "callees": [
+        "flash_read"
+      ]
+    },
+    "flash_write_page": {
+      "ea": "0x0000E2A6",
+      "orig_name": "sub_E2A6",
+      "description": "Complete page write: write enable, wait until not busy, program, write disable. Does not wait for the programming to finish; the next write does.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 4,
+      "callers": [
+        "process_block"
+      ],
+      "callees": [
+        "flash_page_program",
+        "flash_read_status",
+        "flash_write_disable",
+        "flash_write_enable"
+      ]
+    },
+    "process_block": {
+      "ea": "0x0000E2E5",
+      "orig_name": "sub_E2E5",
+      "description": "Type 0: programs 128 bytes at the write address, only if it is above `0xFFFF`, and advances the address. Type 1: compares the flash checksum with the two bytes after the type and, if equal and data was written, writes the `ICOM` signature. No code in this program produces type 1.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "update_data_received"
+      ],
+      "callees": [
+        "flash_checksum",
+        "flash_write_page"
+      ]
+    },
+    "update_data_received": {
+      "ea": "0x0000E36F",
+      "orig_name": "sub_E36F",
+      "description": "Appends the 8 bytes of a data frame to the block buffer while the state is 4. After 128 bytes it sets block type 0 and has the page written. Queues the \"data accepted\" reply.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "link_handle_frame"
+      ],
+      "callees": [
+        "process_block",
+        "queue_data_reply"
+      ]
+    },
+    "signature_check": {
+      "ea": "0x0000E3CE",
+      "orig_name": "sub_E3CE",
+      "description": "Reads 4 bytes from flash `0x3FFFC` and compares them with `ICOM`. Returns 0 if they match, 1 if not.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": [
+        "flash_read"
+      ]
+    },
+    "erase_and_blank_check": {
+      "ea": "0x0000E406",
+      "orig_name": "sub_E406",
+      "description": "Erases one 64 KB sector, waits for the flash, then reads it in 128-byte pieces and decrements the error allowance for every byte that is not `FF`. When the counter reaches 0 only the current piece is abandoned; the scan goes on and later bad bytes wrap the counter below 0, which hides the failure from the caller.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 5,
+      "callers": [
+        "erase_application_sectors"
+      ],
+      "callees": [
+        "flash_read",
+        "flash_read_status",
+        "flash_sector_erase",
+        "flash_write_disable",
+        "flash_write_enable"
+      ]
+    },
+    "erase_application_sectors": {
+      "ea": "0x0000E479",
+      "orig_name": "sub_E479",
+      "description": "If the update is armed (`0x593A` = 2), erases sectors 3, 2 and 1 in this order and leaves sector 0 alone. Returns 0, or 1 when not armed or when the bad-byte counter of a sector is exactly 0 after the blank check.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "update_begin"
+      ],
+      "callees": [
+        "erase_and_blank_check"
+      ]
+    },
+    "update_begin": {
+      "ea": "0x0000E4DE",
+      "orig_name": "sub_E4DE",
+      "description": "Arms and erases the application sectors, hangs if that failed, waits briefly, queues the \"erase done\" reply and prepares to receive data from flash address `0x10000`.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 2,
+      "out_degree": 3,
+      "callers": [
+        "link_handle_frame",
+        "updater_run"
+      ],
+      "callees": [
+        "delay_loop",
+        "erase_application_sectors",
+        "queue_erase_done_reply"
+      ]
+    },
+    "updater_run": {
+      "ea": "0x0000E51A",
+      "orig_name": "sub_E51A",
+      "description": "Removes the flash write protection (status register = 0), clears the block buffer and, when called with 0 (warm entry), starts the erase immediately. Then runs the link handler forever.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 7,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": [
+        "flash_read_status",
+        "flash_write_disable",
+        "flash_write_enable",
+        "flash_write_status",
+        "link_force_hello",
+        "link_step",
+        "update_begin"
+      ]
+    },
+    "flash_page_program": {
+      "ea": "0x0000E55F",
+      "orig_name": "sub_E55F",
+      "description": "Writes 1 to 128 bytes to a 24-bit address with command `02`; same argument checks as the read routine.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "flash_write_page"
+      ],
+      "callees": []
+    },
+    "flash_write_status": {
+      "ea": "0x0000E635",
+      "orig_name": "sub_E635",
+      "description": "Sends `01` (WRSR) and one status byte; called with 0 to remove the block protection.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "updater_run"
+      ],
+      "callees": []
+    },
+    "flash_read_status": {
+      "ea": "0x0000E69C",
+      "orig_name": "sub_E69C",
+      "description": "Sends `05` (RDSR) and returns the status byte; callers test bit 0, the busy flag.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "erase_and_blank_check",
+        "flash_write_page",
+        "updater_run"
+      ],
+      "callees": []
+    },
+    "flash_read": {
+      "ea": "0x0000E70B",
+      "orig_name": "sub_E70B",
+      "description": "Reads 1 to 128 bytes from a 24-bit address with command `03`, one byte per word of the buffer. Does nothing for other lengths or a null buffer.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 4,
+      "out_degree": 0,
+      "callers": [
+        "erase_and_blank_check",
+        "flash_checksum",
+        "load_boot_table",
+        "signature_check"
+      ],
+      "callees": []
+    },
+    "flash_write_enable": {
+      "ea": "0x0000E7E9",
+      "orig_name": "sub_E7E9",
+      "description": "Sends the single-byte command `06` (WREN) to the SPI flash.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "erase_and_blank_check",
+        "flash_write_page",
+        "updater_run"
+      ],
+      "callees": []
+    },
+    "flash_write_disable": {
+      "ea": "0x0000E828",
+      "orig_name": "sub_E828",
+      "description": "Sends the single-byte command `04` (WRDI), ending a write or erase sequence.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "erase_and_blank_check",
+        "flash_write_page",
+        "updater_run"
+      ],
+      "callees": []
+    },
+    "flash_sector_erase": {
+      "ea": "0x0000E867",
+      "orig_name": "sub_E867",
+      "description": "Sends `D8` with a 24-bit address to erase one 64 KB sector; the caller waits for completion.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "erase_and_blank_check"
+      ],
+      "callees": []
+    },
+    "flash_chip_erase": {
+      "ea": "0x0000E8F0",
+      "orig_name": "sub_E8F0",
+      "description": "Sends `60`, the chip erase command of common serial flash parts. Not called; it would also delete this boot program.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "spi_flash_init": {
+      "ea": "0x0000E92F",
+      "orig_name": "sub_E92F",
+      "description": "Waits for the SPI reset (PRCR bit 7) to end and configures the master at I/O `0x3000`: disables SPI clock (`SPICCR` `0x3001` = 0), sets clock divider `SPICDR` (`0x3000`) = 6 and device config `SPIDCR1` (`0x3002`) = 8 / `SPIDCR2` (`0x3003`) = 0 (mode 0), then enables the clock (`0x3001` = `0x8000`).",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": []
+    },
+    "spi_flash_set_clock_for_app": {
+      "ea": "0x0000E95D",
+      "orig_name": "sub_E95D",
+      "description": "Disables the SPI clock (`0x3001` = 0), rewrites `SPIDCR1` (`0x3002`, CS0 polarity/clock phase/data delay, leaving clock divider `0x3000` unchanged) from `8` to `0x0D` and clears `SPIDCR2` (`0x3003` = 0), then re-enables the SPI clock just before jumping to the application.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "start_application"
+      ],
+      "callees": []
+    },
+    "slave_spi_init": {
+      "ea": "0x0000E977",
+      "orig_name": "sub_E977",
+      "description": "Waits for PRCR bit 5 to clear, resets the McSPI module (matching TMS320C5517 SPRS727C table 6-16), configures channel 0 as an 8-bit mode 3 slave (`CH0CONF` = `0x000103C3`), enables its receive and transmit events and CPU interrupts 9 and 11, starts the channel and preloads `FF` as idle byte.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "link_rings_init"
+      ],
+      "callees": []
+    },
+    "slave_spi_stop": {
+      "ea": "0x0000E9ED",
+      "orig_name": "sub_E9ED",
+      "description": "Clears the channel enable bit of the slave SPI. No caller in this program.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "link_clear_state": {
+      "ea": "0x0000E9FA",
+      "orig_name": "sub_E9FA",
+      "description": "Zeroes the 269 words of protocol variables from `0x560E`: reply buffers, receive frame and flags.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "link_init"
+      ],
+      "callees": []
+    },
+    "send_reply_by_index": {
+      "ea": "0x0000EA08",
+      "orig_name": "sub_EA08",
+      "description": "Reads length and type of a reply from the table at `0xF32C` and passes them with the payload pointer to the frame sender.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "link_send_pending"
+      ],
+      "callees": [
+        "send_frame"
+      ]
+    },
+    "link_send_pending": {
+      "ea": "0x0000EA2B",
+      "orig_name": "sub_EA2B",
+      "description": "When the transmit ring is empty, scans the 15 reply slots round-robin from the last position, sends the first one that is due and clears its bit. Slot 0 is the hello answer, 6 ping, 12 erase done, 14 data accepted.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "link_step"
+      ],
+      "callees": [
+        "send_reply_by_index",
+        "tx_ring_has_data"
+      ]
+    },
+    "queue_ping_reply": {
+      "ea": "0x0000EB8A",
+      "orig_name": "sub_EB8A",
+      "description": "Stores the length and type of the received frame as payload of the ping reply and marks it as due.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "link_handle_frame"
+      ],
+      "callees": []
+    },
+    "link_handle_frame": {
+      "ea": "0x0000EBAF",
+      "orig_name": "sub_EBAF",
+      "description": "Collects the frame body, checks the closing `FF` and executes the command: hello, ping, begin update with the key `33 93`, or data. Before the hello all other commands are dropped.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 4,
+      "callers": [
+        "link_receive"
+      ],
+      "callees": [
+        "queue_ping_reply",
+        "rx_ring_read",
+        "update_begin",
+        "update_data_received"
+      ]
+    },
+    "link_receive": {
+      "ea": "0x0000ECCB",
+      "orig_name": "sub_ECCB",
+      "description": "Start of frame reception: takes the length byte, accepts 3 to 165 and continues with the frame body. An invalid length starts resynchronisation, which skips all bytes up to the next `FF`; idle `FF` bytes are ignored.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "link_step"
+      ],
+      "callees": [
+        "link_handle_frame",
+        "rx_ring_has_data",
+        "rx_ring_read"
+      ]
+    },
+    "link_step": {
+      "ea": "0x0000ED4B",
+      "orig_name": "sub_ED4B",
+      "description": "One pass of the link: before the hello has arrived discards queued replies, afterwards sends the next reply that is due; then handles received bytes.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "updater_run"
+      ],
+      "callees": [
+        "link_receive",
+        "link_send_pending"
+      ]
+    },
+    "link_init": {
+      "ea": "0x0000ED68",
+      "orig_name": "sub_ED68",
+      "description": "Clears the protocol state and starts the slave port.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": [
+        "link_clear_state",
+        "link_rings_init"
+      ]
+    },
+    "link_force_hello": {
+      "ea": "0x0000ED75",
+      "orig_name": "sub_ED75",
+      "description": "Marks the link as established without a hello, used for the warm entry.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "updater_run"
+      ],
+      "callees": []
+    },
+    "queue_data_reply": {
+      "ea": "0x0000ED7D",
+      "orig_name": "sub_ED7D",
+      "description": "Marks the \"data accepted\" reply (bit 13) as due.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "update_data_received"
+      ],
+      "callees": []
+    },
+    "queue_erase_done_reply": {
+      "ea": "0x0000ED86",
+      "orig_name": "sub_ED86",
+      "description": "Marks the \"erase done\" reply (bit 11) as due once flash is blank.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "update_begin"
+      ],
+      "callees": []
+    },
+    "tx_ring_put": {
+      "ea": "0x0000ED8F",
+      "orig_name": "sub_ED8F",
+      "description": "Stores one byte in the 256-entry transmit ring and advances the write index; there is no overflow check.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "send_frame"
+      ],
+      "callees": []
+    },
+    "send_frame": {
+      "ea": "0x0000EDB2",
+      "orig_name": "sub_EDB2",
+      "description": "Puts length, type, payload and `FF` into the transmit ring, raises the attention line with interrupts blocked and sets it to drop after 4 bytes.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "send_reply_by_index"
+      ],
+      "callees": [
+        "tx_ring_put"
+      ]
+    },
+    "tx_ring_has_data": {
+      "ea": "0x0000EE14",
+      "orig_name": "sub_EE14",
+      "description": "Returns 1 while reply bytes are still waiting to be clocked out by the Main CPU.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "link_send_pending"
+      ],
+      "callees": []
+    },
+    "rx_ring_read": {
+      "ea": "0x0000EE2A",
+      "orig_name": "sub_EE2A",
+      "description": "Copies up to T0 bytes from the receive ring to a buffer and returns the number copied, 0 if the ring is empty.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "link_handle_frame",
+        "link_receive"
+      ],
+      "callees": []
+    },
+    "rx_ring_has_data": {
+      "ea": "0x0000EE91",
+      "orig_name": "sub_EE91",
+      "description": "Returns 1 if the receive ring's read and write indices differ, i.e. bytes are waiting.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "link_receive"
+      ],
+      "callees": []
+    },
+    "link_rings_init": {
+      "ea": "0x0000EEA7",
+      "orig_name": "sub_EEA7",
+      "description": "Zeroes both ring buffers and their indices, initialises the slave port and drops the attention line.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "link_init"
+      ],
+      "callees": [
+        "slave_spi_init"
+      ]
+    },
+    "isr_slave_spi": {
+      "ea": "0x0000EEC8",
+      "orig_name": "isr_PROG2_3_I2S1",
+      "description": "Interrupt handler of the Main CPU link. Stores a received byte in the ring and lowers the attention line after the fourth byte; then supplies the next reply byte, or `FF` when none is left. IDA's name (I2S1) does not fit: the handler only touches the SPI at `0x3518..0x353C`.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "peripheral_reset": {
+      "ea": "0x0000EFDE",
+      "orig_name": "sub_EFDE",
+      "description": "Resets the on-chip peripherals through PSRCR and PRCR (I/O `0x1C04` = 20h, `0x1C05` = BFh) and waits 100 loop passes.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": []
+    },
+    "clock_gating_init": {
+      "ea": "0x0000F011",
+      "orig_name": "sub_F011",
+      "description": "Switches off the clocks of unused peripherals (`PCGCR1` = `0x3CF9`, `PCGCR2` = `0x3D`), clears `CLKSTOP1`/`CLKSTOP2` (`0x1C3A`/`0x1C3B`), writes `0x0E` to `ICR` (`0x0001`) and executes `IDLE` to apply the idle configuration; identical to `apply_clock_gating_idle` (`0x00016912`) in the application.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": []
+    },
+    "pin_and_gpio_init": {
+      "ea": "0x0000F031",
+      "orig_name": "sub_F031",
+      "description": "Sets the external bus selection register (`0x1C00`) to `153F`, writes the RTC/LDO power controls (`0x1930` = 8, `0x7004` = 0), drives GPIO12 to GPIO15 and GPIO17 low, makes those five pins outputs and sets the pull-down controls. Identical to `pin_init` (`0x00016C3E`) in the application, where GP15 is host data-ready, GP12 playback-ready, GP17 slow-data-ready, and GP13/GP14 debug outputs.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": []
+    },
+    "irq_reset_and_cold_test": {
+      "ea": "0x0000F0B2",
+      "orig_name": "sub_F0B2",
+      "description": "Clears and masks all interrupts, returns 1 if IVPD and IVPH still have their reset value `FFFF`, then points both to the vector table at byte address `0xFF00`.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": []
+    },
+    "boot_main": {
+      "ea": "0x0000F0FE",
+      "orig_name": "sub_F0FE",
+      "description": "Start-up sequence and boot decision: cold/warm test, peripheral reset, PLL, pins, clock gates, SPI flash. On a cold start with a valid signature it starts the application. Otherwise, or if loading fails, it opens the Main CPU link and enters the updater, telling it whether to erase at once.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 10,
+      "callers": [
+        "c_args_main"
+      ],
+      "callees": [
+        "clock_gating_init",
+        "clock_init",
+        "irq_reset_and_cold_test",
+        "link_init",
+        "peripheral_reset",
+        "pin_and_gpio_init",
+        "signature_check",
+        "spi_flash_init",
+        "start_application",
+        "updater_run"
+      ]
+    },
+    "pll_configure": {
+      "ea": "0x0000F135",
+      "orig_name": "sub_F135",
+      "description": "Switches to the bypass clock, writes the four clock generator registers, waits about 49,000 cycles, stores the resulting frequency (12.288 MHz x 9) at `0x5944` and switches the CPU to the PLL.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "clock_init"
+      ],
+      "callees": [
+        "mul32"
+      ]
+    },
+    "clock_init": {
+      "ea": "0x0000F194",
+      "orig_name": "sub_F194",
+      "description": "Clears the clock variables, selects the PLL setting `2300` and calls the PLL routine.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "boot_main"
+      ],
+      "callees": [
+        "pll_configure"
+      ]
+    },
+    "get_cpu_clock": {
+      "ea": "0x0000F1AF",
+      "orig_name": "sub_F1AF",
+      "description": "Returns the CPU clock in Hz from `0x5944`. Nothing calls it in this program.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "delay_loop": {
+      "ea": "0x0000F1B7",
+      "orig_name": "sub_F1B7",
+      "description": "Busy-wait of T0 times 15 inner passes, with registers preserved; used after the flash erase.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "update_begin"
+      ],
+      "callees": []
+    },
+    "isr_unused": {
+      "ea": "0x0000F1CF",
+      "orig_name": "isr_unhandled",
+      "description": "Bare return from interrupt, installed for every vector except reset and the two of the Main CPU link.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "c_auto_init": {
+      "ea": "0x0000F1D4",
+      "orig_name": "_auto_init",
+      "description": "TI run-time start: copies the initial values of global variables from the table at word address `0x79AC`, then would run constructors, of which there are none.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "_c_int00"
+      ],
+      "callees": []
+    },
+    "c_args_main": {
+      "ea": "0x0000F221",
+      "orig_name": "sub_F221",
+      "description": "TI run-time wrapper that passes argc/argv to `main`; no argument block is linked (address -1), so it calls `boot_main` with zero arguments.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "_c_int00"
+      ],
+      "callees": [
+        "boot_main"
+      ]
+    },
+    "c_exit": {
+      "ea": "0x0000F26C",
+      "orig_name": "sub_F26C",
+      "description": "TI run-time `exit`: calls the lock and unlock hooks and optional clean-up pointers, then the stub before the endless loop. Never reached in practice, because `boot_main` does not return.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "_c_int00"
+      ],
+      "callees": []
+    },
+    "_c_int00": {
+      "ea": "0x0000F2AA",
+      "orig_name": "_c_int00",
+      "description": "C entry point: sets both stack pointers and the CPU mode bits, runs the variable initialisation, `main` and the exit routine.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 3,
+      "callers": [],
+      "callees": [
+        "c_args_main",
+        "c_auto_init",
+        "c_exit"
+      ]
+    },
+    "mul32": {
+      "ea": "0x0000F2DE",
+      "orig_name": "sub_F2DE",
+      "description": "Run-time 32 x 32 bit multiply returning the low 32 bits; used once, to compute the CPU clock.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "pll_configure"
+      ],
+      "callees": []
+    },
+    "c_register_unlock": {
+      "ea": "0x0000F2F1",
+      "orig_name": "sub_F2F1",
+      "description": "Stores the unlock hook pointer at `0x5950`; run-time library routine without callers.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "c_register_lock": {
+      "ea": "0x0000F2F9",
+      "orig_name": "sub_F2F9",
+      "description": "Stores the lock hook pointer at `0x594C`, companion of the previous routine and also without callers.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "c_default_hook": {
+      "ea": "0x0000F301",
+      "orig_name": "__TI_stub_ret",
+      "description": "Empty function used as the default for both hook pointers.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "c_exit_loop": {
+      "ea": "0x0000F308",
+      "orig_name": "C$$EXIT_loop",
+      "description": "Endless branch to itself where the program would stop after `exit`.",
+      "confidence": "high",
+      "doc_file": "dv_dsp_boot.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    }
+  }
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "name": "RAM_LO",
+    "class": "BSS",
+    "start_ea": "0x00000000",
+    "end_ea": "0x0000027C",
+    "size": 636,
+    "bitness": 32,
+    "perm": 7,
+    "code_bytes": 0,
+    "data_bytes": 636,
+    "unknown_bytes": 0,
+    "instruction_count": 0
+  },
+  {
+    "name": "RAM_LOADER",
+    "class": "CODE",
+    "start_ea": "0x0000027C",
+    "end_ea": "0x000005EC",
+    "size": 880,
+    "bitness": 32,
+    "perm": 7,
+    "code_bytes": 880,
+    "data_bytes": 0,
+    "unknown_bytes": 0,
+    "instruction_count": 323
+  },
+  {
+    "name": "RAM_HI",
+    "class": "BSS",
+    "start_ea": "0x000005EC",
+    "end_ea": "0x00020000",
+    "size": 129556,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 129556,
+    "unknown_bytes": 0,
+    "instruction_count": 0
+  },
+  {
+    "name": "IO_REG",
+    "class": "DATA",
+    "start_ea": "0x00080000",
+    "end_ea": "0x00100000",
+    "size": 524288,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 524288,
+    "unknown_bytes": 0,
+    "instruction_count": 0
+  },
+  {
+    "name": "FCU_REG",
+    "class": "DATA",
+    "start_ea": "0x007FC000",
+    "end_ea": "0x00800000",
+    "size": 16384,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 16384,
+    "unknown_bytes": 0,
+    "instruction_count": 0
+  },
+  {
+    "name": "FLASH_PE",
+    "class": "DATA",
+    "start_ea": "0x00F00000",
+    "end_ea": "0x01000000",
+    "size": 1048576,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 1048576,
+    "unknown_bytes": 0,
+    "instruction_count": 0
+  },
+  {
+    "name": "FLASH_READ",
+    "class": "DATA",
+    "start_ea": "0xFFF00000",
+    "end_ea": "0x100000000",
+    "size": 1048576,
+    "bitness": 32,
+    "perm": 4,
+    "code_bytes": 0,
+    "data_bytes": 1048576,
+    "unknown_bytes": 0,
+    "instruction_count": 0
+  }
+]

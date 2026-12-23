@@ -1,0 +1,517 @@
+[
+  {
+    "ea": "0x0000027C",
+    "end_ea": "0x00000320",
+    "size": 164,
+    "chunks": [
+      [
+        "0x0000027C",
+        "0x00000320"
+      ]
+    ],
+    "instruction_count": 57,
+    "name": "loader_main",
+    "asm_file": "functions/0000027C_loader_main.asm",
+    "caller_count": 0,
+    "callee_count": 1,
+    "data_ref_count": 3,
+    "callers": [],
+    "callees": [
+      {
+        "to": "0x00000359",
+        "func": "cmd_dispatch",
+        "func_ea": "0x00000359",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [
+      {
+        "from": "0x00000295",
+        "to": "0x0008C003",
+        "type": "Data_Offset",
+        "target_name": "PORT3_BASE"
+      },
+      {
+        "from": "0x0000029F",
+        "to": "0x00088028",
+        "type": "Data_Offset",
+        "target_name": "WDT_TCSR_WINA"
+      },
+      {
+        "from": "0x000002B3",
+        "to": "0x00088028",
+        "type": "Data_Offset",
+        "target_name": "WDT_TCSR_WINA"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00000320",
+    "end_ea": "0x00000341",
+    "size": 33,
+    "chunks": [
+      [
+        "0x00000320",
+        "0x00000341"
+      ]
+    ],
+    "instruction_count": 12,
+    "name": "sci_send_byte",
+    "asm_file": "functions/00000320_sci_send_byte.asm",
+    "caller_count": 2,
+    "callee_count": 0,
+    "data_ref_count": 1,
+    "callers": [
+      {
+        "from": "0x000003A2",
+        "func": "cmd_dispatch",
+        "func_ea": "0x00000359",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x000003C0",
+        "func": "cmd_dispatch",
+        "func_ea": "0x00000359",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [
+      {
+        "from": "0x00000322",
+        "to": "0x00088250",
+        "type": "Data_Offset",
+        "target_name": "SCI2_SMR"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00000341",
+    "end_ea": "0x00000359",
+    "size": 24,
+    "chunks": [
+      [
+        "0x00000341",
+        "0x00000359"
+      ]
+    ],
+    "instruction_count": 11,
+    "name": "delay_ms",
+    "asm_file": "functions/00000341_delay_ms.asm",
+    "caller_count": 1,
+    "callee_count": 0,
+    "data_ref_count": 0,
+    "callers": [
+      {
+        "from": "0x000003F2",
+        "func": "cmd_dispatch",
+        "func_ea": "0x00000359",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [],
+    "strings": []
+  },
+  {
+    "ea": "0x00000359",
+    "end_ea": "0x0000040C",
+    "size": 179,
+    "chunks": [
+      [
+        "0x00000359",
+        "0x0000040C"
+      ]
+    ],
+    "instruction_count": 69,
+    "name": "cmd_dispatch",
+    "asm_file": "functions/00000359_cmd_dispatch.asm",
+    "caller_count": 1,
+    "callee_count": 4,
+    "data_ref_count": 3,
+    "callers": [
+      {
+        "from": "0x000002F0",
+        "func": "loader_main",
+        "func_ea": "0x0000027C",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x00000597",
+        "func": "flash_program_and_verify",
+        "func_ea": "0x00000597",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00000320",
+        "func": "sci_send_byte",
+        "func_ea": "0x00000320",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x0000040C",
+        "func": "verify_flash_page",
+        "func_ea": "0x0000040C",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00000341",
+        "func": "delay_ms",
+        "func_ea": "0x00000341",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [
+      {
+        "from": "0x0000037D",
+        "to": "0xFFF00000",
+        "type": "Data_Offset",
+        "target_name": "FLASH_ROM_READ_BASE"
+      },
+      {
+        "from": "0x000003E4",
+        "to": "0x00088028",
+        "type": "Data_Offset",
+        "target_name": "WDT_TCSR_WINA"
+      },
+      {
+        "from": "0x000003F5",
+        "to": "0x00088028",
+        "type": "Data_Offset",
+        "target_name": "WDT_TCSR_WINA"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x0000040C",
+    "end_ea": "0x00000460",
+    "size": 84,
+    "chunks": [
+      [
+        "0x0000040C",
+        "0x00000460"
+      ]
+    ],
+    "instruction_count": 34,
+    "name": "verify_flash_page",
+    "asm_file": "functions/0000040C_verify_flash_page.asm",
+    "caller_count": 1,
+    "callee_count": 0,
+    "data_ref_count": 1,
+    "callers": [
+      {
+        "from": "0x000003B3",
+        "func": "cmd_dispatch",
+        "func_ea": "0x00000359",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [
+      {
+        "from": "0x0000044C",
+        "to": "0x00000000",
+        "type": "Data_Offset",
+        "target_name": "ram_verify_fail_hook"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00000460",
+    "end_ea": "0x00000480",
+    "size": 32,
+    "chunks": [
+      [
+        "0x00000460",
+        "0x00000480"
+      ]
+    ],
+    "instruction_count": 9,
+    "name": "fcu_reset",
+    "asm_file": "functions/00000460_fcu_reset.asm",
+    "caller_count": 2,
+    "callee_count": 0,
+    "data_ref_count": 1,
+    "callers": [
+      {
+        "from": "0x0000049A",
+        "func": "fcu_wait_ready",
+        "func_ea": "0x00000480",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x000004EF",
+        "func": "fcu_wait_ready",
+        "func_ea": "0x00000480",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [
+      {
+        "from": "0x00000460",
+        "to": "0x0008C288",
+        "type": "Data_Offset",
+        "target_name": "FLASH_FMODR"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00000480",
+    "end_ea": "0x000004F9",
+    "size": 121,
+    "chunks": [
+      [
+        "0x00000480",
+        "0x000004F9"
+      ]
+    ],
+    "instruction_count": 42,
+    "name": "fcu_wait_ready",
+    "asm_file": "functions/00000480_fcu_wait_ready.asm",
+    "caller_count": 3,
+    "callee_count": 1,
+    "data_ref_count": 3,
+    "callers": [
+      {
+        "from": "0x000004FE",
+        "func": "fcu_enter_read_mode",
+        "func_ea": "0x000004F9",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x0000053A",
+        "func": "fcu_enter_pe_mode",
+        "func_ea": "0x0000051E",
+        "type": "Code_Near_Jump"
+      },
+      {
+        "from": "0x0000058B",
+        "func": "fcu_program_256b",
+        "func_ea": "0x0000053D",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x00000460",
+        "func": "fcu_reset",
+        "func_ea": "0x00000460",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [
+      {
+        "from": "0x00000484",
+        "to": "0x0008C288",
+        "type": "Data_Offset",
+        "target_name": "FLASH_FMODR"
+      },
+      {
+        "from": "0x000004A1",
+        "to": "0x0008C288",
+        "type": "Data_Offset",
+        "target_name": "FLASH_FMODR"
+      },
+      {
+        "from": "0x000004DC",
+        "to": "0x00F00000",
+        "type": "Data_Offset",
+        "target_name": "FLASH_PE_CMD_BASE"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x000004F9",
+    "end_ea": "0x0000051E",
+    "size": 37,
+    "chunks": [
+      [
+        "0x000004F9",
+        "0x0000051E"
+      ]
+    ],
+    "instruction_count": 11,
+    "name": "fcu_enter_read_mode",
+    "asm_file": "functions/000004F9_fcu_enter_read_mode.asm",
+    "caller_count": 1,
+    "callee_count": 1,
+    "data_ref_count": 1,
+    "callers": [
+      {
+        "from": "0x00000591",
+        "func": "fcu_program_256b",
+        "func_ea": "0x0000053D",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x00000480",
+        "func": "fcu_wait_ready",
+        "func_ea": "0x00000480",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [
+      {
+        "from": "0x00000501",
+        "to": "0x0008C288",
+        "type": "Data_Offset",
+        "target_name": "FLASH_FMODR"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x0000051E",
+    "end_ea": "0x0000053D",
+    "size": 31,
+    "chunks": [
+      [
+        "0x0000051E",
+        "0x0000053D"
+      ]
+    ],
+    "instruction_count": 9,
+    "name": "fcu_enter_pe_mode",
+    "asm_file": "functions/0000051E_fcu_enter_pe_mode.asm",
+    "caller_count": 1,
+    "callee_count": 1,
+    "data_ref_count": 1,
+    "callers": [
+      {
+        "from": "0x00000548",
+        "func": "fcu_program_256b",
+        "func_ea": "0x0000053D",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x00000480",
+        "func": "fcu_wait_ready",
+        "func_ea": "0x00000480",
+        "type": "Code_Near_Jump"
+      }
+    ],
+    "data_refs": [
+      {
+        "from": "0x0000051E",
+        "to": "0x0008C288",
+        "type": "Data_Offset",
+        "target_name": "FLASH_FMODR"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x0000053D",
+    "end_ea": "0x00000597",
+    "size": 90,
+    "chunks": [
+      [
+        "0x0000053D",
+        "0x00000597"
+      ]
+    ],
+    "instruction_count": 33,
+    "name": "fcu_program_256b",
+    "asm_file": "functions/0000053D_fcu_program_256b.asm",
+    "caller_count": 1,
+    "callee_count": 3,
+    "data_ref_count": 3,
+    "callers": [
+      {
+        "from": "0x000005BA",
+        "func": "flash_program_and_verify",
+        "func_ea": "0x00000597",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x0000051E",
+        "func": "fcu_enter_pe_mode",
+        "func_ea": "0x0000051E",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00000480",
+        "func": "fcu_wait_ready",
+        "func_ea": "0x00000480",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x000004F9",
+        "func": "fcu_enter_read_mode",
+        "func_ea": "0x000004F9",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [
+      {
+        "from": "0x0000054F",
+        "to": "0x0008C288",
+        "type": "Data_Offset",
+        "target_name": "FLASH_FMODR"
+      },
+      {
+        "from": "0x00000557",
+        "to": "0x00F00000",
+        "type": "Data_Offset",
+        "target_name": "FLASH_PE_CMD_BASE"
+      },
+      {
+        "from": "0x00000586",
+        "to": "0x0001599A",
+        "type": "Data_Offset",
+        "target_name": null
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00000597",
+    "end_ea": "0x000005EC",
+    "size": 85,
+    "chunks": [
+      [
+        "0x00000597",
+        "0x000005EC"
+      ]
+    ],
+    "instruction_count": 36,
+    "name": "flash_program_and_verify",
+    "asm_file": "functions/00000597_flash_program_and_verify.asm",
+    "caller_count": 1,
+    "callee_count": 1,
+    "data_ref_count": 0,
+    "callers": [
+      {
+        "from": "0x00000369",
+        "func": "cmd_dispatch",
+        "func_ea": "0x00000359",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x0000053D",
+        "func": "fcu_program_256b",
+        "func_ea": "0x0000053D",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [],
+    "strings": []
+  }
+]

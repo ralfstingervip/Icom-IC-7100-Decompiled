@@ -1,0 +1,16 @@
+# Original firmware updater and extracted binary images
+Firm/
+extracted/*.bin
+extracted/**/*.bin
+
+# IDA Pro databases, full flat ROM disassembly dumps, and local updater analysis
+decompiled/*/*.i64
+decompiled/*/*.asm
+scripts/updater_analysis/
+
+# Logs and Python caches
+*.log
+analysis_log.txt
+**/__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,101 @@
+{
+  "0x0000027C": {
+    "name": "loader_main",
+    "orig_name": "loader_main",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Endless receive loop on SCI2: checks the abort input, clears framing/parity errors, decrypts each byte, handles `FE`, `FD` and `FF`, stores up to 260 bytes on the stack (resetting the buffer on overflow and ignoring empty frames) and calls the dispatcher when a frame ends."
+  },
+  "0x00000320": {
+    "name": "sci_send_byte",
+    "orig_name": "sci_send_byte",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Sends one byte on SCI2 with the receiver disabled, waits for transmit end, reads RDR once to discard anything pending and enables the receiver again."
+  },
+  "0x00000341": {
+    "name": "delay_ms",
+    "orig_name": "delay_ms",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "med",
+    "doc_file": "main_loader.md",
+    "description": "Busy-wait of R1 outer passes with 0x125C inner passes each. The unit of about one millisecond is inferred from the loop length, not measured."
+  },
+  "0x00000359": {
+    "name": "cmd_dispatch",
+    "orig_name": "cmd_dispatch",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Executes one frame: `00` program and verify (260 bytes), `01` big-endian 16-bit byte sum over the 1 MB flash (3 bytes, resets the 20-command counter), `08` compare (260 bytes), `0F` delayed watchdog reset (2 bytes). Frames of the wrong length perform no flash action and send no reply (for `00`/`08`, the unused 20-command counter still increments)."
+  },
+  "0x0000040C": {
+    "name": "verify_flash_page",
+    "orig_name": "verify_flash_page",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Compares 256 frame bytes with flash, sets the session flag on a difference and then, because its address test is always true, calls the routine at RAM address 0 and returns the flag. Hangs if that routine reports a failure."
+  },
+  "0x00000460": {
+    "name": "fcu_reset",
+    "orig_name": "fcu_reset",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Resets the flash control unit: FRESETR = `CC01`, a delay of 0x286 loops, FRESETR = `CC00`."
+  },
+  "0x00000480": {
+    "name": "fcu_wait_ready",
+    "orig_name": "fcu_wait_ready",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Waits for FSTATR0 ready with a poll limit (limit 0 = check errors only). Returns 0 if clean, 1 after clearing an illegal, erase or program error, 2 after a timeout or FCU error, for which it resets the FCU."
+  },
+  "0x000004F9": {
+    "name": "fcu_enter_read_mode",
+    "orig_name": "fcu_enter_read_mode",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Waits for the FCU, leaves program/erase mode through FENTRYR, waits until the register reads 0 and re-enables write protection (FWEPROR = 2)."
+  },
+  "0x0000051E": {
+    "name": "fcu_enter_pe_mode",
+    "orig_name": "fcu_enter_pe_mode",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Enters program/erase mode (FENTRYR `AA00`, `AA01`), permits writing (FWEPROR = 1) and returns the result of an error check."
+  },
+  "0x0000053D": {
+    "name": "fcu_program_256b",
+    "orig_name": "fcu_program_256b",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Programs one 256-byte page with the command sequence `E8`, `80`, 128 words, `D0` and waits for completion. Returns the wait result, and goes back to read mode only on success."
+  },
+  "0x00000597": {
+    "name": "flash_program_and_verify",
+    "orig_name": "flash_program_and_verify",
+    "file": "0000027C-00000597.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "main_loader.md",
+    "description": "Programs the page addressed by frame bytes 1..3 and reads it back; repeats up to 999 times on a mismatch or program error, but gives up at once after an FCU timeout. Returns 0 on success, 1 on failure."
+  }
+}

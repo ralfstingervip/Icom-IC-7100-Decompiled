@@ -1,0 +1,98 @@
+{
+  "loader_main": {
+    "ea": "0x0000027C",
+    "callers": [],
+    "callees": [
+      "cmd_dispatch"
+    ]
+  },
+  "sci_send_byte": {
+    "ea": "0x00000320",
+    "callers": [
+      "cmd_dispatch"
+    ],
+    "callees": []
+  },
+  "delay_ms": {
+    "ea": "0x00000341",
+    "callers": [
+      "cmd_dispatch"
+    ],
+    "callees": []
+  },
+  "cmd_dispatch": {
+    "ea": "0x00000359",
+    "callers": [
+      "loader_main"
+    ],
+    "callees": [
+      "delay_ms",
+      "flash_program_and_verify",
+      "sci_send_byte",
+      "verify_flash_page"
+    ]
+  },
+  "verify_flash_page": {
+    "ea": "0x0000040C",
+    "callers": [
+      "cmd_dispatch"
+    ],
+    "callees": []
+  },
+  "fcu_reset": {
+    "ea": "0x00000460",
+    "callers": [
+      "fcu_wait_ready"
+    ],
+    "callees": []
+  },
+  "fcu_wait_ready": {
+    "ea": "0x00000480",
+    "callers": [
+      "fcu_enter_pe_mode",
+      "fcu_enter_read_mode",
+      "fcu_program_256b"
+    ],
+    "callees": [
+      "fcu_reset"
+    ]
+  },
+  "fcu_enter_read_mode": {
+    "ea": "0x000004F9",
+    "callers": [
+      "fcu_program_256b"
+    ],
+    "callees": [
+      "fcu_wait_ready"
+    ]
+  },
+  "fcu_enter_pe_mode": {
+    "ea": "0x0000051E",
+    "callers": [
+      "fcu_program_256b"
+    ],
+    "callees": [
+      "fcu_wait_ready"
+    ]
+  },
+  "fcu_program_256b": {
+    "ea": "0x0000053D",
+    "callers": [
+      "flash_program_and_verify"
+    ],
+    "callees": [
+      "fcu_enter_pe_mode",
+      "fcu_enter_read_mode",
+      "fcu_wait_ready"
+    ]
+  },
+  "flash_program_and_verify": {
+    "ea": "0x00000597",
+    "callers": [
+      "cmd_dispatch"
+    ],
+    "callees": [
+      "fcu_program_256b"
+    ]
+  }
+}

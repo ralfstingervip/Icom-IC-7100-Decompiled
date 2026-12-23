@@ -1,0 +1,1137 @@
+[
+  {
+    "ea": "0x08000000",
+    "name": "Boot_VectorTable",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08001000",
+    "name": "Boot_Reset_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x080010E0",
+    "name": "Default_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08001382",
+    "name": "jpt_800137E",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0800138A",
+    "name": "def_800137E",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08001694",
+    "name": "aIcom3393f",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080016A0",
+    "name": "aPScanOn",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080016AC",
+    "name": "aTsqlDtcs",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080016B8",
+    "name": "aCtcssAgc_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08001894",
+    "name": "aCtcssAgc",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08004000",
+    "name": "App_VectorTable",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08004130",
+    "name": "App_StartCode_08004130",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x0802E2E4",
+    "name": "jpt_802E2E0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802E328",
+    "name": "jpt_802E324",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802E36C",
+    "name": "def_802E2E0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802E3B0",
+    "name": "aSun",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802E3B8",
+    "name": "aMon",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802E3C0",
+    "name": "aTue",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802E3C8",
+    "name": "aWed",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802E3D0",
+    "name": "aThu",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802E3D8",
+    "name": "aFri",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802E3E0",
+    "name": "aSat",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802EC2E",
+    "name": "jpt_802EC2A",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802EC64",
+    "name": "def_802EC2A",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802ED86",
+    "name": "jpt_802ED82",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802EE04",
+    "name": "def_802ED82",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802EE40",
+    "name": "aCwR_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802EE48",
+    "name": "aRtty_1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0802EE50",
+    "name": "aRttyR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08031098",
+    "name": "aSx3393V050000",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08031A44",
+    "name": "App_ADC1_IRQHandler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08031A76",
+    "name": "App_TIM5_IRQHandler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08031EB4",
+    "name": "aTouchScreenCal",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08032316",
+    "name": "App_EXTI0_IRQHandler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08032358",
+    "name": "App_EXTI1_IRQHandler",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080324BE",
+    "name": "App_TIM6_IRQHandler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x080327AC",
+    "name": "App_TIM3_IRQHandler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08032C9E",
+    "name": "App_USART3_IRQHandler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x080348E4",
+    "name": "aSplit",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080348EC",
+    "name": "aMemo",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08034B80",
+    "name": "jpt_8034B7C",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08034C36",
+    "name": "def_8034B7C",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08034EAC",
+    "name": "aGene",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08034EB4",
+    "name": "aCwR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08034EBC",
+    "name": "aRtty",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08034EC4",
+    "name": "aRttyR_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08034ECC",
+    "name": "aFInp",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080359B4",
+    "name": "jpt_80359B0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08035A1A",
+    "name": "jpt_8035A16",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08035A80",
+    "name": "def_80359B0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08037794",
+    "name": "aAb12",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803779C",
+    "name": "aAb12_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08037D54",
+    "name": "jpt_8037D50",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08037F6A",
+    "name": "def_8037D50",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08038014",
+    "name": "aPush",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080387FC",
+    "name": "aDst",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080397E4",
+    "name": "aGain",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803A460",
+    "name": "aRfPower",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803A478",
+    "name": "aAutoPowerOff",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803B4B2",
+    "name": "jpt_803B4AE",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803B9A6",
+    "name": "def_803B4AE",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803BD6A",
+    "name": "jpt_803BD66",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803BDA2",
+    "name": "def_803BD66",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803C058",
+    "name": "jpt_803C054",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803C076",
+    "name": "def_803C054",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803C1EC",
+    "name": "a34567",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803C2E8",
+    "name": "jpt_803C2E4",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803C6DC",
+    "name": "def_803C2E4",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803CEAC",
+    "name": "aUp",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803CEBC",
+    "name": "aRpt_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803CEC4",
+    "name": "aFrq",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803E920",
+    "name": "aCaller_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803E928",
+    "name": "aCalled",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803EBF4",
+    "name": "aRxrpt1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803EBFC",
+    "name": "aRxrpt2",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803EC0C",
+    "name": "aFrequency",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803EE70",
+    "name": "aRxMessage",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803EE8C",
+    "name": "aRxTime",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803F3EC",
+    "name": "aGpsMessage",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803FD64",
+    "name": "aSsid",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0803FD6C",
+    "name": "aCourse",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0804050C",
+    "name": "aAlt_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0804051C",
+    "name": "aDst_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0804052C",
+    "name": "aSpeed",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0804053C",
+    "name": "aTime",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0804054C",
+    "name": "nullsub_2",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08040E94",
+    "name": "App_SVC_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08044A74",
+    "name": "jpt_8044A70",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08044C66",
+    "name": "def_8044A70",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08057F08",
+    "name": "a625k",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08057F10",
+    "name": "a125k",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080581F4",
+    "name": "aData",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08058536",
+    "name": "jpt_8058532",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08058586",
+    "name": "def_8058532",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080589C2",
+    "name": "jpt_80589BE",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080589FA",
+    "name": "def_80589BE",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08058B58",
+    "name": "aSsbd",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08058B60",
+    "name": "aRtty_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08058FD0",
+    "name": "aWide_0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805918C",
+    "name": "aStep",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805D690",
+    "name": "a6d6d6d",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805D69C",
+    "name": "a999qqq",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E184",
+    "name": "aFreq",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E194",
+    "name": "aMode",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E1AC",
+    "name": "aPower",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E1B4",
+    "name": "aSMet",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E1C4",
+    "name": "aStart",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E1E4",
+    "name": "aRxPosition",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E1F0",
+    "name": "aMyPosition",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E204",
+    "name": "aLat",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E214",
+    "name": "aLon",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E224",
+    "name": "aAlt",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E22C",
+    "name": "aCaller",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E234",
+    "name": "aFrom",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E23C",
+    "name": "aRxrpt",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E24C",
+    "name": "aName",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E25C",
+    "name": "aSize",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E26C",
+    "name": "aDate",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805E27C",
+    "name": "aFile",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805FA78",
+    "name": "aFunctionIsActi",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0805FF4E",
+    "name": "jpt_805FF4A",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08060104",
+    "name": "def_805FF4A",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08060824",
+    "name": "jpt_8060820",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080608DA",
+    "name": "def_8060820",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08064824",
+    "name": "nullsub_1",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x080653BC",
+    "name": "jpt_80653B8",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080653E2",
+    "name": "def_80653B8",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08066028",
+    "name": "aSsbTbw",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08066030",
+    "name": "aWide",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08066C4E",
+    "name": "FwTrailer_Entry",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08066DAE",
+    "name": "jpt_8066DAA",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08066E54",
+    "name": "def_8066DAA",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08066EF4",
+    "name": "aMsg",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08066EFC",
+    "name": "aUr",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08066F04",
+    "name": "aRpt",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080670F4",
+    "name": "a123a456b789c",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x08067128",
+    "name": "App_NMI_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x0806712A",
+    "name": "App_HardFault_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x0806712C",
+    "name": "App_MemManage_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x0806712E",
+    "name": "App_BusFault_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08067130",
+    "name": "App_UsageFault_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08067132",
+    "name": "App_DebugMon_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08067134",
+    "name": "App_PendSV_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08067138",
+    "name": "App_SysTick_Handler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08067154",
+    "name": "App_TIM2_IRQHandler",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x08067170",
+    "name": "FwVersionString",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0806717C",
+    "name": "FwSubVersionString",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080BF7F4",
+    "name": "FwTrailer_SubVerPtr",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080BF7F8",
+    "name": "FwTrailer_VersionPtr",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x080BF7FC",
+    "name": "FwTrailer_EntryPtr",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40000000",
+    "name": "TIM2_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40000400",
+    "name": "TIM3_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40000800",
+    "name": "TIM4_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40000C00",
+    "name": "TIM5_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40001000",
+    "name": "TIM6_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40001400",
+    "name": "TIM7_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40002800",
+    "name": "RTC_CRH",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40002C00",
+    "name": "WWDG_CR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40003000",
+    "name": "IWDG_KR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40003800",
+    "name": "SPI2_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40003C00",
+    "name": "SPI3_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40004400",
+    "name": "USART2_SR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40004800",
+    "name": "USART3_SR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40004804",
+    "name": "USART3_DR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40004808",
+    "name": "USART3_BRR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x4000480C",
+    "name": "USART3_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40004810",
+    "name": "USART3_CR2",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40004814",
+    "name": "USART3_CR3",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40004C00",
+    "name": "UART4_SR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40005000",
+    "name": "UART5_SR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40005400",
+    "name": "I2C1_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40005800",
+    "name": "I2C2_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40006C00",
+    "name": "BKP_DR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40007000",
+    "name": "PWR_CR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40007400",
+    "name": "DAC_CR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40010000",
+    "name": "AFIO_EVCR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40010400",
+    "name": "EXTI_IMR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40010800",
+    "name": "GPIOA_CRL",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40010C00",
+    "name": "GPIOB_CRL",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40011000",
+    "name": "GPIOC_CRL",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40011400",
+    "name": "GPIOD_CRL",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40011800",
+    "name": "GPIOE_CRL",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40011C00",
+    "name": "GPIOF_CRL",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40012000",
+    "name": "GPIOG_CRL",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40012400",
+    "name": "ADC1_SR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40013000",
+    "name": "SPI1_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40013800",
+    "name": "USART1_SR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40013804",
+    "name": "USART1_DR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40013808",
+    "name": "USART1_BRR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x4001380C",
+    "name": "USART1_CR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40020000",
+    "name": "DMA1_ISR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40020400",
+    "name": "DMA2_ISR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40021000",
+    "name": "RCC_CR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40021004",
+    "name": "RCC_CFGR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40021014",
+    "name": "RCC_AHBENR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40021018",
+    "name": "RCC_APB2ENR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x4002101C",
+    "name": "RCC_APB1ENR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40022000",
+    "name": "FLASH_ACR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40022004",
+    "name": "FLASH_KEYR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40022008",
+    "name": "FLASH_OPTKEYR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x4002200C",
+    "name": "FLASH_SR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40022010",
+    "name": "FLASH_CR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40022014",
+    "name": "FLASH_AR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40022044",
+    "name": "FLASH_KEYR2",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x4002204C",
+    "name": "FLASH_SR2",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40022050",
+    "name": "FLASH_CR2",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40022054",
+    "name": "FLASH_AR2",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x40023000",
+    "name": "CRC_DR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000E010",
+    "name": "SYST_CSR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000E014",
+    "name": "SYST_RVR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000E018",
+    "name": "SYST_CVR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000E01C",
+    "name": "SYST_CALIB",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000E100",
+    "name": "NVIC_ISER0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000E104",
+    "name": "NVIC_ISER1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000E180",
+    "name": "NVIC_ICER0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000E184",
+    "name": "NVIC_ICER1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000E400",
+    "name": "NVIC_IPR0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED00",
+    "name": "SCB_CPUID",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED04",
+    "name": "SCB_ICSR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED08",
+    "name": "SCB_VTOR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED0C",
+    "name": "SCB_AIRCR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED10",
+    "name": "SCB_SCR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED14",
+    "name": "SCB_CCR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED18",
+    "name": "SCB_SHPR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED1C",
+    "name": "SCB_SHPR2",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED20",
+    "name": "SCB_SHPR3",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xE000ED24",
+    "name": "SCB_SHCSR",
+    "is_func_start": false
+  }
+]

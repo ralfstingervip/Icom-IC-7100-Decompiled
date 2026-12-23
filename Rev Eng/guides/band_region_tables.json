@@ -1,0 +1,8044 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "main_cpu": {
+      "path": "extracted/04_main_fw.bin",
+      "load_base": "0xFFF00000",
+      "size_bytes": 1048576,
+      "sha256": "8cabb382fab9006bbeec00c7c8e2f385829e09ec3bad486f9776ae366f302b02"
+    },
+    "sub_cpu": {
+      "path": "extracted/06_sub_fw.bin",
+      "load_base": "0x00000000",
+      "size_bytes": 98304,
+      "sha256": "78e611494fbd9a27336c31de7a2ed75b30a802732b9ea783b1a4db4f3a2b4cd9"
+    }
+  },
+  "destination_word": {
+    "ram_addr": "0x0000AF1A..0x0000AF1D",
+    "eeprom_addr": "0x1FBE1",
+    "default_fallback_hex": "0x42E3A23F",
+    "sub_cpu_link_bytes": "0xD944 (AF1A) .. 0xD941 (AF1D)",
+    "region_code_map_rom_addr": "0xFFF9C0C8",
+    "region_code_map_low_half_b6_0": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "region_code_map_high_half_b6_1": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "bitfields": [
+      {
+        "byte": "0xAF1A",
+        "bits": "b7",
+        "mask_u32": "0x80000000",
+        "meaning": "50 MHz band segment (30-74.8 MHz) enabled; gates 50M band key (band 9) and TX Delay (50M)"
+      },
+      {
+        "byte": "0xAF1A",
+        "bits": "b6",
+        "mask_u32": "0x40000000",
+        "meaning": "Select upper half (indices 16..31) of 0xFFF9C0C8; if 0, region_tx_option() forced to 3 and region index maps to 9"
+      },
+      {
+        "byte": "0xAF1A",
+        "bits": "b5-b2",
+        "mask_u32": "0x3C000000",
+        "meaning": "4-bit region code selector (0..15) into selected half of 0xFFF9C0C8 -> region index 0..10"
+      },
+      {
+        "byte": "0xAF1A",
+        "bits": "b1",
+        "mask_u32": "0x02000000",
+        "meaning": "1 = RX restricted to region table; 0 = widen RX across 0.03-30, 30-74.8, 74.8-200 MHz (0xFFF8513C)"
+      },
+      {
+        "byte": "0xAF1B",
+        "bits": "b7-b6",
+        "mask_u32": "0x00C00000",
+        "meaning": "TX range option 0..3 when AF1A b6 == 1 (0/1/2 wide/expanded profiles, 3 = region table only)"
+      },
+      {
+        "byte": "0xAF1B",
+        "bits": "b5",
+        "mask_u32": "0x00200000",
+        "meaning": "0 = widen UHF RX to 400-470 MHz; 1 = UHF RX restricted (with AF1A b1 == 1 also enables GENE hide for regions 6 & 7)"
+      },
+      {
+        "byte": "0xAF1B",
+        "bits": "b1",
+        "mask_u32": "0x00020000",
+        "meaning": "1 = strip 60 m segment (lo == 5,255,000 Hz, 5.255-5.405 MHz) from both RX and TX plans"
+      },
+      {
+        "byte": "0xAF1B",
+        "bits": "b0",
+        "mask_u32": "0x00010000",
+        "meaning": "Paired with AF1C b7: when BOTH AF1B b0 and AF1C b7 are 1, 40 m extension (7.0-7.2 MHz) is disabled"
+      },
+      {
+        "byte": "0xAF1C",
+        "bits": "b7",
+        "mask_u32": "0x00008000",
+        "meaning": "Paired with AF1B b0 for region_allow_40m_extension() (0xFFF2935B)"
+      },
+      {
+        "byte": "0xAF1C",
+        "bits": "b5",
+        "mask_u32": "0x00002000",
+        "meaning": "region_ctcss_50_only() (0xFFF29B19): 1 = 50 tones (0..49, max 0x31); 0 = 51 tones (0..50, adds 150.0 Hz)"
+      },
+      {
+        "byte": "0xAF1C",
+        "bits": "b4",
+        "mask_u32": "0x00001000",
+        "meaning": "Emergency 4630 kHz CW mode power-on key combo enabled (0xFFF1C550 toggles 0xC0D0 b3)"
+      },
+      {
+        "byte": "0xAF1C",
+        "bits": "b2",
+        "mask_u32": "0x00000400",
+        "meaning": "1750 Hz tone burst allowed during TX on TONE key (0xFFF20D6A)"
+      },
+      {
+        "byte": "0xAF1C",
+        "bits": "b1",
+        "mask_u32": "0x00000200",
+        "meaning": "Destination flag bit exported into ICF #EtcData bit 13 (0xFFF0D8E7)"
+      },
+      {
+        "byte": "0xAF1C",
+        "bits": "b0",
+        "mask_u32": "0x00000100",
+        "meaning": "Auto Repeater feature enabled (0xFFF056C2, 0xFFF2B47F, 0xFFF3D0DB)"
+      },
+      {
+        "byte": "0xAF1D",
+        "bits": "b7",
+        "mask_u32": "0x00000080",
+        "meaning": "Auto Repeater mode variant: 0 = 3-choice menu 0x11 + USA table 0xFFF974A3; 1 = 2-choice menu 0x12 + Japan 439-440 table 0xFFF9750F"
+      },
+      {
+        "byte": "0xAF1D",
+        "bits": "b5-b4",
+        "mask_u32": "0x00000030",
+        "meaning": "Selects 10-byte calibration table variant at 0xFFF9AE87 in 0xFFF1922B (b5->1, else b4->2, else 0)"
+      }
+    ]
+  },
+  "widening_tables": {
+    "rx_wide_af1a_b1_0": {
+      "rom_addr": "0xFFF8513C",
+      "segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        }
+      ]
+    },
+    "rx_uhf_wide_af1b_b5_0": {
+      "rom_addr": "immediate_in_0xFFF29644",
+      "segments": [
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ]
+    },
+    "ext_40m": {
+      "rom_addr": "0xFFF8515C",
+      "segments": [
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        }
+      ]
+    },
+    "tx_option_0_base": {
+      "rom_addr": "0xFFF8516C",
+      "segments": [
+        {
+          "low_hz": 100000,
+          "high_hz": 29999999,
+          "low_mhz": 0.1,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        }
+      ]
+    },
+    "tx_option_1_base": {
+      "rom_addr": "0xFFF8517C",
+      "segments": [
+        {
+          "low_hz": 1600000,
+          "high_hz": 29999999,
+          "low_mhz": 1.6,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 54000000,
+          "low_mhz": 30.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        }
+      ]
+    },
+    "tx_option_2_base": {
+      "rom_addr": "0xFFF85194",
+      "segments": [
+        {
+          "low_hz": 1600000,
+          "high_hz": 25999999,
+          "low_mhz": 1.6,
+          "high_mhz": 25.999999
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29999999,
+          "low_mhz": 28.0,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        }
+      ]
+    },
+    "tx_options_0_1_2_vhf": {
+      "rom_addr": "0xFFF851AC",
+      "segments": [
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 118000000,
+          "high_hz": 174000000,
+          "low_mhz": 118.0,
+          "high_mhz": 174.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        }
+      ]
+    },
+    "tx_options_01_vs_2_uhf": {
+      "rom_addr": "0xFFF851C4",
+      "segments": [
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ]
+    }
+  },
+  "regions": [
+    {
+      "region_index": 0,
+      "market": "Japan (confirmed via region==0 tests & Japanese UI)",
+      "rx_table_rom_addr": "0xFFF84B1C",
+      "tx_table_rom_addr": "0xFFF84B64",
+      "raw_rx_segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 146000000,
+          "low_mhz": 74.8,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3999999,
+          "low_mhz": 3.5,
+          "high_mhz": 3.999999
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 30000,
+          "high_hz": 146000000,
+          "low_mhz": 0.03,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3999999,
+          "low_mhz": 3.5,
+          "high_mhz": 3.999999
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3999999,
+          "low_mhz": 3.5,
+          "high_mhz": 3.999999
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": false,
+      "has_70mhz_with_tx_opt3_and_50m_on": false,
+      "weather_band_available": false,
+      "japan_defaults": true,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "band_stack_overrides": {},
+      "tuning_step_profile": 3,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 7,
+          "step_hz": 20000
+        },
+        "DV": {
+          "programmed_index": 5,
+          "step_hz": 10000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 100000,
+        "vhf_144m": 0,
+        "uhf_430m": 5000000,
+        "dstar_1200m_type3": 20000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 500000,
+          "freq_mhz": 0.5,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29999999,
+          "freq_mhz": 29.999999,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 146000000,
+          "freq_mhz": 146.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 440000000,
+          "freq_mhz": 440.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 433000000,
+          "freq_mhz": 433.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 433000000,
+          "freq_mhz": 433.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 0,
+        "separator_decimal": ", / .",
+        "date_format_code": 0,
+        "date_format": "YYYY/MM/DD"
+      }
+    },
+    {
+      "region_index": 1,
+      "market": "USA (confirmed via region==1 tests, WX channels & imperial defaults)",
+      "rx_table_rom_addr": "0xFFF84B40",
+      "tx_table_rom_addr": "0xFFF84BD8",
+      "raw_rx_segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3999999,
+          "low_mhz": 3.5,
+          "high_mhz": 3.999999
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 148000000,
+          "low_mhz": 144.0,
+          "high_mhz": 148.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 450000000,
+          "low_mhz": 430.0,
+          "high_mhz": 450.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 30000,
+          "high_hz": 199999999,
+          "low_mhz": 0.03,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3999999,
+          "low_mhz": 3.5,
+          "high_mhz": 3.999999
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 148000000,
+          "low_mhz": 144.0,
+          "high_mhz": 148.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 450000000,
+          "low_mhz": 430.0,
+          "high_mhz": 450.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3999999,
+          "low_mhz": 3.5,
+          "high_mhz": 3.999999
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 148000000,
+          "low_mhz": 144.0,
+          "high_mhz": 148.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 450000000,
+          "low_mhz": 430.0,
+          "high_mhz": 450.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": false,
+      "has_70mhz_with_tx_opt3_and_50m_on": false,
+      "weather_band_available": true,
+      "japan_defaults": false,
+      "usa_imperial_units_default": true,
+      "band_stack_variant_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "band_stack_overrides": {},
+      "tuning_step_profile": 1,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "DV": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 500000,
+        "vhf_144m": 600000,
+        "uhf_430m": 5000000,
+        "dstar_1200m_type3": 12000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 500000,
+          "freq_mhz": 0.5,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29999999,
+          "freq_mhz": 29.999999,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 148000000,
+          "freq_mhz": 148.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 450000000,
+          "freq_mhz": 450.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 146520000,
+          "freq_mhz": 146.52,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 146520000,
+          "freq_mhz": 146.52,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 446000000,
+          "freq_mhz": 446.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 446000000,
+          "freq_mhz": 446.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 0,
+        "separator_decimal": ", / .",
+        "date_format_code": 1,
+        "date_format": "MM/DD/YYYY"
+      }
+    },
+    {
+      "region_index": 2,
+      "market": "Europe (EU general; 70.0-70.5 MHz, 7.6 MHz UHF shift)",
+      "rx_table_rom_addr": "0xFFF84B40",
+      "tx_table_rom_addr": "0xFFF84C4C",
+      "raw_rx_segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1810000,
+          "high_hz": 1999999,
+          "low_mhz": 1.81,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7100000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.1
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 52000000,
+          "low_mhz": 50.0,
+          "high_mhz": 52.0
+        },
+        {
+          "low_hz": 70000000,
+          "high_hz": 70500000,
+          "low_mhz": 70.0,
+          "high_mhz": 70.5
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 30000,
+          "high_hz": 199999999,
+          "low_mhz": 0.03,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1810000,
+          "high_hz": 1999999,
+          "low_mhz": 1.81,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7100000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.1
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 52000000,
+          "low_mhz": 50.0,
+          "high_mhz": 52.0
+        },
+        {
+          "low_hz": 70000000,
+          "high_hz": 70500000,
+          "low_mhz": 70.0,
+          "high_mhz": 70.5
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1810000,
+          "high_hz": 1999999,
+          "low_mhz": 1.81,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 52000000,
+          "low_mhz": 50.0,
+          "high_mhz": 52.0
+        },
+        {
+          "low_hz": 70000000,
+          "high_hz": 70500000,
+          "low_mhz": 70.0,
+          "high_mhz": 70.5
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": false,
+      "has_70mhz_with_tx_opt3_and_50m_on": true,
+      "weather_band_available": false,
+      "japan_defaults": false,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "band_stack_overrides": {
+        "GENE": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 70100000,
+              "freq_mhz": 70.1,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 15000000,
+              "freq_mhz": 15.0,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 15100000,
+              "freq_mhz": 15.1,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      "tuning_step_profile": 2,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "DV": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 500000,
+        "vhf_144m": 600000,
+        "uhf_430m": 7600000,
+        "dstar_1200m_type3": 28000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 500000,
+          "freq_mhz": 0.5,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29999999,
+          "freq_mhz": 29.999999,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 146000000,
+          "freq_mhz": 146.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 440000000,
+          "freq_mhz": 440.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 435000000,
+          "freq_mhz": 435.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 435000000,
+          "freq_mhz": 435.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 2,
+        "separator_decimal": "; / ,",
+        "date_format_code": 2,
+        "date_format": "DD/MM/YYYY"
+      }
+    },
+    {
+      "region_index": 3,
+      "market": "UK (inferred; 1.6 MHz UHF shift, 68-74.8 MHz raw table)",
+      "rx_table_rom_addr": "0xFFF84B40",
+      "tx_table_rom_addr": "0xFFF84CC0",
+      "raw_rx_segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1810000,
+          "high_hz": 1999999,
+          "low_mhz": 1.81,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 52000000,
+          "low_mhz": 50.0,
+          "high_mhz": 52.0
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 30000,
+          "high_hz": 199999999,
+          "low_mhz": 0.03,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1810000,
+          "high_hz": 1999999,
+          "low_mhz": 1.81,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 52000000,
+          "low_mhz": 50.0,
+          "high_mhz": 52.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1810000,
+          "high_hz": 1999999,
+          "low_mhz": 1.81,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 52000000,
+          "low_mhz": 50.0,
+          "high_mhz": 52.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": false,
+      "has_70mhz_with_tx_opt3_and_50m_on": false,
+      "weather_band_available": false,
+      "japan_defaults": false,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "band_stack_overrides": {},
+      "tuning_step_profile": 2,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "DV": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 500000,
+        "vhf_144m": 600000,
+        "uhf_430m": 1600000,
+        "dstar_1200m_type3": 28000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 500000,
+          "freq_mhz": 0.5,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29999999,
+          "freq_mhz": 29.999999,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 146000000,
+          "freq_mhz": 146.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 440000000,
+          "freq_mhz": 440.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 435000000,
+          "freq_mhz": 435.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 435000000,
+          "freq_mhz": 435.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 2,
+        "separator_decimal": "; / ,",
+        "date_format_code": 2,
+        "date_format": "DD/MM/YYYY"
+      }
+    },
+    {
+      "region_index": 4,
+      "market": "Italy (inferred; 1.83-1.85, 50-51, 430-434 & 435-438 MHz)",
+      "rx_table_rom_addr": "0xFFF84B40",
+      "tx_table_rom_addr": "0xFFF84D34",
+      "raw_rx_segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1830000,
+          "high_hz": 1850000,
+          "low_mhz": 1.83,
+          "high_mhz": 1.85
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 51000000,
+          "low_mhz": 50.0,
+          "high_mhz": 51.0
+        },
+        {
+          "low_hz": 70000000,
+          "high_hz": 70500000,
+          "low_mhz": 70.0,
+          "high_mhz": 70.5
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 434000000,
+          "low_mhz": 430.0,
+          "high_mhz": 434.0
+        },
+        {
+          "low_hz": 435000000,
+          "high_hz": 438000000,
+          "low_mhz": 435.0,
+          "high_mhz": 438.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 30000,
+          "high_hz": 199999999,
+          "low_mhz": 0.03,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1830000,
+          "high_hz": 1850000,
+          "low_mhz": 1.83,
+          "high_mhz": 1.85
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 51000000,
+          "low_mhz": 50.0,
+          "high_mhz": 51.0
+        },
+        {
+          "low_hz": 70000000,
+          "high_hz": 70500000,
+          "low_mhz": 70.0,
+          "high_mhz": 70.5
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 434000000,
+          "low_mhz": 430.0,
+          "high_mhz": 434.0
+        },
+        {
+          "low_hz": 435000000,
+          "high_hz": 438000000,
+          "low_mhz": 435.0,
+          "high_mhz": 438.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1830000,
+          "high_hz": 1850000,
+          "low_mhz": 1.83,
+          "high_mhz": 1.85
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 51000000,
+          "low_mhz": 50.0,
+          "high_mhz": 51.0
+        },
+        {
+          "low_hz": 70000000,
+          "high_hz": 70500000,
+          "low_mhz": 70.0,
+          "high_mhz": 70.5
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 434000000,
+          "low_mhz": 430.0,
+          "high_mhz": 434.0
+        },
+        {
+          "low_hz": 435000000,
+          "high_hz": 438000000,
+          "low_mhz": 435.0,
+          "high_mhz": 438.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": false,
+      "has_70mhz_with_tx_opt3_and_50m_on": true,
+      "weather_band_available": false,
+      "japan_defaults": false,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        2,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "band_stack_overrides": {
+        "1.9M": {
+          "variant_index": 2,
+          "slots": [
+            {
+              "freq_hz": 1835000,
+              "freq_mhz": 1.835,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1840000,
+              "freq_mhz": 1.84,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1845000,
+              "freq_mhz": 1.845,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "50M": {
+          "variant_index": 2,
+          "slots": [
+            {
+              "freq_hz": 50100000,
+              "freq_mhz": 50.1,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50120000,
+              "freq_mhz": 50.12,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50140000,
+              "freq_mhz": 50.14,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "GENE": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 70100000,
+              "freq_mhz": 70.1,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 15000000,
+              "freq_mhz": 15.0,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 15100000,
+              "freq_mhz": 15.1,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      "tuning_step_profile": 2,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "DV": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 500000,
+        "vhf_144m": 600000,
+        "uhf_430m": 7600000,
+        "dstar_1200m_type3": 28000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 500000,
+          "freq_mhz": 0.5,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29999999,
+          "freq_mhz": 29.999999,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 146000000,
+          "freq_mhz": 146.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 438000000,
+          "freq_mhz": 438.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 435000000,
+          "freq_mhz": 435.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 435000000,
+          "freq_mhz": 435.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 2,
+        "separator_decimal": "; / ,",
+        "date_format_code": 2,
+        "date_format": "DD/MM/YYYY"
+      }
+    },
+    {
+      "region_index": 5,
+      "market": "Spain (inferred; 1.83-1.85, 70.15-70.20 MHz, 145.5/433.5 call)",
+      "rx_table_rom_addr": "0xFFF84B40",
+      "tx_table_rom_addr": "0xFFF84DB0",
+      "raw_rx_segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1830000,
+          "high_hz": 1850000,
+          "low_mhz": 1.83,
+          "high_mhz": 1.85
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 52000000,
+          "low_mhz": 50.0,
+          "high_mhz": 52.0
+        },
+        {
+          "low_hz": 70150000,
+          "high_hz": 70200000,
+          "low_mhz": 70.15,
+          "high_mhz": 70.2
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 30000,
+          "high_hz": 199999999,
+          "low_mhz": 0.03,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1830000,
+          "high_hz": 1850000,
+          "low_mhz": 1.83,
+          "high_mhz": 1.85
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 52000000,
+          "low_mhz": 50.0,
+          "high_mhz": 52.0
+        },
+        {
+          "low_hz": 70150000,
+          "high_hz": 70200000,
+          "low_mhz": 70.15,
+          "high_mhz": 70.2
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1830000,
+          "high_hz": 1850000,
+          "low_mhz": 1.83,
+          "high_mhz": 1.85
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 52000000,
+          "low_mhz": 50.0,
+          "high_mhz": 52.0
+        },
+        {
+          "low_hz": 70150000,
+          "high_hz": 70200000,
+          "low_mhz": 70.15,
+          "high_mhz": 70.2
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": false,
+      "has_70mhz_with_tx_opt3_and_50m_on": true,
+      "weather_band_available": false,
+      "japan_defaults": false,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "band_stack_overrides": {
+        "1.9M": {
+          "variant_index": 2,
+          "slots": [
+            {
+              "freq_hz": 1835000,
+              "freq_mhz": 1.835,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1840000,
+              "freq_mhz": 1.84,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1845000,
+              "freq_mhz": 1.845,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "GENE": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 70100000,
+              "freq_mhz": 70.1,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 15000000,
+              "freq_mhz": 15.0,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 15100000,
+              "freq_mhz": 15.1,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      "tuning_step_profile": 2,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "DV": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 500000,
+        "vhf_144m": 600000,
+        "uhf_430m": 7600000,
+        "dstar_1200m_type3": 28000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 500000,
+          "freq_mhz": 0.5,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29999999,
+          "freq_mhz": 29.999999,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 146000000,
+          "freq_mhz": 146.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 440000000,
+          "freq_mhz": 440.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 145500000,
+          "freq_mhz": 145.5,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 145500000,
+          "freq_mhz": 145.5,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 433500000,
+          "freq_mhz": 433.5,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 433500000,
+          "freq_mhz": 433.5,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 2,
+        "separator_decimal": "; / ,",
+        "date_format_code": 2,
+        "date_format": "DD/MM/YYYY"
+      }
+    },
+    {
+      "region_index": 6,
+      "market": "Taiwan (inferred; 1.8-1.9, 3.5-3.5125, 50-50.0125, 430-432 MHz, GENE hidden)",
+      "rx_table_rom_addr": "0xFFF84E24",
+      "tx_table_rom_addr": "0xFFF84E24",
+      "raw_rx_segments": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1900000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.9
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3512500,
+          "low_mhz": 3.5,
+          "high_mhz": 3.5125
+        },
+        {
+          "low_hz": 3550000,
+          "high_hz": 3562500,
+          "low_mhz": 3.55,
+          "high_mhz": 3.5625
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7100000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.1
+        },
+        {
+          "low_hz": 10130000,
+          "high_hz": 10150000,
+          "low_mhz": 10.13,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 50012500,
+          "low_mhz": 50.0,
+          "high_mhz": 50.0125
+        },
+        {
+          "low_hz": 50110000,
+          "high_hz": 50122500,
+          "low_mhz": 50.11,
+          "high_mhz": 50.1225
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 432000000,
+          "low_mhz": 430.0,
+          "high_mhz": 432.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1900000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.9
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3512500,
+          "low_mhz": 3.5,
+          "high_mhz": 3.5125
+        },
+        {
+          "low_hz": 3550000,
+          "high_hz": 3562500,
+          "low_mhz": 3.55,
+          "high_mhz": 3.5625
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7100000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.1
+        },
+        {
+          "low_hz": 10130000,
+          "high_hz": 10150000,
+          "low_mhz": 10.13,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 50012500,
+          "low_mhz": 50.0,
+          "high_mhz": 50.0125
+        },
+        {
+          "low_hz": 50110000,
+          "high_hz": 50122500,
+          "low_mhz": 50.11,
+          "high_mhz": 50.1225
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 432000000,
+          "low_mhz": 430.0,
+          "high_mhz": 432.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1900000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.9
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3512500,
+          "low_mhz": 3.5,
+          "high_mhz": 3.5125
+        },
+        {
+          "low_hz": 3550000,
+          "high_hz": 3562500,
+          "low_mhz": 3.55,
+          "high_mhz": 3.5625
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7100000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.1
+        },
+        {
+          "low_hz": 10130000,
+          "high_hz": 10150000,
+          "low_mhz": 10.13,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 50012500,
+          "low_mhz": 50.0,
+          "high_mhz": 50.0125
+        },
+        {
+          "low_hz": 50110000,
+          "high_hz": 50122500,
+          "low_mhz": 50.11,
+          "high_mhz": 50.1225
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 432000000,
+          "low_mhz": 430.0,
+          "high_mhz": 432.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1900000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.9
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3512500,
+          "low_mhz": 3.5,
+          "high_mhz": 3.5125
+        },
+        {
+          "low_hz": 3550000,
+          "high_hz": 3562500,
+          "low_mhz": 3.55,
+          "high_mhz": 3.5625
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7100000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.1
+        },
+        {
+          "low_hz": 10130000,
+          "high_hz": 10150000,
+          "low_mhz": 10.13,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 50012500,
+          "low_mhz": 50.0,
+          "high_mhz": 50.0125
+        },
+        {
+          "low_hz": 50110000,
+          "high_hz": 50122500,
+          "low_mhz": 50.11,
+          "high_mhz": 50.1225
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 432000000,
+          "low_mhz": 430.0,
+          "high_mhz": 432.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1900000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.9
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3512500,
+          "low_mhz": 3.5,
+          "high_mhz": 3.5125
+        },
+        {
+          "low_hz": 3550000,
+          "high_hz": 3562500,
+          "low_mhz": 3.55,
+          "high_mhz": 3.5625
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10130000,
+          "high_hz": 10150000,
+          "low_mhz": 10.13,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 50012500,
+          "low_mhz": 50.0,
+          "high_mhz": 50.0125
+        },
+        {
+          "low_hz": 50110000,
+          "high_hz": 50122500,
+          "low_mhz": 50.11,
+          "high_mhz": 50.1225
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 432000000,
+          "low_mhz": 430.0,
+          "high_mhz": 432.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": true,
+      "has_70mhz_with_tx_opt3_and_50m_on": false,
+      "weather_band_available": false,
+      "japan_defaults": false,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        1,
+        2,
+        1,
+        3,
+        1,
+        0
+      ],
+      "band_stack_overrides": {
+        "1.9M": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 1810000,
+              "freq_mhz": 1.81,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1815000,
+              "freq_mhz": 1.815,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1820000,
+              "freq_mhz": 1.82,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "3.5M": {
+          "variant_index": 2,
+          "slots": [
+            {
+              "freq_hz": 3510000,
+              "freq_mhz": 3.51,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 3550000,
+              "freq_mhz": 3.55,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 3560000,
+              "freq_mhz": 3.56,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "10M": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 10130000,
+              "freq_mhz": 10.13,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 10140000,
+              "freq_mhz": 10.14,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 10150000,
+              "freq_mhz": 10.15,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "50M": {
+          "variant_index": 3,
+          "slots": [
+            {
+              "freq_hz": 50110000,
+              "freq_mhz": 50.11,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50120000,
+              "freq_mhz": 50.12,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50010000,
+              "freq_mhz": 50.01,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "430M": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 430100000,
+              "freq_mhz": 430.1,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 430200000,
+              "freq_mhz": 430.2,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 430300000,
+              "freq_mhz": 430.3,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      "tuning_step_profile": 0,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 7,
+          "step_hz": 20000
+        },
+        "DV": {
+          "programmed_index": 7,
+          "step_hz": 20000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 0,
+        "vhf_144m": 0,
+        "uhf_430m": 0,
+        "dstar_1200m_type3": 0
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 1800000,
+          "freq_mhz": 1.8,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29700000,
+          "freq_mhz": 29.7,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 146000000,
+          "freq_mhz": 146.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 432000000,
+          "freq_mhz": 432.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 0,
+        "separator_decimal": ", / .",
+        "date_format_code": 0,
+        "date_format": "YYYY/MM/DD"
+      }
+    },
+    {
+      "region_index": 7,
+      "market": "Korea (inferred; 1.8-1.825, 3.5-3.55/3.79-3.8 MHz, GENE hidden)",
+      "rx_table_rom_addr": "0xFFF84EA8",
+      "tx_table_rom_addr": "0xFFF84EA8",
+      "raw_rx_segments": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1825000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.825
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3550000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.55
+        },
+        {
+          "low_hz": 3790000,
+          "high_hz": 3800000,
+          "low_mhz": 3.79,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1825000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.825
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3550000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.55
+        },
+        {
+          "low_hz": 3790000,
+          "high_hz": 3800000,
+          "low_mhz": 3.79,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1825000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.825
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3550000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.55
+        },
+        {
+          "low_hz": 3790000,
+          "high_hz": 3800000,
+          "low_mhz": 3.79,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1825000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.825
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3550000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.55
+        },
+        {
+          "low_hz": 3790000,
+          "high_hz": 3800000,
+          "low_mhz": 3.79,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1825000,
+          "low_mhz": 1.8,
+          "high_mhz": 1.825
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3550000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.55
+        },
+        {
+          "low_hz": 3790000,
+          "high_hz": 3800000,
+          "low_mhz": 3.79,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": true,
+      "has_70mhz_with_tx_opt3_and_50m_on": false,
+      "weather_band_available": false,
+      "japan_defaults": false,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "band_stack_overrides": {
+        "1.9M": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 1810000,
+              "freq_mhz": 1.81,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1815000,
+              "freq_mhz": 1.815,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1820000,
+              "freq_mhz": 1.82,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "3.5M": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 3510000,
+              "freq_mhz": 3.51,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 3520000,
+              "freq_mhz": 3.52,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 3530000,
+              "freq_mhz": 3.53,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "50M": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 50300000,
+              "freq_mhz": 50.3,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50400000,
+              "freq_mhz": 50.4,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 51000000,
+              "freq_mhz": 51.0,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      "tuning_step_profile": 0,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 7,
+          "step_hz": 20000
+        },
+        "DV": {
+          "programmed_index": 7,
+          "step_hz": 20000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 500000,
+        "vhf_144m": 600000,
+        "uhf_430m": 5000000,
+        "dstar_1200m_type3": 20000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 1800000,
+          "freq_mhz": 1.8,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29700000,
+          "freq_mhz": 29.7,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 146000000,
+          "freq_mhz": 146.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 440000000,
+          "freq_mhz": 440.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 433000000,
+          "freq_mhz": 433.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 433000000,
+          "freq_mhz": 433.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 0,
+        "separator_decimal": ", / .",
+        "date_format_code": 0,
+        "date_format": "YYYY/MM/DD"
+      }
+    },
+    {
+      "region_index": 8,
+      "market": "Australia / Region-8 (inferred; 3.5-3.9, 144-148, 430-440 MHz)",
+      "rx_table_rom_addr": "0xFFF84B40",
+      "tx_table_rom_addr": "0xFFF84F24",
+      "raw_rx_segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3900000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.9
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7100000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.1
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 148000000,
+          "low_mhz": 144.0,
+          "high_mhz": 148.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 30000,
+          "high_hz": 199999999,
+          "low_mhz": 0.03,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3900000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.9
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7100000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.1
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 148000000,
+          "low_mhz": 144.0,
+          "high_mhz": 148.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3900000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.9
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 148000000,
+          "low_mhz": 144.0,
+          "high_mhz": 148.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": false,
+      "has_70mhz_with_tx_opt3_and_50m_on": false,
+      "weather_band_available": false,
+      "japan_defaults": false,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "band_stack_overrides": {},
+      "tuning_step_profile": 0,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 7,
+          "step_hz": 20000
+        },
+        "DV": {
+          "programmed_index": 7,
+          "step_hz": 20000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 500000,
+        "vhf_144m": 600000,
+        "uhf_430m": 5000000,
+        "dstar_1200m_type3": 20000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 500000,
+          "freq_mhz": 0.5,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29999999,
+          "freq_mhz": 29.999999,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 148000000,
+          "freq_mhz": 148.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 440000000,
+          "freq_mhz": 440.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 433000000,
+          "freq_mhz": 433.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 433000000,
+          "freq_mhz": 433.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 0,
+        "separator_decimal": ", / .",
+        "date_format_code": 0,
+        "date_format": "YYYY/MM/DD"
+      }
+    },
+    {
+      "region_index": 9,
+      "market": "France (inferred; 1.81-1.85, 50.2-51.2 MHz, 1.6 MHz UHF shift)",
+      "rx_table_rom_addr": "0xFFF84B40",
+      "tx_table_rom_addr": "0xFFF84F98",
+      "raw_rx_segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1810000,
+          "high_hz": 1850000,
+          "low_mhz": 1.81,
+          "high_mhz": 1.85
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50200000,
+          "high_hz": 51200000,
+          "low_mhz": 50.2,
+          "high_mhz": 51.2
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 30000,
+          "high_hz": 199999999,
+          "low_mhz": 0.03,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1810000,
+          "high_hz": 1850000,
+          "low_mhz": 1.81,
+          "high_mhz": 1.85
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50200000,
+          "high_hz": 51200000,
+          "low_mhz": 50.2,
+          "high_mhz": 51.2
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1810000,
+          "high_hz": 1850000,
+          "low_mhz": 1.81,
+          "high_mhz": 1.85
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3800000,
+          "low_mhz": 3.5,
+          "high_mhz": 3.8
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7200000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.2
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50200000,
+          "high_hz": 51200000,
+          "low_mhz": 50.2,
+          "high_mhz": 51.2
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 146000000,
+          "low_mhz": 144.0,
+          "high_mhz": 146.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 440000000,
+          "low_mhz": 430.0,
+          "high_mhz": 440.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": false,
+      "has_70mhz_with_tx_opt3_and_50m_on": false,
+      "weather_band_available": false,
+      "japan_defaults": false,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "band_stack_overrides": {
+        "1.9M": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 1810000,
+              "freq_mhz": 1.81,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1815000,
+              "freq_mhz": 1.815,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1820000,
+              "freq_mhz": 1.82,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        },
+        "50M": {
+          "variant_index": 1,
+          "slots": [
+            {
+              "freq_hz": 50300000,
+              "freq_mhz": 50.3,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50400000,
+              "freq_mhz": 50.4,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 51000000,
+              "freq_mhz": 51.0,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      "tuning_step_profile": 2,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "DV": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 500000,
+        "vhf_144m": 600000,
+        "uhf_430m": 1600000,
+        "dstar_1200m_type3": 28000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 500000,
+          "freq_mhz": 0.5,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29999999,
+          "freq_mhz": 29.999999,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 146000000,
+          "freq_mhz": 146.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 440000000,
+          "freq_mhz": 440.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 145000000,
+          "freq_mhz": 145.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 435000000,
+          "freq_mhz": 435.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 435000000,
+          "freq_mhz": 435.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 2,
+        "separator_decimal": "; / ,",
+        "date_format_code": 2,
+        "date_format": "DD/MM/YYYY"
+      }
+    },
+    {
+      "region_index": 10,
+      "market": "Export / USA-variant (identical RX/TX/call/offset tables to Region 1, but region_is_usa() is false)",
+      "rx_table_rom_addr": "0xFFF84B40",
+      "tx_table_rom_addr": "0xFFF8500C",
+      "raw_rx_segments": [
+        {
+          "low_hz": 30000,
+          "high_hz": 29999999,
+          "low_mhz": 0.03,
+          "high_mhz": 29.999999
+        },
+        {
+          "low_hz": 30000000,
+          "high_hz": 74799999,
+          "low_mhz": 30.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 74800000,
+          "high_hz": 199999999,
+          "low_mhz": 74.8,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "raw_tx_segments": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3999999,
+          "low_mhz": 3.5,
+          "high_mhz": 3.999999
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 68000000,
+          "high_hz": 74799999,
+          "low_mhz": 68.0,
+          "high_mhz": 74.799999
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 148000000,
+          "low_mhz": 144.0,
+          "high_mhz": 148.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 450000000,
+          "low_mhz": 430.0,
+          "high_mhz": 450.0
+        }
+      ],
+      "effective_rx_restricted_50m_on_60m_off": [
+        {
+          "low_hz": 30000,
+          "high_hz": 199999999,
+          "low_mhz": 0.03,
+          "high_mhz": 199.999999
+        },
+        {
+          "low_hz": 400000000,
+          "high_hz": 470000000,
+          "low_mhz": 400.0,
+          "high_mhz": 470.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_off_40m_base": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3999999,
+          "low_mhz": 3.5,
+          "high_mhz": 3.999999
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 148000000,
+          "low_mhz": 144.0,
+          "high_mhz": 148.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 450000000,
+          "low_mhz": 430.0,
+          "high_mhz": 450.0
+        }
+      ],
+      "effective_tx_opt3_50m_on_60m_on_40m_ext_rx_wide": [
+        {
+          "low_hz": 1800000,
+          "high_hz": 1999999,
+          "low_mhz": 1.8,
+          "high_mhz": 1.999999
+        },
+        {
+          "low_hz": 3500000,
+          "high_hz": 3999999,
+          "low_mhz": 3.5,
+          "high_mhz": 3.999999
+        },
+        {
+          "low_hz": 5255000,
+          "high_hz": 5405000,
+          "low_mhz": 5.255,
+          "high_mhz": 5.405
+        },
+        {
+          "low_hz": 7000000,
+          "high_hz": 7300000,
+          "low_mhz": 7.0,
+          "high_mhz": 7.3
+        },
+        {
+          "low_hz": 10100000,
+          "high_hz": 10150000,
+          "low_mhz": 10.1,
+          "high_mhz": 10.15
+        },
+        {
+          "low_hz": 14000000,
+          "high_hz": 14350000,
+          "low_mhz": 14.0,
+          "high_mhz": 14.35
+        },
+        {
+          "low_hz": 18068000,
+          "high_hz": 18168000,
+          "low_mhz": 18.068,
+          "high_mhz": 18.168
+        },
+        {
+          "low_hz": 21000000,
+          "high_hz": 21450000,
+          "low_mhz": 21.0,
+          "high_mhz": 21.45
+        },
+        {
+          "low_hz": 24890000,
+          "high_hz": 24990000,
+          "low_mhz": 24.89,
+          "high_mhz": 24.99
+        },
+        {
+          "low_hz": 28000000,
+          "high_hz": 29700000,
+          "low_mhz": 28.0,
+          "high_mhz": 29.7
+        },
+        {
+          "low_hz": 50000000,
+          "high_hz": 54000000,
+          "low_mhz": 50.0,
+          "high_mhz": 54.0
+        },
+        {
+          "low_hz": 144000000,
+          "high_hz": 148000000,
+          "low_mhz": 144.0,
+          "high_mhz": 148.0
+        },
+        {
+          "low_hz": 430000000,
+          "high_hz": 450000000,
+          "low_mhz": 430.0,
+          "high_mhz": 450.0
+        }
+      ],
+      "forbid_general_band_if_rx_restricted": false,
+      "has_70mhz_with_tx_opt3_and_50m_on": false,
+      "weather_band_available": false,
+      "japan_defaults": false,
+      "usa_imperial_units_default": false,
+      "band_stack_variant_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "band_stack_overrides": {},
+      "tuning_step_profile": 1,
+      "default_tuning_steps": {
+        "SSB": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "CW": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "RTTY": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "AM": {
+          "programmed_index": 1,
+          "step_hz": 1000
+        },
+        "FM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "DV": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        },
+        "WFM": {
+          "programmed_index": 8,
+          "step_hz": 25000
+        }
+      },
+      "default_duplex_offsets_hz": {
+        "hf_50m": 500000,
+        "vhf_144m": 600000,
+        "uhf_430m": 5000000,
+        "dstar_1200m_type3": 12000000
+      },
+      "default_scan_edges": {
+        "1A": {
+          "freq_hz": 500000,
+          "freq_mhz": 0.5,
+          "mode": "LSB",
+          "filter": 2
+        },
+        "1B": {
+          "freq_hz": 29999999,
+          "freq_mhz": 29.999999,
+          "mode": "USB",
+          "filter": 2
+        },
+        "2A": {
+          "freq_hz": 144000000,
+          "freq_mhz": 144.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "2B": {
+          "freq_hz": 148000000,
+          "freq_mhz": 148.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3A": {
+          "freq_hz": 430000000,
+          "freq_mhz": 430.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "3B": {
+          "freq_hz": 450000000,
+          "freq_mhz": 450.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "default_call_channels": {
+        "144-C1": {
+          "freq_hz": 146520000,
+          "freq_mhz": 146.52,
+          "mode": "FM",
+          "filter": 1
+        },
+        "144-C2": {
+          "freq_hz": 146520000,
+          "freq_mhz": 146.52,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C1": {
+          "freq_hz": 446000000,
+          "freq_mhz": 446.0,
+          "mode": "FM",
+          "filter": 1
+        },
+        "430-C2": {
+          "freq_hz": 446000000,
+          "freq_mhz": 446.0,
+          "mode": "FM",
+          "filter": 1
+        }
+      },
+      "csv_defaults": {
+        "separator_decimal_code": 0,
+        "separator_decimal": ", / .",
+        "date_format_code": 1,
+        "date_format": "MM/DD/YYYY"
+      }
+    }
+  ],
+  "band_stack": {
+    "base_rom_addr": "0xFFF976D0",
+    "override_table_rom_addr": "0xFFF7D378",
+    "offset_type_table_rom_addr": "0xFFF98084",
+    "base_bands": [
+      {
+        "band_index": 0,
+        "band_name": "1.9M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 1900000,
+            "freq_mhz": 1.9,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 1910000,
+            "freq_mhz": 1.91,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 1915000,
+            "freq_mhz": 1.915,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 1,
+        "band_name": "3.5M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 3550000,
+            "freq_mhz": 3.55,
+            "mode_code": 0,
+            "mode": "LSB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 3560000,
+            "freq_mhz": 3.56,
+            "mode_code": 0,
+            "mode": "LSB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 3580000,
+            "freq_mhz": 3.58,
+            "mode_code": 0,
+            "mode": "LSB",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 2,
+        "band_name": "7M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 7050000,
+            "freq_mhz": 7.05,
+            "mode_code": 0,
+            "mode": "LSB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 7060000,
+            "freq_mhz": 7.06,
+            "mode_code": 0,
+            "mode": "LSB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 7020000,
+            "freq_mhz": 7.02,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 3,
+        "band_name": "10M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 10120000,
+            "freq_mhz": 10.12,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 10130000,
+            "freq_mhz": 10.13,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 10140000,
+            "freq_mhz": 10.14,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 4,
+        "band_name": "14M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 14100000,
+            "freq_mhz": 14.1,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 14200000,
+            "freq_mhz": 14.2,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 14050000,
+            "freq_mhz": 14.05,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 5,
+        "band_name": "18M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 18100000,
+            "freq_mhz": 18.1,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 18130000,
+            "freq_mhz": 18.13,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 18150000,
+            "freq_mhz": 18.15,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 6,
+        "band_name": "21M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 21200000,
+            "freq_mhz": 21.2,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 21300000,
+            "freq_mhz": 21.3,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 21050000,
+            "freq_mhz": 21.05,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 7,
+        "band_name": "24M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 24950000,
+            "freq_mhz": 24.95,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 24980000,
+            "freq_mhz": 24.98,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 24900000,
+            "freq_mhz": 24.9,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 8,
+        "band_name": "28M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 28500000,
+            "freq_mhz": 28.5,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 29500000,
+            "freq_mhz": 29.5,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 28100000,
+            "freq_mhz": 28.1,
+            "mode_code": 2,
+            "mode": "CW",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 9,
+        "band_name": "50M",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 50100000,
+            "freq_mhz": 50.1,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 50200000,
+            "freq_mhz": 50.2,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 51000000,
+            "freq_mhz": 51.0,
+            "mode_code": 7,
+            "mode": "FM",
+            "filter": 1,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 10,
+        "band_name": "144M",
+        "offset_type": 1,
+        "slots": [
+          {
+            "freq_hz": 145000000,
+            "freq_mhz": 145.0,
+            "mode_code": 7,
+            "mode": "FM",
+            "filter": 1,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 145100000,
+            "freq_mhz": 145.1,
+            "mode_code": 7,
+            "mode": "FM",
+            "filter": 1,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 145200000,
+            "freq_mhz": 145.2,
+            "mode_code": 7,
+            "mode": "FM",
+            "filter": 1,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 11,
+        "band_name": "430M",
+        "offset_type": 2,
+        "slots": [
+          {
+            "freq_hz": 433000000,
+            "freq_mhz": 433.0,
+            "mode_code": 7,
+            "mode": "FM",
+            "filter": 1,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 433100000,
+            "freq_mhz": 433.1,
+            "mode_code": 7,
+            "mode": "FM",
+            "filter": 1,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 433200000,
+            "freq_mhz": 433.2,
+            "mode_code": 7,
+            "mode": "FM",
+            "filter": 1,
+            "data_mode": false
+          }
+        ]
+      },
+      {
+        "band_index": 12,
+        "band_name": "GENE",
+        "offset_type": 0,
+        "slots": [
+          {
+            "freq_hz": 15000000,
+            "freq_mhz": 15.0,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 15100000,
+            "freq_mhz": 15.1,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          },
+          {
+            "freq_hz": 15200000,
+            "freq_mhz": 15.2,
+            "mode_code": 1,
+            "mode": "USB",
+            "filter": 2,
+            "data_mode": false
+          }
+        ]
+      }
+    ],
+    "override_slots": [
+      {
+        "slot": 0,
+        "band_index": 0,
+        "band_name": "1.9M",
+        "rom_addr": "0xFFF97C4C",
+        "variants": {
+          "1": [
+            {
+              "freq_hz": 1810000,
+              "freq_mhz": 1.81,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1815000,
+              "freq_mhz": 1.815,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1820000,
+              "freq_mhz": 1.82,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ],
+          "2": [
+            {
+              "freq_hz": 1835000,
+              "freq_mhz": 1.835,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1840000,
+              "freq_mhz": 1.84,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 1845000,
+              "freq_mhz": 1.845,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      {
+        "slot": 1,
+        "band_index": 1,
+        "band_name": "3.5M",
+        "rom_addr": "0xFFF97D24",
+        "variants": {
+          "1": [
+            {
+              "freq_hz": 3510000,
+              "freq_mhz": 3.51,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 3520000,
+              "freq_mhz": 3.52,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 3530000,
+              "freq_mhz": 3.53,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ],
+          "2": [
+            {
+              "freq_hz": 3510000,
+              "freq_mhz": 3.51,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 3550000,
+              "freq_mhz": 3.55,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 3560000,
+              "freq_mhz": 3.56,
+              "mode_code": 0,
+              "mode": "LSB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      {
+        "slot": 2,
+        "band_index": 3,
+        "band_name": "10M",
+        "rom_addr": "0xFFF97DFC",
+        "variants": {
+          "1": [
+            {
+              "freq_hz": 10130000,
+              "freq_mhz": 10.13,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 10140000,
+              "freq_mhz": 10.14,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 10150000,
+              "freq_mhz": 10.15,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      {
+        "slot": 3,
+        "band_index": 9,
+        "band_name": "50M",
+        "rom_addr": "0xFFF97E68",
+        "variants": {
+          "1": [
+            {
+              "freq_hz": 50300000,
+              "freq_mhz": 50.3,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50400000,
+              "freq_mhz": 50.4,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 51000000,
+              "freq_mhz": 51.0,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            }
+          ],
+          "2": [
+            {
+              "freq_hz": 50100000,
+              "freq_mhz": 50.1,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50120000,
+              "freq_mhz": 50.12,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50140000,
+              "freq_mhz": 50.14,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ],
+          "3": [
+            {
+              "freq_hz": 50110000,
+              "freq_mhz": 50.11,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50120000,
+              "freq_mhz": 50.12,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 50010000,
+              "freq_mhz": 50.01,
+              "mode_code": 2,
+              "mode": "CW",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      {
+        "slot": 4,
+        "band_index": 11,
+        "band_name": "430M",
+        "rom_addr": "0xFFF97FAC",
+        "variants": {
+          "1": [
+            {
+              "freq_hz": 430100000,
+              "freq_mhz": 430.1,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 430200000,
+              "freq_mhz": 430.2,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 430300000,
+              "freq_mhz": 430.3,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            }
+          ]
+        }
+      },
+      {
+        "slot": 5,
+        "band_index": 12,
+        "band_name": "GENE",
+        "rom_addr": "0xFFF98018",
+        "variants": {
+          "1": [
+            {
+              "freq_hz": 70100000,
+              "freq_mhz": 70.1,
+              "mode_code": 7,
+              "mode": "FM",
+              "filter": 1,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 15000000,
+              "freq_mhz": 15.0,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            },
+            {
+              "freq_hz": 15100000,
+              "freq_mhz": 15.1,
+              "mode_code": 1,
+              "mode": "USB",
+              "filter": 2,
+              "data_mode": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "tuning_steps": {
+    "step_table_rom_addr": "0xFFF7DE14",
+    "dial_table_rom_addr": "0xFFF9841C",
+    "default_steps_base_rom_addr": "0xFFF98454",
+    "default_steps_fm_profile_rom_addr": "0xFFF9845B",
+    "region_profile_table_rom_addr": "0xFFF9C260",
+    "step_table": [
+      {
+        "index": 0,
+        "step_hz": 1,
+        "round_hz": 1
+      },
+      {
+        "index": 1,
+        "step_hz": 2,
+        "round_hz": 2
+      },
+      {
+        "index": 2,
+        "step_hz": 5,
+        "round_hz": 5
+      },
+      {
+        "index": 3,
+        "step_hz": 10,
+        "round_hz": 10
+      },
+      {
+        "index": 4,
+        "step_hz": 20,
+        "round_hz": 20
+      },
+      {
+        "index": 5,
+        "step_hz": 50,
+        "round_hz": 50
+      },
+      {
+        "index": 6,
+        "step_hz": 100,
+        "round_hz": 100
+      },
+      {
+        "index": 7,
+        "step_hz": 200,
+        "round_hz": 200
+      },
+      {
+        "index": 8,
+        "step_hz": 500,
+        "round_hz": 500
+      },
+      {
+        "index": 9,
+        "step_hz": 1000,
+        "round_hz": 1000
+      },
+      {
+        "index": 10,
+        "step_hz": 2000,
+        "round_hz": 2000
+      },
+      {
+        "index": 11,
+        "step_hz": 5000,
+        "round_hz": 5000
+      },
+      {
+        "index": 12,
+        "step_hz": 6250,
+        "round_hz": 6250
+      },
+      {
+        "index": 13,
+        "step_hz": 9000,
+        "round_hz": 1000
+      },
+      {
+        "index": 14,
+        "step_hz": 10000,
+        "round_hz": 10000
+      },
+      {
+        "index": 15,
+        "step_hz": 12500,
+        "round_hz": 12500
+      },
+      {
+        "index": 16,
+        "step_hz": 18000,
+        "round_hz": 1000
+      },
+      {
+        "index": 17,
+        "step_hz": 20000,
+        "round_hz": 20000
+      },
+      {
+        "index": 18,
+        "step_hz": 25000,
+        "round_hz": 25000
+      },
+      {
+        "index": 19,
+        "step_hz": 40000,
+        "round_hz": 20000
+      },
+      {
+        "index": 20,
+        "step_hz": 50000,
+        "round_hz": 50000
+      },
+      {
+        "index": 21,
+        "step_hz": 100000,
+        "round_hz": 100000
+      },
+      {
+        "index": 22,
+        "step_hz": 200000,
+        "round_hz": 200000
+      },
+      {
+        "index": 23,
+        "step_hz": 1000000,
+        "round_hz": 1000000
+      },
+      {
+        "index": 24,
+        "step_hz": 2000000,
+        "round_hz": 2000000
+      }
+    ],
+    "dial_rows": [
+      {
+        "row": 0,
+        "programmed_index": null,
+        "divisor": 1,
+        "slow_step_hz": 1,
+        "auto_ts1_hz": 2,
+        "auto_ts2_hz": 5
+      },
+      {
+        "row": 1,
+        "programmed_index": null,
+        "divisor": 1,
+        "slow_step_hz": 10,
+        "auto_ts1_hz": 20,
+        "auto_ts2_hz": 50
+      },
+      {
+        "row": 2,
+        "programmed_index": 0,
+        "divisor": 1,
+        "slow_step_hz": 100,
+        "auto_ts1_hz": 200,
+        "auto_ts2_hz": 500
+      },
+      {
+        "row": 3,
+        "programmed_index": 1,
+        "divisor": 1,
+        "slow_step_hz": 1000,
+        "auto_ts1_hz": 2000,
+        "auto_ts2_hz": 5000
+      },
+      {
+        "row": 4,
+        "programmed_index": 2,
+        "divisor": 1,
+        "slow_step_hz": 5000,
+        "auto_ts1_hz": 10000,
+        "auto_ts2_hz": 10000
+      },
+      {
+        "row": 5,
+        "programmed_index": 3,
+        "divisor": 1,
+        "slow_step_hz": 6250,
+        "auto_ts1_hz": 12500,
+        "auto_ts2_hz": 12500
+      },
+      {
+        "row": 6,
+        "programmed_index": 4,
+        "divisor": 2,
+        "slow_step_hz": 9000,
+        "auto_ts1_hz": 18000,
+        "auto_ts2_hz": 18000
+      },
+      {
+        "row": 7,
+        "programmed_index": 5,
+        "divisor": 2,
+        "slow_step_hz": 10000,
+        "auto_ts1_hz": 20000,
+        "auto_ts2_hz": 20000
+      },
+      {
+        "row": 8,
+        "programmed_index": 6,
+        "divisor": 2,
+        "slow_step_hz": 12500,
+        "auto_ts1_hz": 25000,
+        "auto_ts2_hz": 25000
+      },
+      {
+        "row": 9,
+        "programmed_index": 7,
+        "divisor": 3,
+        "slow_step_hz": 20000,
+        "auto_ts1_hz": 40000,
+        "auto_ts2_hz": 40000
+      },
+      {
+        "row": 10,
+        "programmed_index": 8,
+        "divisor": 3,
+        "slow_step_hz": 25000,
+        "auto_ts1_hz": 50000,
+        "auto_ts2_hz": 50000
+      },
+      {
+        "row": 11,
+        "programmed_index": 9,
+        "divisor": 6,
+        "slow_step_hz": 50000,
+        "auto_ts1_hz": 100000,
+        "auto_ts2_hz": 100000
+      },
+      {
+        "row": 12,
+        "programmed_index": 10,
+        "divisor": 8,
+        "slow_step_hz": 100000,
+        "auto_ts1_hz": 200000,
+        "auto_ts2_hz": 200000
+      },
+      {
+        "row": 13,
+        "programmed_index": null,
+        "divisor": 8,
+        "slow_step_hz": 1000000,
+        "auto_ts1_hz": 2000000,
+        "auto_ts2_hz": 2000000
+      }
+    ],
+    "default_steps_base_indices": [
+      1,
+      1,
+      1,
+      1,
+      5,
+      5,
+      8
+    ],
+    "default_steps_fm_profile_indices": [
+      7,
+      8,
+      8,
+      7
+    ],
+    "region_profile_indices": [
+      3,
+      1,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      1
+    ]
+  },
+  "auto_repeater_tables": {
+    "usa_3choice_0xFFF974A3": {
+      "rom_addr": "0xFFF974A3",
+      "groups": [
+        {
+          "freq_group": 0,
+          "segments": []
+        },
+        {
+          "freq_group": 1,
+          "segments": [
+            {
+              "duplex": "DUP-",
+              "low_hz": 51620000,
+              "high_hz": 51999999,
+              "low_mhz": 51.62,
+              "high_mhz": 51.999999
+            },
+            {
+              "duplex": "DUP-",
+              "low_hz": 52500000,
+              "high_hz": 52999999,
+              "low_mhz": 52.5,
+              "high_mhz": 52.999999
+            },
+            {
+              "duplex": "DUP-",
+              "low_hz": 53500000,
+              "high_hz": 53999999,
+              "low_mhz": 53.5,
+              "high_mhz": 53.999999
+            }
+          ]
+        },
+        {
+          "freq_group": 2,
+          "segments": [
+            {
+              "duplex": "DUP-",
+              "low_hz": 145200000,
+              "high_hz": 145499999,
+              "low_mhz": 145.2,
+              "high_mhz": 145.499999
+            },
+            {
+              "duplex": "DUP-",
+              "low_hz": 146610000,
+              "high_hz": 146999999,
+              "low_mhz": 146.61,
+              "high_mhz": 146.999999
+            },
+            {
+              "duplex": "DUP+",
+              "low_hz": 147000000,
+              "high_hz": 147399999,
+              "low_mhz": 147.0,
+              "high_mhz": 147.399999
+            }
+          ]
+        },
+        {
+          "freq_group": 3,
+          "segments": [
+            {
+              "duplex": "DUP+",
+              "low_hz": 442000000,
+              "high_hz": 444999999,
+              "low_mhz": 442.0,
+              "high_mhz": 444.999999
+            },
+            {
+              "duplex": "DUP-",
+              "low_hz": 447000000,
+              "high_hz": 449999999,
+              "low_mhz": 447.0,
+              "high_mhz": 449.999999
+            }
+          ]
+        }
+      ]
+    },
+    "japan_2choice_0xFFF9750F": {
+      "rom_addr": "0xFFF9750F",
+      "groups": [
+        {
+          "freq_group": 0,
+          "segments": []
+        },
+        {
+          "freq_group": 1,
+          "segments": []
+        },
+        {
+          "freq_group": 2,
+          "segments": []
+        },
+        {
+          "freq_group": 3,
+          "segments": [
+            {
+              "duplex": "DUP-",
+              "low_hz": 439000000,
+              "high_hz": 440000000,
+              "low_mhz": 439.0,
+              "high_mhz": 440.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ctcss_tones": {
+    "rom_addr": "0xFFF885F6",
+    "count_total": 51,
+    "count_when_50_only": 50,
+    "default_index": 8,
+    "default_hz": 88.5,
+    "tones": [
+      {
+        "index": 0,
+        "freq_hz": 67.0,
+        "present_when_50_only": true
+      },
+      {
+        "index": 1,
+        "freq_hz": 69.3,
+        "present_when_50_only": true
+      },
+      {
+        "index": 2,
+        "freq_hz": 71.9,
+        "present_when_50_only": true
+      },
+      {
+        "index": 3,
+        "freq_hz": 74.4,
+        "present_when_50_only": true
+      },
+      {
+        "index": 4,
+        "freq_hz": 77.0,
+        "present_when_50_only": true
+      },
+      {
+        "index": 5,
+        "freq_hz": 79.7,
+        "present_when_50_only": true
+      },
+      {
+        "index": 6,
+        "freq_hz": 82.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 7,
+        "freq_hz": 85.4,
+        "present_when_50_only": true
+      },
+      {
+        "index": 8,
+        "freq_hz": 88.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 9,
+        "freq_hz": 91.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 10,
+        "freq_hz": 94.8,
+        "present_when_50_only": true
+      },
+      {
+        "index": 11,
+        "freq_hz": 97.4,
+        "present_when_50_only": true
+      },
+      {
+        "index": 12,
+        "freq_hz": 100.0,
+        "present_when_50_only": true
+      },
+      {
+        "index": 13,
+        "freq_hz": 103.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 14,
+        "freq_hz": 107.2,
+        "present_when_50_only": true
+      },
+      {
+        "index": 15,
+        "freq_hz": 110.9,
+        "present_when_50_only": true
+      },
+      {
+        "index": 16,
+        "freq_hz": 114.8,
+        "present_when_50_only": true
+      },
+      {
+        "index": 17,
+        "freq_hz": 118.8,
+        "present_when_50_only": true
+      },
+      {
+        "index": 18,
+        "freq_hz": 123.0,
+        "present_when_50_only": true
+      },
+      {
+        "index": 19,
+        "freq_hz": 127.3,
+        "present_when_50_only": true
+      },
+      {
+        "index": 20,
+        "freq_hz": 131.8,
+        "present_when_50_only": true
+      },
+      {
+        "index": 21,
+        "freq_hz": 136.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 22,
+        "freq_hz": 141.3,
+        "present_when_50_only": true
+      },
+      {
+        "index": 23,
+        "freq_hz": 146.2,
+        "present_when_50_only": true
+      },
+      {
+        "index": 24,
+        "freq_hz": 151.4,
+        "present_when_50_only": true
+      },
+      {
+        "index": 25,
+        "freq_hz": 156.7,
+        "present_when_50_only": true
+      },
+      {
+        "index": 26,
+        "freq_hz": 159.8,
+        "present_when_50_only": true
+      },
+      {
+        "index": 27,
+        "freq_hz": 162.2,
+        "present_when_50_only": true
+      },
+      {
+        "index": 28,
+        "freq_hz": 165.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 29,
+        "freq_hz": 167.9,
+        "present_when_50_only": true
+      },
+      {
+        "index": 30,
+        "freq_hz": 171.3,
+        "present_when_50_only": true
+      },
+      {
+        "index": 31,
+        "freq_hz": 173.8,
+        "present_when_50_only": true
+      },
+      {
+        "index": 32,
+        "freq_hz": 177.3,
+        "present_when_50_only": true
+      },
+      {
+        "index": 33,
+        "freq_hz": 179.9,
+        "present_when_50_only": true
+      },
+      {
+        "index": 34,
+        "freq_hz": 183.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 35,
+        "freq_hz": 186.2,
+        "present_when_50_only": true
+      },
+      {
+        "index": 36,
+        "freq_hz": 189.9,
+        "present_when_50_only": true
+      },
+      {
+        "index": 37,
+        "freq_hz": 192.8,
+        "present_when_50_only": true
+      },
+      {
+        "index": 38,
+        "freq_hz": 196.6,
+        "present_when_50_only": true
+      },
+      {
+        "index": 39,
+        "freq_hz": 199.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 40,
+        "freq_hz": 203.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 41,
+        "freq_hz": 206.5,
+        "present_when_50_only": true
+      },
+      {
+        "index": 42,
+        "freq_hz": 210.7,
+        "present_when_50_only": true
+      },
+      {
+        "index": 43,
+        "freq_hz": 218.1,
+        "present_when_50_only": true
+      },
+      {
+        "index": 44,
+        "freq_hz": 225.7,
+        "present_when_50_only": true
+      },
+      {
+        "index": 45,
+        "freq_hz": 229.1,
+        "present_when_50_only": true
+      },
+      {
+        "index": 46,
+        "freq_hz": 233.6,
+        "present_when_50_only": true
+      },
+      {
+        "index": 47,
+        "freq_hz": 241.8,
+        "present_when_50_only": true
+      },
+      {
+        "index": 48,
+        "freq_hz": 250.3,
+        "present_when_50_only": true
+      },
+      {
+        "index": 49,
+        "freq_hz": 254.1,
+        "present_when_50_only": true
+      },
+      {
+        "index": 50,
+        "freq_hz": 150.0,
+        "present_when_50_only": false
+      }
+    ]
+  },
+  "weather_channels": {
+    "rom_addr": "0xFFF87614",
+    "available_regions": [
+      1
+    ],
+    "channels": [
+      {
+        "channel": 1,
+        "freq_hz": 162550000,
+        "freq_mhz": 162.55
+      },
+      {
+        "channel": 2,
+        "freq_hz": 162400000,
+        "freq_mhz": 162.4
+      },
+      {
+        "channel": 3,
+        "freq_hz": 162475000,
+        "freq_mhz": 162.475
+      },
+      {
+        "channel": 4,
+        "freq_hz": 162425000,
+        "freq_mhz": 162.425
+      },
+      {
+        "channel": 5,
+        "freq_hz": 162450000,
+        "freq_mhz": 162.45
+      },
+      {
+        "channel": 6,
+        "freq_hz": 162500000,
+        "freq_mhz": 162.5
+      },
+      {
+        "channel": 7,
+        "freq_hz": 162525000,
+        "freq_mhz": 162.525
+      },
+      {
+        "channel": 8,
+        "freq_hz": 161650000,
+        "freq_mhz": 161.65
+      },
+      {
+        "channel": 9,
+        "freq_hz": 161775000,
+        "freq_mhz": 161.775
+      },
+      {
+        "channel": 10,
+        "freq_hz": 163275000,
+        "freq_mhz": 163.275
+      }
+    ]
+  },
+  "main_cpu_band_segments": {
+    "rom_addr": "0xFFF873D0",
+    "count": 29,
+    "stride_bytes": 16,
+    "segments": [
+      {
+        "segment": 0,
+        "low_hz": 30000,
+        "low_mhz": 0.03,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 0,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          192,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 1,
+        "low_hz": 1600000,
+        "low_mhz": 1.6,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 1,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          2,
+          1,
+          192,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 2,
+        "low_hz": 2000000,
+        "low_mhz": 2.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 2,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          4,
+          2,
+          157,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 3,
+        "low_hz": 3400000,
+        "low_mhz": 3.4,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 2,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          8,
+          2,
+          157,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 4,
+        "low_hz": 4000000,
+        "low_mhz": 4.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 2,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          8,
+          4,
+          131,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 5,
+        "low_hz": 6000000,
+        "low_mhz": 6.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 3,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          8,
+          4,
+          131,
+          2,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 6,
+        "low_hz": 6900000,
+        "low_mhz": 6.9,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 3,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          16,
+          4,
+          131,
+          2,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 7,
+        "low_hz": 7300001,
+        "low_mhz": 7.300001,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 3,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          16,
+          8,
+          131,
+          2,
+          0,
+          3,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 8,
+        "low_hz": 8000000,
+        "low_mhz": 8.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 4,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          16,
+          8,
+          0,
+          2,
+          0,
+          4,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 9,
+        "low_hz": 11000000,
+        "low_mhz": 11.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 5,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          16,
+          8,
+          105,
+          2,
+          0,
+          5,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 10,
+        "low_hz": 13900000,
+        "low_mhz": 13.9,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 5,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          32,
+          8,
+          105,
+          2,
+          0,
+          5,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 11,
+        "low_hz": 14350001,
+        "low_mhz": 14.350001,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 5,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          32,
+          16,
+          105,
+          2,
+          0,
+          5,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 12,
+        "low_hz": 15000000,
+        "low_mhz": 15.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 6,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          32,
+          16,
+          82,
+          2,
+          0,
+          6,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 13,
+        "low_hz": 20000000,
+        "low_mhz": 20.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 7,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          32,
+          16,
+          82,
+          2,
+          0,
+          7,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 14,
+        "low_hz": 20900000,
+        "low_mhz": 20.9,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 7,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          64,
+          16,
+          82,
+          2,
+          0,
+          7,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 15,
+        "low_hz": 21450001,
+        "low_mhz": 21.450001,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 7,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          64,
+          32,
+          82,
+          2,
+          0,
+          7,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 16,
+        "low_hz": 22000000,
+        "low_mhz": 22.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 8,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          64,
+          32,
+          57,
+          2,
+          0,
+          8,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 17,
+        "low_hz": 26000000,
+        "low_mhz": 26.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 9,
+        "offset_type": 0,
+        "power_group_no_70m": 0,
+        "power_group_with_70m": 0,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          64,
+          32,
+          57,
+          2,
+          0,
+          9,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "segment": 18,
+        "low_hz": 30000000,
+        "low_mhz": 30.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 10,
+        "offset_type": 0,
+        "power_group_no_70m": 1,
+        "power_group_with_70m": 1,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          64,
+          32,
+          48,
+          2,
+          0,
+          10,
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "segment": 19,
+        "low_hz": 33000000,
+        "low_mhz": 33.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 10,
+        "offset_type": 0,
+        "power_group_no_70m": 1,
+        "power_group_with_70m": 1,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          64,
+          64,
+          48,
+          2,
+          0,
+          10,
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "segment": 20,
+        "low_hz": 40000000,
+        "low_mhz": 40.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 10,
+        "offset_type": 0,
+        "power_group_no_70m": 1,
+        "power_group_with_70m": 1,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          128,
+          64,
+          48,
+          2,
+          0,
+          10,
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "segment": 21,
+        "low_hz": 45000000,
+        "low_mhz": 45.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 11,
+        "offset_type": 0,
+        "power_group_no_70m": 1,
+        "power_group_with_70m": 1,
+        "raw_attr_bytes": [
+          0,
+          0,
+          0,
+          128,
+          64,
+          48,
+          2,
+          0,
+          11,
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "segment": 22,
+        "low_hz": 60000000,
+        "low_mhz": 60.0,
+        "rx_path_code": 0,
+        "rx_path_pin": "PC3 (HF/50/70 MHz)",
+        "swr_band_slot": 12,
+        "offset_type": 0,
+        "power_group_no_70m": 1,
+        "power_group_with_70m": 2,
+        "raw_attr_bytes": [
+          0,
+          0,
+          1,
+          0,
+          64,
+          48,
+          2,
+          0,
+          12,
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "segment": 23,
+        "low_hz": 74800000,
+        "low_mhz": 74.8,
+        "rx_path_code": 1,
+        "rx_path_pin": "PC4 (VHF 74.8-400 MHz)",
+        "swr_band_slot": 13,
+        "offset_type": 1,
+        "power_group_no_70m": 3,
+        "power_group_with_70m": 3,
+        "raw_attr_bytes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          48,
+          2,
+          8,
+          13,
+          5,
+          3,
+          2
+        ]
+      },
+      {
+        "segment": 24,
+        "low_hz": 108000000,
+        "low_mhz": 108.0,
+        "rx_path_code": 1,
+        "rx_path_pin": "PC4 (VHF 74.8-400 MHz)",
+        "swr_band_slot": 13,
+        "offset_type": 1,
+        "power_group_no_70m": 3,
+        "power_group_with_70m": 3,
+        "raw_attr_bytes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          48,
+          0,
+          8,
+          13,
+          5,
+          3,
+          2
+        ]
+      },
+      {
+        "segment": 25,
+        "low_hz": 129000000,
+        "low_mhz": 129.0,
+        "rx_path_code": 1,
+        "rx_path_pin": "PC4 (VHF 74.8-400 MHz)",
+        "swr_band_slot": 14,
+        "offset_type": 1,
+        "power_group_no_70m": 3,
+        "power_group_with_70m": 3,
+        "raw_attr_bytes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          14,
+          5,
+          3,
+          2
+        ]
+      },
+      {
+        "segment": 26,
+        "low_hz": 144000000,
+        "low_mhz": 144.0,
+        "rx_path_code": 1,
+        "rx_path_pin": "PC4 (VHF 74.8-400 MHz)",
+        "swr_band_slot": 15,
+        "offset_type": 1,
+        "power_group_no_70m": 3,
+        "power_group_with_70m": 3,
+        "raw_attr_bytes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          48,
+          2,
+          0,
+          15,
+          5,
+          3,
+          2
+        ]
+      },
+      {
+        "segment": 27,
+        "low_hz": 148000001,
+        "low_mhz": 148.000001,
+        "rx_path_code": 1,
+        "rx_path_pin": "PC4 (VHF 74.8-400 MHz)",
+        "swr_band_slot": 16,
+        "offset_type": 1,
+        "power_group_no_70m": 3,
+        "power_group_with_70m": 3,
+        "raw_attr_bytes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          48,
+          2,
+          0,
+          16,
+          5,
+          3,
+          2
+        ]
+      },
+      {
+        "segment": 28,
+        "low_hz": 400000000,
+        "low_mhz": 400.0,
+        "rx_path_code": 2,
+        "rx_path_pin": "PC5 (UHF >=400 MHz)",
+        "swr_band_slot": 17,
+        "offset_type": 2,
+        "power_group_no_70m": 4,
+        "power_group_with_70m": 4,
+        "raw_attr_bytes": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          48,
+          2,
+          0,
+          17,
+          6,
+          4,
+          3
+        ]
+      }
+    ]
+  },
+  "sub_cpu_synthesizer": {
+    "vco_table_rom_addr": "0x000061EC",
+    "frequency_plan": {
+      "if1_normal_hz": 124487000,
+      "if1_wfm_hz": 134732000,
+      "lo2_hz": 124032000,
+      "if2_normal_hz": 455000,
+      "if2_wfm_hz": 10700000,
+      "lo3_nominal_hz": 419000,
+      "if3_dsp_hz": 36000,
+      "dds1_ad995x_clock_hz": 372096000,
+      "dds2_ad9833_clock_hz": 10336000
+    },
+    "dds1_asf_thresholds": [
+      {
+        "range_mhz": "< 13.9",
+        "asf_hex": "0x2900"
+      },
+      {
+        "range_mhz": "13.9 .. < 15.0",
+        "asf_hex": "0x3C00"
+      },
+      {
+        "range_mhz": "15.0 .. < 30.0",
+        "asf_hex": "0x1600"
+      },
+      {
+        "range_mhz": ">= 30.0",
+        "asf_hex": "0x3C00"
+      }
+    ],
+    "vco_and_tx_band_table": [
+      {
+        "row": 0,
+        "low_hz": 30000,
+        "low_mhz": 0.03,
+        "p2_raw": "0x18",
+        "p5_raw": "0x01",
+        "p6_raw": "0x00",
+        "vco_pin": "P50",
+        "P20": 0,
+        "P23": 1,
+        "P24": 1,
+        "P67": 0,
+        "lo1_divider_n": 2,
+        "tx_class": 0,
+        "tx_band_pin": "P15 (HF/50/70 MHz)"
+      },
+      {
+        "row": 1,
+        "low_hz": 15000000,
+        "low_mhz": 15.0,
+        "p2_raw": "0x18",
+        "p5_raw": "0x02",
+        "p6_raw": "0x00",
+        "vco_pin": "P51",
+        "P20": 0,
+        "P23": 1,
+        "P24": 1,
+        "P67": 0,
+        "lo1_divider_n": 2,
+        "tx_class": 0,
+        "tx_band_pin": "P15 (HF/50/70 MHz)"
+      },
+      {
+        "row": 2,
+        "low_hz": 30000000,
+        "low_mhz": 30.0,
+        "p2_raw": "0x11",
+        "p5_raw": "0x02",
+        "p6_raw": "0x80",
+        "vco_pin": "P51",
+        "P20": 1,
+        "P23": 0,
+        "P24": 1,
+        "P67": 1,
+        "lo1_divider_n": 4,
+        "tx_class": 0,
+        "tx_band_pin": "P15 (HF/50/70 MHz)"
+      },
+      {
+        "row": 3,
+        "low_hz": 60000000,
+        "low_mhz": 60.0,
+        "p2_raw": "0x11",
+        "p5_raw": "0x04",
+        "p6_raw": "0x80",
+        "vco_pin": "P52",
+        "P20": 1,
+        "P23": 0,
+        "P24": 1,
+        "P67": 1,
+        "lo1_divider_n": 4,
+        "tx_class": 0,
+        "tx_band_pin": "P15 (HF/50/70 MHz)"
+      },
+      {
+        "row": 4,
+        "low_hz": 74800000,
+        "low_mhz": 74.8,
+        "p2_raw": "0x11",
+        "p5_raw": "0x04",
+        "p6_raw": "0x80",
+        "vco_pin": "P52",
+        "P20": 1,
+        "P23": 0,
+        "P24": 1,
+        "P67": 1,
+        "lo1_divider_n": 4,
+        "tx_class": 1,
+        "tx_band_pin": "P16 (VHF)"
+      },
+      {
+        "row": 5,
+        "low_hz": 108000000,
+        "low_mhz": 108.0,
+        "p2_raw": "0x18",
+        "p5_raw": "0x04",
+        "p6_raw": "0x80",
+        "vco_pin": "P52",
+        "P20": 0,
+        "P23": 1,
+        "P24": 1,
+        "P67": 1,
+        "lo1_divider_n": 4,
+        "tx_class": 1,
+        "tx_band_pin": "P16 (VHF)"
+      },
+      {
+        "row": 6,
+        "low_hz": 115513000,
+        "low_mhz": 115.513,
+        "p2_raw": "0x18",
+        "p5_raw": "0x08",
+        "p6_raw": "0x80",
+        "vco_pin": "P53",
+        "P20": 0,
+        "P23": 1,
+        "P24": 1,
+        "P67": 1,
+        "lo1_divider_n": 4,
+        "tx_class": 1,
+        "tx_band_pin": "P16 (VHF)"
+      },
+      {
+        "row": 7,
+        "low_hz": 148000001,
+        "low_mhz": 148.000001,
+        "p2_raw": "0x18",
+        "p5_raw": "0x10",
+        "p6_raw": "0x80",
+        "vco_pin": "P54",
+        "P20": 0,
+        "P23": 1,
+        "P24": 1,
+        "P67": 1,
+        "lo1_divider_n": 4,
+        "tx_class": 1,
+        "tx_band_pin": "P16 (VHF)"
+      },
+      {
+        "row": 8,
+        "low_hz": 400000000,
+        "low_mhz": 400.0,
+        "p2_raw": "0x08",
+        "p5_raw": "0x20",
+        "p6_raw": "0x80",
+        "vco_pin": "P55",
+        "P20": 0,
+        "P23": 1,
+        "P24": 0,
+        "P67": 1,
+        "lo1_divider_n": 8,
+        "tx_class": 2,
+        "tx_band_pin": "P17 (UHF)"
+      }
+    ],
+    "rtty_mark_hz": [
+      1275,
+      1615,
+      2125
+    ],
+    "rtty_shift_hz": [
+      170,
+      200,
+      425
+    ],
+    "lo1_mode_offsets_hz": {
+      "LSB": -1500,
+      "USB": 1500,
+      "CW": 0,
+      "CW-R": 0,
+      "RTTY": 0,
+      "RTTY-R": 0,
+      "AM": 0,
+      "FM": 0,
+      "DV": 0,
+      "WFM": 0
+    },
+    "lo3_mode_offsets_hz": {
+      "LSB": -1500,
+      "USB": 1500,
+      "CW": 0,
+      "CW-R": 0,
+      "RTTY": 0,
+      "RTTY-R": 0,
+      "AM": 0,
+      "FM": 0,
+      "DV": 0,
+      "WFM": 0
+    },
+    "lo3_ctrl_rx": {
+      "LSB": "0x00",
+      "USB": "0x00",
+      "CW": "0xC0",
+      "CW-R": "0x80",
+      "RTTY": "0x38",
+      "RTTY-R": "0x20",
+      "AM": "0x00",
+      "FM": "0x00",
+      "DV": "0x00",
+      "WFM": "0x00"
+    },
+    "lo3_ctrl_tx": {
+      "LSB": "0x00",
+      "USB": "0x00",
+      "CW": "0x00",
+      "CW-R": "0x00",
+      "RTTY": "0x38",
+      "RTTY-R": "0x38",
+      "AM": "0x00",
+      "FM": "0x00",
+      "DV": "0x00",
+      "WFM": "0x00"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+; ============================================================================
+; Function: sub_8033670
+; Address:  0x08033670 - 0x08033740 (size=208 bytes, chunks=1)
+; Callers (1):
+;   <- 0x080318AE (sub_8031886) [Code_Near_Call]
+; ============================================================================
+
+sub_8033670:
+  ; XREF IN: 0x080318AE(Code_Near_Call)
+  08033670  0168              LDR     R1, [R0]
+  08033672  4FF6FE72          MOVW    R2, #0xFFFE
+  08033676  1140              ANDS    R1, R2
+  08033678  0160              STR     R1, [R0]
+  0803367A  0021              MOVS    R1, #0
+  0803367C  0160              STR     R1, [R0]
+  0803367E  4160              STR     R1, [R0,#4]
+  08033680  8160              STR     R1, [R0,#8]
+  08033682  C160              STR     R1, [R0,#0xC]
+  08033684  4149              LDR     R1, =unk_40020008  ; XREF OUT: 0x0803378C:off_803378C, 0x40020008:unk_40020008
+  08033686  8842              CMP     R0, R1
+  08033688  02BF              ITTT EQ
+  0803368A  4148              LDREQ   R0, =dword_40020004  ; XREF OUT: 0x08033790:off_8033790, 0x40020004:dword_40020004
+  0803368C  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020004:dword_40020004
+  0803368E  41F00F01          ORREQ.W R1, R1, #0xF
+  08033692  53D0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  08033694  3F49              LDR     R1, =unk_4002001C  ; XREF OUT: 0x08033794:off_8033794, 0x4002001C:unk_4002001C
+  08033696  8842              CMP     R0, R1
+  08033698  02BF              ITTT EQ
+  0803369A  3D48              LDREQ   R0, =dword_40020004  ; XREF OUT: 0x08033790:off_8033790, 0x40020004:dword_40020004
+  0803369C  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020004:dword_40020004
+  0803369E  41F0F001          ORREQ.W R1, R1, #0xF0
+  080336A2  4BD0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  080336A4  3C49              LDR     R1, =unk_40020030  ; XREF OUT: 0x08033798:off_8033798, 0x40020030:unk_40020030
+  080336A6  8842              CMP     R0, R1
+  080336A8  02BF              ITTT EQ
+  080336AA  3948              LDREQ   R0, =dword_40020004  ; XREF OUT: 0x08033790:off_8033790, 0x40020004:dword_40020004
+  080336AC  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020004:dword_40020004
+  080336AE  41F47061          ORREQ.W R1, R1, #0xF00
+  080336B2  43D0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  080336B4  3949              LDR     R1, =unk_40020044  ; XREF OUT: 0x0803379C:off_803379C, 0x40020044:unk_40020044
+  080336B6  8842              CMP     R0, R1
+  080336B8  02BF              ITTT EQ
+  080336BA  3548              LDREQ   R0, =dword_40020004  ; XREF OUT: 0x08033790:off_8033790, 0x40020004:dword_40020004
+  080336BC  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020004:dword_40020004
+  080336BE  41F47041          ORREQ.W R1, R1, #0xF000
+  080336C2  3BD0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  080336C4  3649              LDR     R1, =unk_40020058  ; XREF OUT: 0x080337A0:off_80337A0, 0x40020058:unk_40020058
+  080336C6  8842              CMP     R0, R1
+  080336C8  08BF              IT EQ
+  080336CA  3148              LDREQ   R0, =dword_40020004  ; XREF OUT: 0x08033790:off_8033790, 0x40020004:dword_40020004
+  080336CC  33D0              BEQ     loc_8033736  ; XREF OUT: 0x08033736:loc_8033736
+  080336CE  3549              LDR     R1, =unk_4002006C  ; XREF OUT: 0x080337A4:off_80337A4, 0x4002006C:unk_4002006C
+  080336D0  8842              CMP     R0, R1
+  080336D2  02BF              ITTT EQ
+  080336D4  2E48              LDREQ   R0, =dword_40020004  ; XREF OUT: 0x08033790:off_8033790, 0x40020004:dword_40020004
+  080336D6  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020004:dword_40020004
+  080336D8  41F47001          ORREQ.W R1, R1, #0xF00000
+  080336DC  2ED0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  080336DE  3249              LDR     R1, =unk_40020080  ; XREF OUT: 0x080337A8:off_80337A8, 0x40020080:unk_40020080
+  080336E0  8842              CMP     R0, R1
+  080336E2  02BF              ITTT EQ
+  080336E4  2A48              LDREQ   R0, =dword_40020004  ; XREF OUT: 0x08033790:off_8033790, 0x40020004:dword_40020004
+  080336E6  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020004:dword_40020004
+  080336E8  41F07061          ORREQ.W R1, R1, #0xF000000
+  080336EC  26D0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  080336EE  2F49              LDR     R1, =unk_40020408  ; XREF OUT: 0x080337AC:off_80337AC, 0x40020408:unk_40020408
+  080336F0  8842              CMP     R0, R1
+  080336F2  02BF              ITTT EQ
+  080336F4  2E48              LDREQ   R0, =dword_40020404  ; XREF OUT: 0x080337B0:off_80337B0, 0x40020404:dword_40020404
+  080336F6  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020404:dword_40020404
+  080336F8  41F00F01          ORREQ.W R1, R1, #0xF
+  080336FC  1ED0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  080336FE  2D49              LDR     R1, =unk_4002041C  ; XREF OUT: 0x080337B4:off_80337B4, 0x4002041C:unk_4002041C
+  08033700  8842              CMP     R0, R1
+  08033702  02BF              ITTT EQ
+  08033704  2A48              LDREQ   R0, =dword_40020404  ; XREF OUT: 0x080337B0:off_80337B0, 0x40020404:dword_40020404
+  08033706  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020404:dword_40020404
+  08033708  41F0F001          ORREQ.W R1, R1, #0xF0
+  0803370C  16D0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  0803370E  2A49              LDR     R1, =unk_40020430  ; XREF OUT: 0x080337B8:off_80337B8, 0x40020430:unk_40020430
+  08033710  8842              CMP     R0, R1
+  08033712  02BF              ITTT EQ
+  08033714  2648              LDREQ   R0, =dword_40020404  ; XREF OUT: 0x080337B0:off_80337B0, 0x40020404:dword_40020404
+  08033716  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020404:dword_40020404
+  08033718  41F47061          ORREQ.W R1, R1, #0xF00
+  0803371C  0ED0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  0803371E  2749              LDR     R1, =unk_40020444  ; XREF OUT: 0x080337BC:off_80337BC, 0x40020444:unk_40020444
+  08033720  8842              CMP     R0, R1
+  08033722  02BF              ITTT EQ
+  08033724  2248              LDREQ   R0, =dword_40020404  ; XREF OUT: 0x080337B0:off_80337B0, 0x40020404:dword_40020404
+  08033726  0168              LDREQ   R1, [R0]  ; XREF OUT: 0x40020404:dword_40020404
+  08033728  41F47041          ORREQ.W R1, R1, #0xF000
+  0803372C  06D0              BEQ     loc_803373C  ; XREF OUT: 0x0803373C:loc_803373C
+  0803372E  2449              LDR     R1, =unk_40020458  ; XREF OUT: 0x080337C0:off_80337C0, 0x40020458:unk_40020458
+  08033730  8842              CMP     R0, R1
+  08033732  04D1              BNE     locret_803373E  ; XREF OUT: 0x0803373E:locret_803373E
+  08033734  1E48              LDR     R0, =dword_40020404  ; XREF OUT: 0x080337B0:off_80337B0, 0x40020404:dword_40020404
+loc_8033736:
+  ; XREF IN: 0x080336CC(Code_Near_Jump)
+  08033736  0168              LDR     R1, [R0]  ; XREF OUT: 0x40020004:dword_40020004, 0x40020404:dword_40020404
+  08033738  41F47021          ORR.W   R1, R1, #0xF0000
+loc_803373C:
+  ; XREF IN: 0x08033692(Code_Near_Jump), 0x080336A2(Code_Near_Jump), 0x080336B2(Code_Near_Jump), 0x080336C2(Code_Near_Jump), 0x080336DC(Code_Near_Jump), 0x080336EC(Code_Near_Jump), 0x080336FC(Code_Near_Jump), 0x0803370C(Code_Near_Jump), ... (+2)
+  0803373C  0160              STR     R1, [R0]  ; XREF OUT: 0x40020004:dword_40020004, 0x40020404:dword_40020404
+locret_803373E:
+  ; XREF IN: 0x08033732(Code_Near_Jump)
+  0803373E  7047              BX      LR

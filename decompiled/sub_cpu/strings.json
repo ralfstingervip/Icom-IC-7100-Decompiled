@@ -1,0 +1,86 @@
+[
+  {
+    "ea": "0x00000500",
+    "length": 10,
+    "strtype": 0,
+    "value": "CTCSS AGC",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x00000518",
+    "length": 10,
+    "strtype": 0,
+    "value": "P-SCAN ON",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x00000522",
+    "length": 10,
+    "strtype": 0,
+    "value": "CTCSS AGC",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x0000052C",
+    "length": 10,
+    "strtype": 0,
+    "value": "MSK TRAIN",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x00000536",
+    "length": 10,
+    "strtype": 0,
+    "value": "ICOM3393S",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x00000540",
+    "length": 9,
+    "strtype": 0,
+    "value": "Icom Inc",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x000041C4",
+    "length": 9,
+    "strtype": 0,
+    "value": "1.00-E00",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x000041CD",
+    "length": 9,
+    "strtype": 0,
+    "value": "0.00-000",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x00006265",
+    "length": 5,
+    "strtype": 0,
+    "value": "\b!@@",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x000062DE",
+    "length": 27,
+    "strtype": 0,
+    "value": "3393 SUB V3.41-E001.00-E00",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x00017FF0",
+    "length": 9,
+    "strtype": 0,
+    "value": "Icom Inc",
+    "xrefs_to": [
+      {
+        "from": "0x0000117A",
+        "type": "Data_Offset",
+        "from_func": "sub_1176",
+        "from_func_ea": "0x00001176"
+      }
+    ]
+  }
+]

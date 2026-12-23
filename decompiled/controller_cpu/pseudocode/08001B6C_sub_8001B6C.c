@@ -1,0 +1,15 @@
+// Function: sub_8001B6C @ 0x08001B6C
+int sub_8001B6C()
+{
+  sub_8001E5C(&GPIOC_CRL, 1, 1);
+  sub_8001E5C(&GPIOC_CRL, 2, 1);
+  sub_8001E5C(&GPIOC_CRL, 4, 1);
+  sub_8001E5C(&GPIOC_CRL, 8, 1);
+  sub_8001E5C(&GPIOC_CRL, 16, 1);
+  sub_8001E5C(&GPIOC_CRL, 32, 1);
+  sub_8001E5C(&GPIOC_CRL, 64, 1);
+  sub_8001E5C(&GPIOC_CRL, 128, 1);
+  sub_8001E5C(&GPIOC_CRL, 0x4000, 1);
+  return sub_8001E5C(&GPIOC_CRL, 0x8000, 1);
+}
+

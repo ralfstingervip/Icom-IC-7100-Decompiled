@@ -1,0 +1,379 @@
+{
+  "target": "sub_loader",
+  "summary": {
+    "nodes": 15,
+    "edges": 14,
+    "raw_edges": 14,
+    "documented_functions_total": 15,
+    "extra_functions_not_in_ida_cg": 0,
+    "roots": 3,
+    "leaves": 9,
+    "isolated": 2,
+    "duplicate_name_groups": 0,
+    "unmapped_nodes": 0,
+    "unmapped_edges": 0,
+    "asymmetric_edges": 0,
+    "dummy_names_remaining": 0
+  },
+  "top_callees": [
+    {
+      "name": "link_poll_rx_byte",
+      "ea": "0x00FFE1AC",
+      "in_degree": 2,
+      "out_degree": 0,
+      "doc_file": "sub_loader.md",
+      "description": "Same code as the boot ROM's `0x1196`: if P11 is low, routes P26 to RXD_2, enables SCI3_2 reception, signals ready on PB5, waits for P11 to rise, stores RDR into `*buf` (ER0) if RDRF or OER is set, clears OER/FER/PER, releases PB5, disables receive and returns P26 to port mode. Returns 0 if a byte was stored, 1 otherwise."
+    },
+    {
+      "name": "link_send_byte",
+      "ea": "0x00FFE216",
+      "in_degree": 2,
+      "out_degree": 1,
+      "doc_file": "sub_loader.md",
+      "description": "Same code as the boot ROM's `0x1200`: gives up silently if P11 is low, waits for P26 high, requests the link with P27, waits for the grant on P26, sends one byte (R0L) and waits for transmit end. Releases P27 and discards an incoming byte via `0xFFE1AC` if P11 falls during the wait (then retries), which would break the cipher sequence."
+    },
+    {
+      "name": "send_error_and_hang",
+      "ea": "0x00FFE288",
+      "in_degree": 1,
+      "out_degree": 1,
+      "doc_file": "sub_loader.md",
+      "description": "Sends `ERROR` character by character and stops in an endless loop."
+    },
+    {
+      "name": "command_dispatch",
+      "ea": "0x00FFE2A8",
+      "in_degree": 1,
+      "out_degree": 4,
+      "doc_file": "sub_loader.md",
+      "description": "Executes one frame: `00` program page, `01` checksum over the 96 KB flash, `08` boot-area compare, `0F` session end text. Sends the `FB`/`FA` reply and enters the error loop after a failed program or checksum."
+    },
+    {
+      "name": "compare_boot_page",
+      "ea": "0x00FFE388",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "sub_loader.md",
+      "description": "Takes frame pointer (ER0) and session \"boot differs\" flag pointer (ER1), builds the 24-bit address from frame bytes 1..3, compares 256 frame bytes (offset 4) against flash, and sets the flag at the first difference. Below `0x3F00` it returns 0; at `0x3F00` or above, if the flag is set it calls `0xFFDF80` to erase the boot block (hanging forever on non-zero error) and returns the flag."
+    },
+    {
+      "name": "flash_get_error",
+      "ea": "0x00FFE42A",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "sub_loader.md",
+      "description": "Turns FLMSTR into a code: 1 command sequence error (bits 5 and 3), 2 erase error (bit 5), 3 program error (bit 3), 0 none."
+    },
+    {
+      "name": "flash_program_page",
+      "ea": "0x00FFE458",
+      "in_degree": 1,
+      "out_degree": 4,
+      "doc_file": "sub_loader.md",
+      "description": "Programs 256 bytes in 64 steps of 4 bytes, waiting for ready and checking the status after each. Stops at the first error, clears the status and returns 1."
+    },
+    {
+      "name": "flash_program_and_verify",
+      "ea": "0x00FFE4AA",
+      "in_degree": 1,
+      "out_degree": 1,
+      "doc_file": "sub_loader.md",
+      "description": "Builds the 24-bit address from frame bytes 1..3 (ER0), programs the 256 bytes from offset 4 via `0xFFE458` and verifies them byte by byte against flash. Single attempt (the `inc.w #1, r3` / `beq` back-edge and `r0l == 2` check are a 1-iteration retry-loop template). Returns 0 if identical, otherwise 1."
+    },
+    {
+      "name": "flash_mode_ew0",
+      "ea": "0x00FFE53E",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "sub_loader.md",
+      "description": "Clears FMEWMOD and sets FMWUS in FLMCR1: EW0 mode with word writes, for code running from RAM."
+    },
+    {
+      "name": "flash_cmd_program_4",
+      "ea": "0x00FFE570",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "sub_loader.md",
+      "description": "Writes the program command `4141` and the two data words of ER1 (high word first) to the address in ER0."
+    },
+    {
+      "name": "flash_cmd_clear_status",
+      "ea": "0x00FFE580",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "sub_loader.md",
+      "description": "Writes `5050` to the flash address in ER0, clearing the error flags after a failed step."
+    },
+    {
+      "name": "flash_cmd_enable",
+      "ea": "0x00FFE588",
+      "in_degree": 1,
+      "out_degree": 0,
+      "doc_file": "sub_loader.md",
+      "description": "Clears and then sets FMCMDEN and FMLBD in FLMCR1, which enables flash commands and ignores the lock bits."
+    }
+  ],
+  "top_callers": [
+    {
+      "name": "command_dispatch",
+      "ea": "0x00FFE2A8",
+      "out_degree": 4,
+      "in_degree": 1,
+      "doc_file": "sub_loader.md",
+      "description": "Executes one frame: `00` program page, `01` checksum over the 96 KB flash, `08` boot-area compare, `0F` session end text. Sends the `FB`/`FA` reply and enters the error loop after a failed program or checksum."
+    },
+    {
+      "name": "flash_program_page",
+      "ea": "0x00FFE458",
+      "out_degree": 4,
+      "in_degree": 1,
+      "doc_file": "sub_loader.md",
+      "description": "Programs 256 bytes in 64 steps of 4 bytes, waiting for ready and checking the status after each. Stops at the first error, clears the status and returns 1."
+    },
+    {
+      "name": "loader_main",
+      "ea": "0x00FFE0FC",
+      "out_degree": 3,
+      "in_degree": 0,
+      "doc_file": "sub_loader.md",
+      "description": "Entry (R0L = cipher state, R0H = counter) and endless frame loop. Selects EW0 flash mode (`0xFFE53E`), initialises the session \"boot differs\" flag on the stack, then receives and decrypts bytes, handles `FE` (reset buffer), `FD` (dispatch non-empty frame to `0xFFE2A8` with `length + 1`) and `FF` (OR next byte with `0xF0`), collecting up to 260 bytes (overflow restarts the buffer)."
+    },
+    {
+      "name": "link_send_byte",
+      "ea": "0x00FFE216",
+      "out_degree": 1,
+      "in_degree": 2,
+      "doc_file": "sub_loader.md",
+      "description": "Same code as the boot ROM's `0x1200`: gives up silently if P11 is low, waits for P26 high, requests the link with P27, waits for the grant on P26, sends one byte (R0L) and waits for transmit end. Releases P27 and discards an incoming byte via `0xFFE1AC` if P11 falls during the wait (then retries), which would break the cipher sequence."
+    },
+    {
+      "name": "send_error_and_hang",
+      "ea": "0x00FFE288",
+      "out_degree": 1,
+      "in_degree": 1,
+      "doc_file": "sub_loader.md",
+      "description": "Sends `ERROR` character by character and stops in an endless loop."
+    },
+    {
+      "name": "flash_program_and_verify",
+      "ea": "0x00FFE4AA",
+      "out_degree": 1,
+      "in_degree": 1,
+      "doc_file": "sub_loader.md",
+      "description": "Builds the 24-bit address from frame bytes 1..3 (ER0), programs the 256 bytes from offset 4 via `0xFFE458` and verifies them byte by byte against flash. Single attempt (the `inc.w #1, r3` / `beq` back-edge and `r0l == 2` check are a 1-iteration retry-loop template). Returns 0 if identical, otherwise 1."
+    }
+  ],
+  "nodes": {
+    "loader_main": {
+      "ea": "0x00FFE0FC",
+      "orig_name": "SubLoader_Entry",
+      "description": "Entry (R0L = cipher state, R0H = counter) and endless frame loop. Selects EW0 flash mode (`0xFFE53E`), initialises the session \"boot differs\" flag on the stack, then receives and decrypts bytes, handles `FE` (reset buffer), `FD` (dispatch non-empty frame to `0xFFE2A8` with `length + 1`) and `FF` (OR next byte with `0xF0`), collecting up to 260 bytes (overflow restarts the buffer).",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 0,
+      "out_degree": 3,
+      "callers": [],
+      "callees": [
+        "command_dispatch",
+        "flash_mode_ew0",
+        "link_poll_rx_byte"
+      ]
+    },
+    "link_poll_rx_byte": {
+      "ea": "0x00FFE1AC",
+      "orig_name": "sub_FFE1AC",
+      "description": "Same code as the boot ROM's `0x1196`: if P11 is low, routes P26 to RXD_2, enables SCI3_2 reception, signals ready on PB5, waits for P11 to rise, stores RDR into `*buf` (ER0) if RDRF or OER is set, clears OER/FER/PER, releases PB5, disables receive and returns P26 to port mode. Returns 0 if a byte was stored, 1 otherwise.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "link_send_byte",
+        "loader_main"
+      ],
+      "callees": []
+    },
+    "link_send_byte": {
+      "ea": "0x00FFE216",
+      "orig_name": "sub_FFE216",
+      "description": "Same code as the boot ROM's `0x1200`: gives up silently if P11 is low, waits for P26 high, requests the link with P27, waits for the grant on P26, sends one byte (R0L) and waits for transmit end. Releases P27 and discards an incoming byte via `0xFFE1AC` if P11 falls during the wait (then retries), which would break the cipher sequence.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 2,
+      "out_degree": 1,
+      "callers": [
+        "command_dispatch",
+        "send_error_and_hang"
+      ],
+      "callees": [
+        "link_poll_rx_byte"
+      ]
+    },
+    "send_error_and_hang": {
+      "ea": "0x00FFE288",
+      "orig_name": "sub_FFE288",
+      "description": "Sends `ERROR` character by character and stops in an endless loop.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "command_dispatch"
+      ],
+      "callees": [
+        "link_send_byte"
+      ]
+    },
+    "command_dispatch": {
+      "ea": "0x00FFE2A8",
+      "orig_name": "sub_FFE2A8",
+      "description": "Executes one frame: `00` program page, `01` checksum over the 96 KB flash, `08` boot-area compare, `0F` session end text. Sends the `FB`/`FA` reply and enters the error loop after a failed program or checksum.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 4,
+      "callers": [
+        "loader_main"
+      ],
+      "callees": [
+        "compare_boot_page",
+        "flash_program_and_verify",
+        "link_send_byte",
+        "send_error_and_hang"
+      ]
+    },
+    "compare_boot_page": {
+      "ea": "0x00FFE388",
+      "orig_name": "sub_FFE388",
+      "description": "Takes frame pointer (ER0) and session \"boot differs\" flag pointer (ER1), builds the 24-bit address from frame bytes 1..3, compares 256 frame bytes (offset 4) against flash, and sets the flag at the first difference. Below `0x3F00` it returns 0; at `0x3F00` or above, if the flag is set it calls `0xFFDF80` to erase the boot block (hanging forever on non-zero error) and returns the flag.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "command_dispatch"
+      ],
+      "callees": []
+    },
+    "flash_get_error": {
+      "ea": "0x00FFE42A",
+      "orig_name": "sub_FFE42A",
+      "description": "Turns FLMSTR into a code: 1 command sequence error (bits 5 and 3), 2 erase error (bit 5), 3 program error (bit 3), 0 none.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "flash_program_page"
+      ],
+      "callees": []
+    },
+    "flash_program_page": {
+      "ea": "0x00FFE458",
+      "orig_name": "sub_FFE458",
+      "description": "Programs 256 bytes in 64 steps of 4 bytes, waiting for ready and checking the status after each. Stops at the first error, clears the status and returns 1.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 4,
+      "callers": [
+        "flash_program_and_verify"
+      ],
+      "callees": [
+        "flash_cmd_clear_status",
+        "flash_cmd_enable",
+        "flash_cmd_program_4",
+        "flash_get_error"
+      ]
+    },
+    "flash_program_and_verify": {
+      "ea": "0x00FFE4AA",
+      "orig_name": "sub_FFE4AA",
+      "description": "Builds the 24-bit address from frame bytes 1..3 (ER0), programs the 256 bytes from offset 4 via `0xFFE458` and verifies them byte by byte against flash. Single attempt (the `inc.w #1, r3` / `beq` back-edge and `r0l == 2` check are a 1-iteration retry-loop template). Returns 0 if identical, otherwise 1.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "command_dispatch"
+      ],
+      "callees": [
+        "flash_program_page"
+      ]
+    },
+    "flash_mode_ew0": {
+      "ea": "0x00FFE53E",
+      "orig_name": "sub_FFE53E",
+      "description": "Clears FMEWMOD and sets FMWUS in FLMCR1: EW0 mode with word writes, for code running from RAM.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "loader_main"
+      ],
+      "callees": []
+    },
+    "flash_mode_ew1": {
+      "ea": "0x00FFE550",
+      "orig_name": "sub_FFE550",
+      "description": "Sets FMEWMOD and FMWUS in FLMCR1 (EW1 mode). Not called by the loader.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_cmd_block_erase": {
+      "ea": "0x00FFE562",
+      "orig_name": "sub_FFE562",
+      "description": "Writes the block-erase command `2020`, `D0D0` to the address in ER0. Not called; all erasing uses the copy made by the boot ROM.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_cmd_program_4": {
+      "ea": "0x00FFE570",
+      "orig_name": "sub_FFE570",
+      "description": "Writes the program command `4141` and the two data words of ER1 (high word first) to the address in ER0.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "flash_program_page"
+      ],
+      "callees": []
+    },
+    "flash_cmd_clear_status": {
+      "ea": "0x00FFE580",
+      "orig_name": "sub_FFE580",
+      "description": "Writes `5050` to the flash address in ER0, clearing the error flags after a failed step.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "flash_program_page"
+      ],
+      "callees": []
+    },
+    "flash_cmd_enable": {
+      "ea": "0x00FFE588",
+      "orig_name": "sub_FFE588",
+      "description": "Clears and then sets FMCMDEN and FMLBD in FLMCR1, which enables flash commands and ignores the lock bits.",
+      "confidence": "high",
+      "doc_file": "sub_loader.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "flash_program_page"
+      ],
+      "callees": []
+    }
+  }
+}

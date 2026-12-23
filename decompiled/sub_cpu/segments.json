@@ -1,0 +1,54 @@
+[
+  {
+    "name": "ROM",
+    "class": "CODE",
+    "start_ea": "0x00000000",
+    "end_ea": "0x00018000",
+    "size": 98304,
+    "bitness": 32,
+    "perm": 5,
+    "code_bytes": 13364,
+    "data_bytes": 1105,
+    "unknown_bytes": 83835,
+    "instruction_count": 4202
+  },
+  {
+    "name": "IO_EXT",
+    "class": "DATA",
+    "start_ea": "0x00FF0000",
+    "end_ea": "0x00FF0800",
+    "size": 2048,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 41,
+    "unknown_bytes": 2007,
+    "instruction_count": 0
+  },
+  {
+    "name": "RAM",
+    "class": "BSS",
+    "start_ea": "0x00FFD000",
+    "end_ea": "0x00FFEFC0",
+    "size": 8128,
+    "bitness": 32,
+    "perm": 7,
+    "code_bytes": 0,
+    "data_bytes": 22,
+    "unknown_bytes": 8106,
+    "instruction_count": 0
+  },
+  {
+    "name": "IO_REG",
+    "class": "DATA",
+    "start_ea": "0x00FFFE80",
+    "end_ea": "0x01000000",
+    "size": 384,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 0,
+    "unknown_bytes": 384,
+    "instruction_count": 0
+  }
+]

@@ -1,0 +1,823 @@
+[
+  {
+    "ea": "0x00FFE0FC",
+    "end_ea": "0x00FFE1AC",
+    "size": 176,
+    "chunks": [
+      [
+        "0x00FFE0FC",
+        "0x00FFE1AC"
+      ]
+    ],
+    "instruction_count": 64,
+    "name": "SubLoader_Entry",
+    "asm_file": "functions/00FFE0FC_SubLoader_Entry.asm",
+    "caller_count": 0,
+    "callee_count": 3,
+    "data_ref_count": 0,
+    "callers": [],
+    "callees": [
+      {
+        "to": "0x00FFE53E",
+        "func": "sub_FFE53E",
+        "func_ea": "0x00FFE53E",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00FFE1AC",
+        "func": "sub_FFE1AC",
+        "func_ea": "0x00FFE1AC",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00FFE2A8",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE1AC",
+    "end_ea": "0x00FFE216",
+    "size": 106,
+    "chunks": [
+      [
+        "0x00FFE1AC",
+        "0x00FFE216"
+      ]
+    ],
+    "instruction_count": 35,
+    "name": "sub_FFE1AC",
+    "asm_file": "functions/00FFE1AC_sub_FFE1AC.asm",
+    "caller_count": 2,
+    "callee_count": 0,
+    "data_ref_count": 10,
+    "callers": [
+      {
+        "from": "0x00FFE120",
+        "func": "SubLoader_Entry",
+        "func_ea": "0x00FFE0FC",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE240",
+        "func": "sub_FFE216",
+        "func_ea": "0x00FFE216",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [
+      {
+        "from": "0x00FFE1B8",
+        "to": "0xFFFFFFE0",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE1BE",
+        "to": "0x00FF0001",
+        "type": "Data_Offset",
+        "target_name": "dword_FF0001"
+      },
+      {
+        "from": "0x00FFE1C4",
+        "to": "0x00FF0001",
+        "type": "Data_Write",
+        "target_name": "dword_FF0001"
+      },
+      {
+        "from": "0x00FFE1C8",
+        "to": "0x00FF055A",
+        "type": "Data_Offset",
+        "target_name": "dword_FF055A"
+      },
+      {
+        "from": "0x00FFE1CE",
+        "to": "0x00FF055A",
+        "type": "Data_Write",
+        "target_name": "dword_FF055A"
+      },
+      {
+        "from": "0x00FFE1D2",
+        "to": "0xFFFFFFEA",
+        "type": "Data_Write",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE1D6",
+        "to": "0xFFFFFFE0",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE1E2",
+        "to": "0x00FF055C",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE1EE",
+        "to": "0x00FF055D",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE1FE",
+        "to": "0xFFFFFFEA",
+        "type": "Data_Write",
+        "target_name": null
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE216",
+    "end_ea": "0x00FFE288",
+    "size": 114,
+    "chunks": [
+      [
+        "0x00FFE216",
+        "0x00FFE288"
+      ]
+    ],
+    "instruction_count": 38,
+    "name": "sub_FFE216",
+    "asm_file": "functions/00FFE216_sub_FFE216.asm",
+    "caller_count": 15,
+    "callee_count": 1,
+    "data_ref_count": 15,
+    "callers": [
+      {
+        "from": "0x00FFE28A",
+        "func": "sub_FFE288",
+        "func_ea": "0x00FFE288",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE290",
+        "func": "sub_FFE288",
+        "func_ea": "0x00FFE288",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE296",
+        "func": "sub_FFE288",
+        "func_ea": "0x00FFE288",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE29C",
+        "func": "sub_FFE288",
+        "func_ea": "0x00FFE288",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE2A2",
+        "func": "sub_FFE288",
+        "func_ea": "0x00FFE288",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE2FE",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE346",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE34C",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE352",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE358",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE366",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE36C",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE372",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE378",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      },
+      {
+        "from": "0x00FFE37E",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x00FFE1AC",
+        "func": "sub_FFE1AC",
+        "func_ea": "0x00FFE1AC",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [
+      {
+        "from": "0x00FFE21E",
+        "to": "0xFFFFFFE0",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE224",
+        "to": "0xFFFFFFE1",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE22A",
+        "to": "0xFFFFFFE1",
+        "type": "Data_Write",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE22E",
+        "to": "0xFFFFFFE1",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE234",
+        "to": "0xFFFFFFE0",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE23A",
+        "to": "0xFFFFFFE1",
+        "type": "Data_Write",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE246",
+        "to": "0x00FF0001",
+        "type": "Data_Offset",
+        "target_name": "dword_FF0001"
+      },
+      {
+        "from": "0x00FFE24C",
+        "to": "0x00FF0001",
+        "type": "Data_Write",
+        "target_name": "dword_FF0001"
+      },
+      {
+        "from": "0x00FFE250",
+        "to": "0x00FF055A",
+        "type": "Data_Offset",
+        "target_name": "dword_FF055A"
+      },
+      {
+        "from": "0x00FFE256",
+        "to": "0x00FF055A",
+        "type": "Data_Write",
+        "target_name": "dword_FF055A"
+      },
+      {
+        "from": "0x00FFE260",
+        "to": "0x00FF055C",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE264",
+        "to": "0x00FF055B",
+        "type": "Data_Write",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE26A",
+        "to": "0x00FF055C",
+        "type": "Data_Write",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE26E",
+        "to": "0x00FF055C",
+        "type": "Data_Read",
+        "target_name": null
+      },
+      {
+        "from": "0x00FFE278",
+        "to": "0xFFFFFFE1",
+        "type": "Data_Write",
+        "target_name": null
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE288",
+    "end_ea": "0x00FFE2A8",
+    "size": 32,
+    "chunks": [
+      [
+        "0x00FFE288",
+        "0x00FFE2A8"
+      ]
+    ],
+    "instruction_count": 11,
+    "name": "sub_FFE288",
+    "asm_file": "functions/00FFE288_sub_FFE288.asm",
+    "caller_count": 1,
+    "callee_count": 1,
+    "data_ref_count": 0,
+    "callers": [
+      {
+        "from": "0x00FFE302",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x00FFE216",
+        "func": "sub_FFE216",
+        "func_ea": "0x00FFE216",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE2A8",
+    "end_ea": "0x00FFE388",
+    "size": 224,
+    "chunks": [
+      [
+        "0x00FFE2A8",
+        "0x00FFE388"
+      ]
+    ],
+    "instruction_count": 78,
+    "name": "sub_FFE2A8",
+    "asm_file": "functions/00FFE2A8_sub_FFE2A8.asm",
+    "caller_count": 1,
+    "callee_count": 4,
+    "data_ref_count": 0,
+    "callers": [
+      {
+        "from": "0x00FFE16A",
+        "func": "SubLoader_Entry",
+        "func_ea": "0x00FFE0FC",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x00FFE4AA",
+        "func": "sub_FFE4AA",
+        "func_ea": "0x00FFE4AA",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00FFE216",
+        "func": "sub_FFE216",
+        "func_ea": "0x00FFE216",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00FFE288",
+        "func": "sub_FFE288",
+        "func_ea": "0x00FFE288",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00FFE388",
+        "func": "sub_FFE388",
+        "func_ea": "0x00FFE388",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE388",
+    "end_ea": "0x00FFE42A",
+    "size": 162,
+    "chunks": [
+      [
+        "0x00FFE388",
+        "0x00FFE42A"
+      ]
+    ],
+    "instruction_count": 59,
+    "name": "sub_FFE388",
+    "asm_file": "functions/00FFE388_sub_FFE388.asm",
+    "caller_count": 1,
+    "callee_count": 0,
+    "data_ref_count": 2,
+    "callers": [
+      {
+        "from": "0x00FFE320",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [
+      {
+        "from": "0x00FFE406",
+        "to": "0x00FFDF80",
+        "type": "Data_Offset",
+        "target_name": "unk_FFDF80"
+      },
+      {
+        "from": "0x00FFE40C",
+        "to": "0x00FFDF80",
+        "type": "Data_Read",
+        "target_name": "unk_FFDF80"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE42A",
+    "end_ea": "0x00FFE458",
+    "size": 46,
+    "chunks": [
+      [
+        "0x00FFE42A",
+        "0x00FFE458"
+      ]
+    ],
+    "instruction_count": 21,
+    "name": "sub_FFE42A",
+    "asm_file": "functions/00FFE42A_sub_FFE42A.asm",
+    "caller_count": 1,
+    "callee_count": 0,
+    "data_ref_count": 3,
+    "callers": [
+      {
+        "from": "0x00FFE480",
+        "func": "sub_FFE458",
+        "func_ea": "0x00FFE458",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [
+      {
+        "from": "0x00FFE42C",
+        "to": "0x00FF0663",
+        "type": "Data_Offset",
+        "target_name": "byte_FF0663"
+      },
+      {
+        "from": "0x00FFE432",
+        "to": "0x00FF0663",
+        "type": "Data_Read",
+        "target_name": "byte_FF0663"
+      },
+      {
+        "from": "0x00FFE438",
+        "to": "0x00FF0663",
+        "type": "Data_Read",
+        "target_name": "byte_FF0663"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE458",
+    "end_ea": "0x00FFE4AA",
+    "size": 82,
+    "chunks": [
+      [
+        "0x00FFE458",
+        "0x00FFE4AA"
+      ]
+    ],
+    "instruction_count": 29,
+    "name": "sub_FFE458",
+    "asm_file": "functions/00FFE458_sub_FFE458.asm",
+    "caller_count": 1,
+    "callee_count": 4,
+    "data_ref_count": 1,
+    "callers": [
+      {
+        "from": "0x00FFE4F2",
+        "func": "sub_FFE4AA",
+        "func_ea": "0x00FFE4AA",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x00FFE588",
+        "func": "sub_FFE588",
+        "func_ea": "0x00FFE588",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00FFE570",
+        "func": "sub_FFE570",
+        "func_ea": "0x00FFE570",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00FFE42A",
+        "func": "sub_FFE42A",
+        "func_ea": "0x00FFE42A",
+        "type": "Code_Near_Call"
+      },
+      {
+        "to": "0x00FFE580",
+        "func": "sub_FFE580",
+        "func_ea": "0x00FFE580",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [
+      {
+        "from": "0x00FFE476",
+        "to": "0x00FF0663",
+        "type": "Data_Read",
+        "target_name": "byte_FF0663"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE4AA",
+    "end_ea": "0x00FFE53E",
+    "size": 148,
+    "chunks": [
+      [
+        "0x00FFE4AA",
+        "0x00FFE53E"
+      ]
+    ],
+    "instruction_count": 61,
+    "name": "sub_FFE4AA",
+    "asm_file": "functions/00FFE4AA_sub_FFE4AA.asm",
+    "caller_count": 1,
+    "callee_count": 1,
+    "data_ref_count": 0,
+    "callers": [
+      {
+        "from": "0x00FFE2BE",
+        "func": "sub_FFE2A8",
+        "func_ea": "0x00FFE2A8",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [
+      {
+        "to": "0x00FFE458",
+        "func": "sub_FFE458",
+        "func_ea": "0x00FFE458",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "data_refs": [],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE53E",
+    "end_ea": "0x00FFE550",
+    "size": 18,
+    "chunks": [
+      [
+        "0x00FFE53E",
+        "0x00FFE550"
+      ]
+    ],
+    "instruction_count": 5,
+    "name": "sub_FFE53E",
+    "asm_file": "functions/00FFE53E_sub_FFE53E.asm",
+    "caller_count": 1,
+    "callee_count": 0,
+    "data_ref_count": 2,
+    "callers": [
+      {
+        "from": "0x00FFE116",
+        "func": "SubLoader_Entry",
+        "func_ea": "0x00FFE0FC",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [
+      {
+        "from": "0x00FFE53E",
+        "to": "0x00FF0660",
+        "type": "Data_Read",
+        "target_name": "byte_FF0660"
+      },
+      {
+        "from": "0x00FFE548",
+        "to": "0x00FF0660",
+        "type": "Data_Write",
+        "target_name": "byte_FF0660"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE550",
+    "end_ea": "0x00FFE562",
+    "size": 18,
+    "chunks": [
+      [
+        "0x00FFE550",
+        "0x00FFE562"
+      ]
+    ],
+    "instruction_count": 5,
+    "name": "sub_FFE550",
+    "asm_file": "functions/00FFE550_sub_FFE550.asm",
+    "caller_count": 0,
+    "callee_count": 0,
+    "data_ref_count": 2,
+    "callers": [],
+    "callees": [],
+    "data_refs": [
+      {
+        "from": "0x00FFE550",
+        "to": "0x00FF0660",
+        "type": "Data_Read",
+        "target_name": "byte_FF0660"
+      },
+      {
+        "from": "0x00FFE55A",
+        "to": "0x00FF0660",
+        "type": "Data_Write",
+        "target_name": "byte_FF0660"
+      }
+    ],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE562",
+    "end_ea": "0x00FFE570",
+    "size": 14,
+    "chunks": [
+      [
+        "0x00FFE562",
+        "0x00FFE570"
+      ]
+    ],
+    "instruction_count": 5,
+    "name": "sub_FFE562",
+    "asm_file": "functions/00FFE562_sub_FFE562.asm",
+    "caller_count": 0,
+    "callee_count": 0,
+    "data_ref_count": 0,
+    "callers": [],
+    "callees": [],
+    "data_refs": [],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE570",
+    "end_ea": "0x00FFE580",
+    "size": 16,
+    "chunks": [
+      [
+        "0x00FFE570",
+        "0x00FFE580"
+      ]
+    ],
+    "instruction_count": 7,
+    "name": "sub_FFE570",
+    "asm_file": "functions/00FFE570_sub_FFE570.asm",
+    "caller_count": 1,
+    "callee_count": 0,
+    "data_ref_count": 0,
+    "callers": [
+      {
+        "from": "0x00FFE472",
+        "func": "sub_FFE458",
+        "func_ea": "0x00FFE458",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE580",
+    "end_ea": "0x00FFE588",
+    "size": 8,
+    "chunks": [
+      [
+        "0x00FFE580",
+        "0x00FFE588"
+      ]
+    ],
+    "instruction_count": 3,
+    "name": "sub_FFE580",
+    "asm_file": "functions/00FFE580_sub_FFE580.asm",
+    "caller_count": 1,
+    "callee_count": 0,
+    "data_ref_count": 0,
+    "callers": [
+      {
+        "from": "0x00FFE488",
+        "func": "sub_FFE458",
+        "func_ea": "0x00FFE458",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [],
+    "strings": []
+  },
+  {
+    "ea": "0x00FFE588",
+    "end_ea": "0x00FFE5AA",
+    "size": 34,
+    "chunks": [
+      [
+        "0x00FFE588",
+        "0x00FFE5AA"
+      ]
+    ],
+    "instruction_count": 9,
+    "name": "sub_FFE588",
+    "asm_file": "functions/00FFE588_sub_FFE588.asm",
+    "caller_count": 1,
+    "callee_count": 0,
+    "data_ref_count": 4,
+    "callers": [
+      {
+        "from": "0x00FFE468",
+        "func": "sub_FFE458",
+        "func_ea": "0x00FFE458",
+        "type": "Code_Near_Call"
+      }
+    ],
+    "callees": [],
+    "data_refs": [
+      {
+        "from": "0x00FFE588",
+        "to": "0x00FF0660",
+        "type": "Data_Read",
+        "target_name": "byte_FF0660"
+      },
+      {
+        "from": "0x00FFE58E",
+        "to": "0x00FF0660",
+        "type": "Data_Read",
+        "target_name": "byte_FF0660"
+      },
+      {
+        "from": "0x00FFE59C",
+        "to": "0x00FF0660",
+        "type": "Data_Write",
+        "target_name": "byte_FF0660"
+      },
+      {
+        "from": "0x00FFE5A2",
+        "to": "0x00FF0660",
+        "type": "Data_Write",
+        "target_name": "byte_FF0660"
+      }
+    ],
+    "strings": []
+  }
+]

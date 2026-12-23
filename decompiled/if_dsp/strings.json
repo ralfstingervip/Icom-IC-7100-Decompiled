@@ -1,0 +1,135 @@
+[
+  {
+    "ea": "0x11817BC6",
+    "length": 4,
+    "strtype": 0,
+    "value": "G=Y\r",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x11817BF7",
+    "length": 4,
+    "strtype": 0,
+    "value": ";F%e",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x11817C39",
+    "length": 4,
+    "strtype": 0,
+    "value": "p}?\n",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x11818620",
+    "length": 4,
+    "strtype": 0,
+    "value": "u8e?",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1181862C",
+    "length": 4,
+    "strtype": 0,
+    "value": "=Sl?",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x11818670",
+    "length": 6,
+    "strtype": 0,
+    "value": ":E\b>$T",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1181867B",
+    "length": 5,
+    "strtype": 0,
+    "value": "?:E\b>",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x11818BC4",
+    "length": 4,
+    "strtype": 0,
+    "value": "\tz;?",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x11819817",
+    "length": 4,
+    "strtype": 0,
+    "value": "@B^i",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182AFB8",
+    "length": 5,
+    "strtype": 0,
+    "value": "=\nW?",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182BDBE",
+    "length": 4,
+    "strtype": 0,
+    "value": "G=Y\r",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182BDEF",
+    "length": 4,
+    "strtype": 0,
+    "value": ";F%e",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182BE51",
+    "length": 4,
+    "strtype": 0,
+    "value": "p}?\n",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182C1E4",
+    "length": 4,
+    "strtype": 0,
+    "value": "u8e?",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182C1FC",
+    "length": 4,
+    "strtype": 0,
+    "value": "=Sl?",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182C2B0",
+    "length": 6,
+    "strtype": 0,
+    "value": ":E\b>$T",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182C2BB",
+    "length": 5,
+    "strtype": 0,
+    "value": "?:E\b>",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182C7B4",
+    "length": 4,
+    "strtype": 0,
+    "value": "\tz;?",
+    "xrefs_to": []
+  },
+  {
+    "ea": "0x1182CD7F",
+    "length": 4,
+    "strtype": 0,
+    "value": "@B^i",
+    "xrefs_to": []
+  }
+]

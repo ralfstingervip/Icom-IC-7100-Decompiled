@@ -1,0 +1,67 @@
+[
+  {
+    "name": "IO_EXT",
+    "class": "DATA",
+    "start_ea": "0x00FF0000",
+    "end_ea": "0x00FF0800",
+    "size": 2048,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 10,
+    "unknown_bytes": 2038,
+    "instruction_count": 0
+  },
+  {
+    "name": "RAM_LO",
+    "class": "BSS",
+    "start_ea": "0x00FFD000",
+    "end_ea": "0x00FFE0FC",
+    "size": 4348,
+    "bitness": 32,
+    "perm": 7,
+    "code_bytes": 0,
+    "data_bytes": 0,
+    "unknown_bytes": 4348,
+    "instruction_count": 0
+  },
+  {
+    "name": "LOADER",
+    "class": "CODE",
+    "start_ea": "0x00FFE0FC",
+    "end_ea": "0x00FFE5AA",
+    "size": 1198,
+    "bitness": 32,
+    "perm": 7,
+    "code_bytes": 1198,
+    "data_bytes": 0,
+    "unknown_bytes": 0,
+    "instruction_count": 430
+  },
+  {
+    "name": "RAM_HI",
+    "class": "BSS",
+    "start_ea": "0x00FFE5AA",
+    "end_ea": "0x00FFEFC0",
+    "size": 2582,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 0,
+    "unknown_bytes": 2582,
+    "instruction_count": 0
+  },
+  {
+    "name": "IO_REG",
+    "class": "DATA",
+    "start_ea": "0x00FFFE80",
+    "end_ea": "0x01000000",
+    "size": 384,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 0,
+    "unknown_bytes": 384,
+    "instruction_count": 0
+  }
+]

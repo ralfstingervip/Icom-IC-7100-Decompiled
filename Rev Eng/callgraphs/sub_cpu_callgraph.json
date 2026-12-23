@@ -1,0 +1,2859 @@
+{
+  "target": "sub_cpu",
+  "summary": {
+    "nodes": 209,
+    "edges": 95,
+    "raw_edges": 95,
+    "documented_functions_total": 210,
+    "extra_functions_not_in_ida_cg": 1,
+    "roots": 141,
+    "leaves": 171,
+    "isolated": 137,
+    "duplicate_name_groups": 0,
+    "unmapped_nodes": 0,
+    "unmapped_edges": 0,
+    "asymmetric_edges": 0,
+    "dummy_names_remaining": 0
+  },
+  "top_callees": [
+    {
+      "name": "memset",
+      "ea": "0x0000617E",
+      "in_degree": 5,
+      "out_degree": 0,
+      "doc_file": "runtime_library.md",
+      "description": "Fills a buffer (ER0, value R1L, count on the stack) from the end towards the start, long words in the middle and single bytes at both ends."
+    },
+    {
+      "name": "boot_link_poll_rx_byte",
+      "ea": "0x00001196",
+      "in_degree": 3,
+      "out_degree": 0,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Polled receive of one byte from the Main CPU into `*buf` (ER0). If P11 (request, active low) is high it returns 1 at once. Otherwise it routes P26 to RXD_2, enables SCI3_2 receive, drives PB5 low (ready), and waits for P11 to go high. If RDRF or OER is set it stores RDR in `*buf` and sets the result to 0 (else 1), clearing OER/FER/PER (`SSR &= 0xC7`) whenever any of RDRF/OER/FER/PER was set; finally it releases PB5 high, disables receive, returns P26 to port mode and returns the result in R0L."
+    },
+    {
+      "name": "boot_link_send_byte",
+      "ea": "0x00001200",
+      "in_degree": 3,
+      "out_degree": 1,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Polled transmit of one byte (R0L) to the Main CPU. Gives up silently if P11 is low; waits for P26 high, pulls P27 low as send request, and waits for the Main CPU to pull P26 low (if P11 falls meanwhile, releases P27, receives and discards one incoming byte via `0x1196`, and retries). Then switches P27 to TXD_2, enables SCI3_2 transmit, waits for TDRE, writes TDR and clears TDRE, waits for TEND, disables transmit, drives P27 high and returns P27 to port mode."
+    },
+    {
+      "name": "boot_memcmp",
+      "ea": "0x000016CC",
+      "in_degree": 3,
+      "out_degree": 0,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Compares two byte strings over a 16-bit length passed on the stack; returns 0 if equal, 1 at the first difference."
+    },
+    {
+      "name": "mul32",
+      "ea": "0x000060D4",
+      "in_degree": 3,
+      "out_degree": 0,
+      "doc_file": "runtime_library.md",
+      "description": "32 x 32 multiply returning the low 32 bits, built from three 16 x 16 products."
+    },
+    {
+      "name": "memcpy_fast",
+      "ea": "0x000060EC",
+      "in_degree": 3,
+      "out_degree": 0,
+      "doc_file": "runtime_library.md",
+      "description": "Copies ER2 bytes from ER0 to ER1, preserving ER0..ER3 (used by `0x6154` to recover the destination pointer). Aligns destination to even first (assumes ER2 > 0 if ER1 is odd), then moves long words and an optional trailing word — directly when ER0 is even, or assembled from byte reads when ER0 is odd — plus a final odd byte. The byte count in ER2 is a hidden argument in the Ghidra C."
+    },
+    {
+      "name": "boot_send_error_and_hang",
+      "ea": "0x00001272",
+      "in_degree": 2,
+      "out_degree": 1,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Sends the five characters `ERROR` and loops forever; the only way out is a hardware reset by the Main CPU."
+    },
+    {
+      "name": "boot_update_mode",
+      "ea": "0x00001674",
+      "in_degree": 2,
+      "out_degree": 4,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Update mode, never returns. Disables interrupts, sets up the link, waits for the target ID, receives the RAM loader, then calls it at `0xFFE0FC` with the current cipher state in R0L and counter in R0H. Any failure sends `ERROR`. Also entered from the running application by the `FB 02 FE` command."
+    },
+    {
+      "name": "port_init_run",
+      "ea": "0x0000171E",
+      "in_degree": 2,
+      "out_degree": 0,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Sets data and direction registers of all ports for normal operation: P1 dir `E8`, P2 `84`/`9D` (P27 and P22 high), P3 `80`/`BF`, P5 `00`/`3F`, P6 `40`/`C0` (P66 high = DDS held in reset), PB `30`/`F1`, the rest inputs. Used by boot update mode and again by the application after wake-up."
+    },
+    {
+      "name": "bcd_byte_to_bin",
+      "ea": "0x000041D8",
+      "in_degree": 2,
+      "out_degree": 0,
+      "doc_file": "runtime_library.md",
+      "description": "Converts one packed BCD byte (0..99) to binary with shifts and adds."
+    },
+    {
+      "name": "bcd4_to_bin",
+      "ea": "0x000041EA",
+      "in_degree": 2,
+      "out_degree": 0,
+      "doc_file": "runtime_library.md",
+      "description": "Converts two packed BCD bytes at ER0, high byte first, to 0..9999; works on both bytes in parallel in one 16-bit register."
+    },
+    {
+      "name": "freq_to_band_index",
+      "ea": "0x00004462",
+      "in_degree": 2,
+      "out_degree": 0,
+      "doc_file": "synthesizer_and_tx_control.md",
+      "description": "Returns the row 0..8 of the VCO table for a frequency in Hz, using the limits 15, 30, 60, 74.8, 108, 115.513, 148.000001 and 400 MHz; starts from the middle entry to save compares."
+    },
+    {
+      "name": "link_get_state",
+      "ea": "0x000044F4",
+      "in_degree": 2,
+      "out_degree": 0,
+      "doc_file": "main_link_and_system.md",
+      "description": "Returns the link state byte `FFE285`: 0 idle, 1 receiving, 2 sending, 3 receive overrun."
+    },
+    {
+      "name": "link_receive_frame",
+      "ea": "0x0000455C",
+      "in_degree": 2,
+      "out_degree": 1,
+      "doc_file": "main_link_and_system.md",
+      "description": "Waits for an idle link (`FFE285 == 0`), arms DTC descriptor `FFEF68` for up to 21 bytes into `FFE26A`, routes P26 to RXD_2, enables SCI3_2 RIE/RE, drives PB5 low and waits until P11 returns high or overrun (`FFE285 == 3`). Releases PB5, disables RE, returns P26 to port mode, disarms the DTC, stores `21 - remaining` in `FFE284`, checks length >= 3, first byte `FB`/`FC`, last byte `FE` and no overrun, dispatches via `0x4982`, and resets `FFE285` to 0. Returns 1 = invalid, 2 = wake-up command, 3 = update command, 4 = parameters stored."
+    },
+    {
+      "name": "link_send_frame",
+      "ea": "0x000049B6",
+      "in_degree": 2,
+      "out_degree": 0,
+      "doc_file": "main_link_and_system.md",
+      "description": "Starts a DTC transmission (descriptor `FFEF74`) of `len` (R1L) bytes from `buf` (ER0). Requires no pending IRQ1 request (`FFE1D5 == 0`) and P26 high; arms DTC, pulls P27 low, waits for P26 low (or `FFE1D5 != 0`), then sets link state 2, routes P27 to TXD_2 and enables SCI3_2 TIE/TE. Returns 1 if started, 0 if refused or interrupted by an incoming request (P27 released high, DTC disarmed)."
+    }
+  ],
+  "top_callers": [
+    {
+      "name": "app_main",
+      "ea": "0x00004272",
+      "out_degree": 16,
+      "in_degree": 1,
+      "doc_file": "main_link_and_system.md",
+      "description": "Standby loop and main loop. Sleeps in software standby with IRQ1 enabled until a frame `FB 01 FE` arrives, then initialises ports, timer, TX-line cache, diode scan, band-edge copy, D/A and serial input, sets all \"force update\" flags plus the \"no frequency yet\" TX block, and runs the eight-step main loop forever. The C listing shows the loop tail at 0x4B0A as part of this function."
+    },
+    {
+      "name": "boot_receive_ram_loader",
+      "ea": "0x00001452",
+      "out_degree": 7,
+      "in_degree": 1,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Seven-step state machine for the handshake in the table above: echo, seed, mode code, version check, length, then decrypting the RAM loader into `0xFFE0FC`. When complete it copies the flash routines to `0xFFDF80` and the block table to `0xFFE5FC`, erases all application blocks and answers `0xAA`. Returns 0 on success and 1 on timeout; a rejected mode code or version and an erase failure do not return, they send `0xFF` and hang in `0x1272` (`ERROR`)."
+    },
+    {
+      "name": "lo1_lo3_program",
+      "ea": "0x00004E06",
+      "out_degree": 6,
+      "in_degree": 2,
+      "doc_file": "synthesizer_and_tx_control.md",
+      "description": "Contains three parts. 0x4E06: snapshot for the third LO and jump to 0x526C. 0x4E36: first LO, computes FTW = round(LO1/N * 2^32 / 372.096 MHz) with N = 2, 4 or 8, picks the amplitude, writes only changed registers to the AD995x and only changed VCO/divider pins. 0x526C: third LO, computes round(LO3 * 2^28 / 10.336 MHz) around 419 kHz with CW pitch and RTTY terms, writes it to the idle AD9833 frequency register and toggles the select bit, or sets sleep in WFM. Returns without writing when nothing changed."
+    },
+    {
+      "name": "synth_task",
+      "ea": "0x00004D80",
+      "out_degree": 5,
+      "in_degree": 1,
+      "doc_file": "synthesizer_and_tx_control.md",
+      "description": "Main-loop step. If initialisation was requested, drops the TX lines and runs `synth_init`. Then, if tuning data is pending and the synthesizer is up, applies the parameters and programs the first and third LO unless the parameter step defers the change."
+    },
+    {
+      "name": "send_status_report",
+      "ea": "0x00005738",
+      "out_degree": 5,
+      "in_degree": 1,
+      "doc_file": "main_link_and_system.md",
+      "description": "If a report is pending and the link idle, builds the `FC` frame: sub-code 00 with diode bytes, version digits picked from `SX3393 SUB V3.41-E00` and `1.00-E00` and 16 zero bytes, or sub-code 20 with the port 6 byte, then sends it. On failure the pending bit is set again; on success the request bits are cleared."
+    },
+    {
+      "name": "boot_update_mode",
+      "ea": "0x00001674",
+      "out_degree": 4,
+      "in_degree": 2,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Update mode, never returns. Disables interrupts, sets up the link, waits for the target ID, receives the RAM loader, then calls it at `0xFFE0FC` with the current cipher state in R0L and counter in R0H. Any failure sends `ERROR`. Also entered from the running application by the `FB 02 FE` command."
+    },
+    {
+      "name": "apply_tuning_parameters",
+      "ea": "0x000054BE",
+      "out_degree": 4,
+      "in_degree": 1,
+      "doc_file": "synthesizer_and_tx_control.md",
+      "description": "Converts the received BCD parameters to binary working values with range checks (mode <= 10, tone indices < 3, pitch 300..900 else 600), updates the band index and the TX and mode state. Returns 1 to proceed with programming, or 0 after requesting that the TX lines be dropped first, when they are active but TX is no longer allowed."
+    },
+    {
+      "name": "app_reset",
+      "ea": "0x00006324",
+      "out_degree": 4,
+      "in_degree": 0,
+      "doc_file": "main_link_and_system.md",
+      "description": "Application entry called by the boot ROM: routes P11 to IRQ1, sets all nine interrupt priority registers to `0xFF`, clears pending IRQs, initialises the link and DTC, zeroes the working RAM, loads the standby port state and calls `app_main`."
+    },
+    {
+      "name": "boot_reset",
+      "ea": "0x000010D2",
+      "out_degree": 3,
+      "in_degree": 0,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Reset entry: SP = 0xFFFF80, un-gates the watchdog module, rewrites its control registers (TCSRWD `97 A3 87`, TMWD `F7 F8`) and gates it again, starts the crystal and selects it as system clock, then checks the application signature. Valid: jumps through `0x17FFC` to the application reset. Invalid: port setup and endless update mode."
+    },
+    {
+      "name": "boot_match_target_id",
+      "ea": "0x000012E4",
+      "out_degree": 3,
+      "in_degree": 1,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Takes one received byte, shifts it into a 9-byte window and compares the window with `ICOM3393S`. On a match it answers `0x55` and returns 0; otherwise returns 1."
+    },
+    {
+      "name": "bcd10_to_bin",
+      "ea": "0x00004248",
+      "out_degree": 3,
+      "in_degree": 1,
+      "doc_file": "runtime_library.md",
+      "description": "Converts five packed BCD bytes (up to 10 digits) to a 32-bit value: first byte x 100,000,000 plus the remaining eight digits. Turns the received frequency into Hz."
+    },
+    {
+      "name": "synth_init",
+      "ea": "0x00004C4C",
+      "out_degree": 3,
+      "in_degree": 1,
+      "doc_file": "synthesizer_and_tx_control.md",
+      "description": "Releases the AD995x from reset (P66), loads its six registers from 0x6276, applies them, turns all VCO/divider pins off, sends the eight AD9833 start-up words from 0x6266, and marks both cached tuning words invalid so that the next tune rewrites them."
+    },
+    {
+      "name": "boot_link_rx_byte_timeout",
+      "ea": "0x000012AC",
+      "out_degree": 2,
+      "in_degree": 1,
+      "doc_file": "boot_and_flash_update.md",
+      "description": "Polls `0x1196` up to 400,000 times with a short delay between attempts; stores the byte and returns 0, or returns 1 on timeout."
+    },
+    {
+      "name": "bcd8_to_bin",
+      "ea": "0x00004222",
+      "out_degree": 2,
+      "in_degree": 1,
+      "doc_file": "runtime_library.md",
+      "description": "Converts four packed BCD bytes to a 32-bit value: first pair x 10,000 plus second pair."
+    },
+    {
+      "name": "poll_main_request",
+      "ea": "0x00004AF0",
+      "out_degree": 2,
+      "in_degree": 1,
+      "doc_file": "main_link_and_system.md",
+      "description": "If IRQ1 has flagged a request, receives and stores the frame; when it was `FB 02 FE`, calls the boot ROM's update mode and never comes back."
+    }
+  ],
+  "nodes": {
+    "vec_001_unused": {
+      "ea": "0x00000572",
+      "orig_name": "Boot_Vec_001",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 1 via `0x17FFC`, RTE) for the first of the four reserved slots that follow reset; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_002_unused": {
+      "ea": "0x0000058C",
+      "orig_name": "Boot_Vec_002",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 2 via `0x17FFC`, RTE) for the second of the four reserved slots that follow reset; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_003_unused": {
+      "ea": "0x000005A6",
+      "orig_name": "Boot_Vec_003",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 3 via `0x17FFC`, RTE) for the third of the four reserved slots that follow reset; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_004_unused": {
+      "ea": "0x000005C0",
+      "orig_name": "Boot_Vec_004",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 4 via `0x17FFC`, RTE) for the fourth of the four reserved slots that follow reset; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_005_unused": {
+      "ea": "0x000005DA",
+      "orig_name": "Boot_Vec_005",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 5 via `0x17FFC`, RTE) for a CPU system vector (exact source not readable in the manual text); the application points it at its empty default handler.",
+      "confidence": "med",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_006_unused": {
+      "ea": "0x000005F4",
+      "orig_name": "Boot_Vec_006",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 6 via `0x17FFC`, RTE) for the CPU system vector directly before NMI (exact source not readable in the manual text); the application points it at its empty default handler.",
+      "confidence": "med",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_007_unused": {
+      "ea": "0x0000060E",
+      "orig_name": "Boot_Vec_007",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 7 via `0x17FFC`, RTE) for the NMI pin; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_008_unused": {
+      "ea": "0x00000628",
+      "orig_name": "Boot_Vec_008",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 8 via `0x17FFC`, RTE) for the software trap instruction TRAPA, first of its four vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_009_unused": {
+      "ea": "0x00000642",
+      "orig_name": "Boot_Vec_009",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 9 via `0x17FFC`, RTE) for the software trap instruction TRAPA, second of its four vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_010_unused": {
+      "ea": "0x0000065C",
+      "orig_name": "Boot_Vec_010",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 10 via `0x17FFC`, RTE) for the software trap instruction TRAPA, third of its four vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_011_unused": {
+      "ea": "0x00000676",
+      "orig_name": "Boot_Vec_011",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 11 via `0x17FFC`, RTE) for the software trap instruction TRAPA, fourth of its four vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_012_unused": {
+      "ea": "0x00000690",
+      "orig_name": "Boot_Vec_012",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 12 via `0x17FFC`, RTE) for the first reserved slot between the TRAPA and flash vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_013_unused": {
+      "ea": "0x000006AA",
+      "orig_name": "Boot_Vec_013",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 13 via `0x17FFC`, RTE) for the second reserved slot between the TRAPA and flash vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_014_unused": {
+      "ea": "0x000006C4",
+      "orig_name": "Boot_Vec_014",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 14 via `0x17FFC`, RTE) for the third reserved slot between the TRAPA and flash vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_015_unused": {
+      "ea": "0x000006DE",
+      "orig_name": "Boot_Vec_015",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 15 via `0x17FFC`, RTE) for the fourth reserved slot between the TRAPA and flash vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_016_unused": {
+      "ea": "0x000006F8",
+      "orig_name": "Boot_Vec_016",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 16 via `0x17FFC`, RTE) for the flash controller's busy-access interrupt (IFMBSYA); the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_017_unused": {
+      "ea": "0x00000712",
+      "orig_name": "Boot_Vec_017",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 17 via `0x17FFC`, RTE) for the flash controller's ready interrupt (IFLRDY); the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_018_unused": {
+      "ea": "0x0000072C",
+      "orig_name": "Boot_Vec_018",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 18 via `0x17FFC`, RTE) for the watchdog's interval interrupt (IWDT); the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_019_unused": {
+      "ea": "0x00000746",
+      "orig_name": "Boot_Vec_019",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 19 via `0x17FFC`, RTE) for low-voltage detector stage one (ILVINT1); the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_020_unused": {
+      "ea": "0x00000760",
+      "orig_name": "Boot_Vec_020",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 20 via `0x17FFC`, RTE) for low-voltage detector stage two (ILVINT2); the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_021_unused": {
+      "ea": "0x0000077A",
+      "orig_name": "Boot_Vec_021",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 21 via `0x17FFC`, RTE) for the clock generator's automatic clock switch (ICKSW); the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_022_unused": {
+      "ea": "0x00000794",
+      "orig_name": "Boot_Vec_022",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 22 via `0x17FFC`, RTE) for external interrupt pin zero; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_irq1_main_request": {
+      "ea": "0x000007AE",
+      "orig_name": "Boot_Vec_023",
+      "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 23 of the application vector table via `0x17FFC`, calls it, then RTE. Routes external interrupt pin one (P11, the Main CPU's request line) to the live handler `0x42B6`, which only sets a flag; the SPI frame itself is read later in the main loop.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_024_unused": {
+      "ea": "0x000007C8",
+      "orig_name": "Boot_Vec_024",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 24 via `0x17FFC`, RTE) for external interrupt pin two; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_025_unused": {
+      "ea": "0x000007E2",
+      "orig_name": "Boot_Vec_025",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 25 via `0x17FFC`, RTE) for external interrupt pin three; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_026_unused": {
+      "ea": "0x000007FC",
+      "orig_name": "Boot_Vec_026",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 26 via `0x17FFC`, RTE) for external interrupt pin four; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_027_unused": {
+      "ea": "0x00000816",
+      "orig_name": "Boot_Vec_027",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 27 via `0x17FFC`, RTE) for external interrupt pin five; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_028_unused": {
+      "ea": "0x00000830",
+      "orig_name": "Boot_Vec_028",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 28 via `0x17FFC`, RTE) for external interrupt pin six; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_029_unused": {
+      "ea": "0x0000084A",
+      "orig_name": "Boot_Vec_029",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 29 via `0x17FFC`, RTE) for external interrupt pin seven; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_030_unused": {
+      "ea": "0x00000864",
+      "orig_name": "Boot_Vec_030",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 30 via `0x17FFC`, RTE) for A/D unit one, conversion end; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_031_unused": {
+      "ea": "0x0000087E",
+      "orig_name": "Boot_Vec_031",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 31 via `0x17FFC`, RTE) for A/D unit one, compare condition; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_032_unused": {
+      "ea": "0x00000898",
+      "orig_name": "Boot_Vec_032",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 32 via `0x17FFC`, RTE) for A/D unit two (absent on this part); the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_033_unused": {
+      "ea": "0x000008B2",
+      "orig_name": "Boot_Vec_033",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 33 via `0x17FFC`, RTE) for the DTC software-activated transfer end; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_034_unused": {
+      "ea": "0x000008CC",
+      "orig_name": "Boot_Vec_034",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 34 via `0x17FFC`, RTE) for the reserved slot between the DTC and event-link vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_035_unused": {
+      "ea": "0x000008E6",
+      "orig_name": "Boot_Vec_035",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 35 via `0x17FFC`, RTE) for event link controller, event one; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_036_unused": {
+      "ea": "0x00000900",
+      "orig_name": "Boot_Vec_036",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 36 via `0x17FFC`, RTE) for event link controller, event two; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_037_unused": {
+      "ea": "0x0000091A",
+      "orig_name": "Boot_Vec_037",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 37 via `0x17FFC`, RTE) for serial channel SCI3_1, receive error; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_038_unused": {
+      "ea": "0x00000934",
+      "orig_name": "Boot_Vec_038",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 38 via `0x17FFC`, RTE) for serial channel SCI3_1, receive full; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_039_unused": {
+      "ea": "0x0000094E",
+      "orig_name": "Boot_Vec_039",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 39 via `0x17FFC`, RTE) for serial channel SCI3_1, transmit empty; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_040_unused": {
+      "ea": "0x00000968",
+      "orig_name": "Boot_Vec_040",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 40 via `0x17FFC`, RTE) for serial channel SCI3_1, transmit end; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_sci3_2_rx_error": {
+      "ea": "0x00000982",
+      "orig_name": "Boot_Vec_041",
+      "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 41 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_2 receive error (Main CPU link) to `0x44FA`, which records an overrun.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_sci3_2_rx_full": {
+      "ea": "0x0000099C",
+      "orig_name": "Boot_Vec_042",
+      "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 42 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_2 receive full to `0x44FA`; because the DTC serves each byte, this only fires when the 21-byte DTC count is exhausted.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_sci3_2_tx_empty": {
+      "ea": "0x000009B6",
+      "orig_name": "Boot_Vec_043",
+      "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 43 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_2 transmit empty to `0x4522`, reached once the DTC has loaded the last byte of a reply.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_sci3_2_tx_end": {
+      "ea": "0x000009D0",
+      "orig_name": "Boot_Vec_044",
+      "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 44 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_2 transmit end to `0x453A`, which releases the link after a reply.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_sci3_3_rx_error": {
+      "ea": "0x000009EA",
+      "orig_name": "Boot_Vec_045",
+      "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 45 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_3 receive error (external 9600 baud input) to `0x5A46`, where the bad byte is dropped.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_sci3_3_rx_full": {
+      "ea": "0x00000A04",
+      "orig_name": "Boot_Vec_046",
+      "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 46 of the application vector table via `0x17FFC`, calls it, then RTE. Routes serial channel SCI3_3 receive full to `0x5A46`, which stores the byte in the 60-byte ring.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_047_unused": {
+      "ea": "0x00000A1E",
+      "orig_name": "Boot_Vec_047",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 47 via `0x17FFC`, RTE) for serial channel SCI3_3, transmit empty (this channel only receives); the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_048_unused": {
+      "ea": "0x00000A38",
+      "orig_name": "Boot_Vec_048",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 48 via `0x17FFC`, RTE) for serial channel SCI3_3, transmit end; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_049_unused": {
+      "ea": "0x00000A52",
+      "orig_name": "Boot_Vec_049",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 49 via `0x17FFC`, RTE) for the first of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_050_unused": {
+      "ea": "0x00000A6C",
+      "orig_name": "Boot_Vec_050",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 50 via `0x17FFC`, RTE) for the second of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_051_unused": {
+      "ea": "0x00000A86",
+      "orig_name": "Boot_Vec_051",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 51 via `0x17FFC`, RTE) for the third of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_052_unused": {
+      "ea": "0x00000AA0",
+      "orig_name": "Boot_Vec_052",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 52 via `0x17FFC`, RTE) for the fourth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_053_unused": {
+      "ea": "0x00000ABA",
+      "orig_name": "Boot_Vec_053",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 53 via `0x17FFC`, RTE) for the fifth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_054_unused": {
+      "ea": "0x00000AD4",
+      "orig_name": "Boot_Vec_054",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 54 via `0x17FFC`, RTE) for the sixth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_055_unused": {
+      "ea": "0x00000AEE",
+      "orig_name": "Boot_Vec_055",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 55 via `0x17FFC`, RTE) for the seventh of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_056_unused": {
+      "ea": "0x00000B08",
+      "orig_name": "Boot_Vec_056",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 56 via `0x17FFC`, RTE) for the eighth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_057_unused": {
+      "ea": "0x00000B22",
+      "orig_name": "Boot_Vec_057",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 57 via `0x17FFC`, RTE) for the ninth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_058_unused": {
+      "ea": "0x00000B3C",
+      "orig_name": "Boot_Vec_058",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 58 via `0x17FFC`, RTE) for the tenth of ten reserved slots between the serial and IIC2/SSU vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_059_unused": {
+      "ea": "0x00000B56",
+      "orig_name": "Boot_Vec_059",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 59 via `0x17FFC`, RTE) for the IIC2/SSU block, error and stop conditions; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_060_unused": {
+      "ea": "0x00000B70",
+      "orig_name": "Boot_Vec_060",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 60 via `0x17FFC`, RTE) for the IIC2/SSU block, receive full; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_061_unused": {
+      "ea": "0x00000B8A",
+      "orig_name": "Boot_Vec_061",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 61 via `0x17FFC`, RTE) for the IIC2/SSU block, transmit empty; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_062_unused": {
+      "ea": "0x00000BA4",
+      "orig_name": "Boot_Vec_062",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 62 via `0x17FFC`, RTE) for the IIC2/SSU block, transmit end; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_063_unused": {
+      "ea": "0x00000BBE",
+      "orig_name": "Boot_Vec_063",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 63 via `0x17FFC`, RTE) for the first of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_064_unused": {
+      "ea": "0x00000BD8",
+      "orig_name": "Boot_Vec_064",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 64 via `0x17FFC`, RTE) for the second of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_065_unused": {
+      "ea": "0x00000BF2",
+      "orig_name": "Boot_Vec_065",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 65 via `0x17FFC`, RTE) for the third of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_066_unused": {
+      "ea": "0x00000C0C",
+      "orig_name": "Boot_Vec_066",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 66 via `0x17FFC`, RTE) for the fourth of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_067_unused": {
+      "ea": "0x00000C26",
+      "orig_name": "Boot_Vec_067",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 67 via `0x17FFC`, RTE) for the fifth of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_068_unused": {
+      "ea": "0x00000C40",
+      "orig_name": "Boot_Vec_068",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 68 via `0x17FFC`, RTE) for the sixth of six reserved slots between the IIC2/SSU and timer vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_069_unused": {
+      "ea": "0x00000C5A",
+      "orig_name": "Boot_Vec_069",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 69 via `0x17FFC`, RTE) for Timer RA and the hardware LIN unit; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_070_unused": {
+      "ea": "0x00000C74",
+      "orig_name": "Boot_Vec_070",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 70 via `0x17FFC`, RTE) for Timer RB underflow; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_timer_rc_tick": {
+      "ea": "0x00000C8E",
+      "orig_name": "Boot_Vec_071",
+      "description": "Interrupt trampoline: saves ER0/ER1, fetches entry 71 of the application vector table via `0x17FFC`, calls it, then RTE. Routes Timer RC compare match A to `0x437E`, the 0.5 ms software time base.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_072_unused": {
+      "ea": "0x00000CA8",
+      "orig_name": "Boot_Vec_072",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 72 via `0x17FFC`, RTE) for Timer RC compare match B; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_073_unused": {
+      "ea": "0x00000CC2",
+      "orig_name": "Boot_Vec_073",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 73 via `0x17FFC`, RTE) for Timer RC compare match C; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_074_unused": {
+      "ea": "0x00000CDC",
+      "orig_name": "Boot_Vec_074",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 74 via `0x17FFC`, RTE) for Timer RC compare match D; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_075_unused": {
+      "ea": "0x00000CF6",
+      "orig_name": "Boot_Vec_075",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 75 via `0x17FFC`, RTE) for Timer RC overflow; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_076_unused": {
+      "ea": "0x00000D10",
+      "orig_name": "Boot_Vec_076",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 76 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, compare match A; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_077_unused": {
+      "ea": "0x00000D2A",
+      "orig_name": "Boot_Vec_077",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 77 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, compare match B; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_078_unused": {
+      "ea": "0x00000D44",
+      "orig_name": "Boot_Vec_078",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 78 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, compare match C; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_079_unused": {
+      "ea": "0x00000D5E",
+      "orig_name": "Boot_Vec_079",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 79 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, compare match D; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_080_unused": {
+      "ea": "0x00000D78",
+      "orig_name": "Boot_Vec_080",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 80 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, overflow; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_081_unused": {
+      "ea": "0x00000D92",
+      "orig_name": "Boot_Vec_081",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 81 via `0x17FFC`, RTE) for Timer RD unit zero, channel zero, underflow; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_082_unused": {
+      "ea": "0x00000DAC",
+      "orig_name": "Boot_Vec_082",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 82 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, compare match A; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_083_unused": {
+      "ea": "0x00000DC6",
+      "orig_name": "Boot_Vec_083",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 83 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, compare match B; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_084_unused": {
+      "ea": "0x00000DE0",
+      "orig_name": "Boot_Vec_084",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 84 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, compare match C; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_085_unused": {
+      "ea": "0x00000DFA",
+      "orig_name": "Boot_Vec_085",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 85 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, compare match D; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_086_unused": {
+      "ea": "0x00000E14",
+      "orig_name": "Boot_Vec_086",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 86 via `0x17FFC`, RTE) for Timer RD unit zero, channel one, overflow; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_087_unused": {
+      "ea": "0x00000E2E",
+      "orig_name": "Boot_Vec_087",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 87 via `0x17FFC`, RTE) for Timer RD unit one, channel two, compare match A; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_088_unused": {
+      "ea": "0x00000E48",
+      "orig_name": "Boot_Vec_088",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 88 via `0x17FFC`, RTE) for Timer RD unit one, channel two, compare match B; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_089_unused": {
+      "ea": "0x00000E62",
+      "orig_name": "Boot_Vec_089",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 89 via `0x17FFC`, RTE) for Timer RD unit one, channel two, compare match C; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_090_unused": {
+      "ea": "0x00000E7C",
+      "orig_name": "Boot_Vec_090",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 90 via `0x17FFC`, RTE) for Timer RD unit one, channel two, compare match D; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_091_unused": {
+      "ea": "0x00000E96",
+      "orig_name": "Boot_Vec_091",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 91 via `0x17FFC`, RTE) for Timer RD unit one, channel two, overflow; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_092_unused": {
+      "ea": "0x00000EB0",
+      "orig_name": "Boot_Vec_092",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 92 via `0x17FFC`, RTE) for Timer RD unit one, channel two, underflow; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_093_unused": {
+      "ea": "0x00000ECA",
+      "orig_name": "Boot_Vec_093",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 93 via `0x17FFC`, RTE) for Timer RD unit one, channel three, compare match A; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_094_unused": {
+      "ea": "0x00000EE4",
+      "orig_name": "Boot_Vec_094",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 94 via `0x17FFC`, RTE) for Timer RD unit one, channel three, compare match B; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_095_unused": {
+      "ea": "0x00000EFE",
+      "orig_name": "Boot_Vec_095",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 95 via `0x17FFC`, RTE) for Timer RD unit one, channel three, compare match C; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_096_unused": {
+      "ea": "0x00000F18",
+      "orig_name": "Boot_Vec_096",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 96 via `0x17FFC`, RTE) for Timer RD unit one, channel three, compare match D; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_097_unused": {
+      "ea": "0x00000F32",
+      "orig_name": "Boot_Vec_097",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 97 via `0x17FFC`, RTE) for Timer RD unit one, channel three, overflow; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_098_unused": {
+      "ea": "0x00000F4C",
+      "orig_name": "Boot_Vec_098",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 98 via `0x17FFC`, RTE) for the first reserved slot after the Timer RD vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_099_unused": {
+      "ea": "0x00000F66",
+      "orig_name": "Boot_Vec_099",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 99 via `0x17FFC`, RTE) for the second reserved slot after the Timer RD vectors; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_100_unused": {
+      "ea": "0x00000F80",
+      "orig_name": "Boot_Vec_100",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 100 via `0x17FFC`, RTE) for Timer RE (clock), seconds; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_101_unused": {
+      "ea": "0x00000F9A",
+      "orig_name": "Boot_Vec_101",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 101 via `0x17FFC`, RTE) for Timer RE (clock), minutes; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_102_unused": {
+      "ea": "0x00000FB4",
+      "orig_name": "Boot_Vec_102",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 102 via `0x17FFC`, RTE) for Timer RE (clock), hours; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_103_unused": {
+      "ea": "0x00000FCE",
+      "orig_name": "Boot_Vec_103",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 103 via `0x17FFC`, RTE) for Timer RE (clock), day change; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_104_unused": {
+      "ea": "0x00000FE8",
+      "orig_name": "Boot_Vec_104",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 104 via `0x17FFC`, RTE) for Timer RE (clock), week change; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_105_unused": {
+      "ea": "0x00001002",
+      "orig_name": "Boot_Vec_105",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 105 via `0x17FFC`, RTE) for the slot after the Timer RE week vector (source not identified in the manual text); the application points it at its empty default handler.",
+      "confidence": "med",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_106_unused": {
+      "ea": "0x0000101C",
+      "orig_name": "Boot_Vec_106",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 106 via `0x17FFC`, RTE) for the first of three reserved slots before Timer RG; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_107_unused": {
+      "ea": "0x00001036",
+      "orig_name": "Boot_Vec_107",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 107 via `0x17FFC`, RTE) for the second of three reserved slots before Timer RG; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_108_unused": {
+      "ea": "0x00001050",
+      "orig_name": "Boot_Vec_108",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 108 via `0x17FFC`, RTE) for the third of three reserved slots before Timer RG; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_109_unused": {
+      "ea": "0x0000106A",
+      "orig_name": "Boot_Vec_109",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 109 via `0x17FFC`, RTE) for Timer RG compare match A; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_110_unused": {
+      "ea": "0x00001084",
+      "orig_name": "Boot_Vec_110",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 110 via `0x17FFC`, RTE) for Timer RG compare match B; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_111_unused": {
+      "ea": "0x0000109E",
+      "orig_name": "Boot_Vec_111",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 111 via `0x17FFC`, RTE) for Timer RG overflow; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_112_unused": {
+      "ea": "0x000010B8",
+      "orig_name": "Boot_Vec_112",
+      "description": "Interrupt trampoline (save ER0/ER1, call application vector 112 via `0x17FFC`, RTE) for Timer RG underflow, the last vector; the application points it at its empty default handler.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "boot_reset": {
+      "ea": "0x000010D2",
+      "orig_name": "Boot_Vec_000_Reset",
+      "description": "Reset entry: SP = 0xFFFF80, un-gates the watchdog module, rewrites its control registers (TCSRWD `97 A3 87`, TMWD `F7 F8`) and gates it again, starts the crystal and selects it as system clock, then checks the application signature. Valid: jumps through `0x17FFC` to the application reset. Invalid: port setup and endless update mode.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 3,
+      "callers": [],
+      "callees": [
+        "boot_app_signature_differs",
+        "boot_update_mode",
+        "port_init_run"
+      ]
+    },
+    "boot_app_signature_differs": {
+      "ea": "0x00001176",
+      "orig_name": "sub_1176",
+      "description": "Compares 9 bytes at `0x17FF0` with the boot ROM's own `Icom Inc` string at `0x540`; returns 0 when the application image is complete, 1 otherwise.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "boot_reset"
+      ],
+      "callees": [
+        "boot_memcmp"
+      ]
+    },
+    "boot_link_poll_rx_byte": {
+      "ea": "0x00001196",
+      "orig_name": "sub_1196",
+      "description": "Polled receive of one byte from the Main CPU into `*buf` (ER0). If P11 (request, active low) is high it returns 1 at once. Otherwise it routes P26 to RXD_2, enables SCI3_2 receive, drives PB5 low (ready), and waits for P11 to go high. If RDRF or OER is set it stores RDR in `*buf` and sets the result to 0 (else 1), clearing OER/FER/PER (`SSR &= 0xC7`) whenever any of RDRF/OER/FER/PER was set; finally it releases PB5 high, disables receive, returns P26 to port mode and returns the result in R0L.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "boot_link_rx_byte_timeout",
+        "boot_link_send_byte",
+        "boot_match_target_id"
+      ],
+      "callees": []
+    },
+    "boot_link_send_byte": {
+      "ea": "0x00001200",
+      "orig_name": "sub_1200",
+      "description": "Polled transmit of one byte (R0L) to the Main CPU. Gives up silently if P11 is low; waits for P26 high, pulls P27 low as send request, and waits for the Main CPU to pull P26 low (if P11 falls meanwhile, releases P27, receives and discards one incoming byte via `0x1196`, and retries). Then switches P27 to TXD_2, enables SCI3_2 transmit, waits for TDRE, writes TDR and clears TDRE, waits for TEND, disables transmit, drives P27 high and returns P27 to port mode.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 3,
+      "out_degree": 1,
+      "callers": [
+        "boot_match_target_id",
+        "boot_receive_ram_loader",
+        "boot_send_error_and_hang"
+      ],
+      "callees": [
+        "boot_link_poll_rx_byte"
+      ]
+    },
+    "boot_send_error_and_hang": {
+      "ea": "0x00001272",
+      "orig_name": "sub_1272",
+      "description": "Sends the five characters `ERROR` and loops forever; the only way out is a hardware reset by the Main CPU.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 2,
+      "out_degree": 1,
+      "callers": [
+        "boot_receive_ram_loader",
+        "boot_update_mode"
+      ],
+      "callees": [
+        "boot_link_send_byte"
+      ]
+    },
+    "boot_short_delay": {
+      "ea": "0x00001292",
+      "orig_name": "sub_1292",
+      "description": "Busy-wait of `n` outer loops, each running a two-count loop on a stack variable; used as poll spacing in the receive timeout.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_link_rx_byte_timeout"
+      ],
+      "callees": []
+    },
+    "boot_link_rx_byte_timeout": {
+      "ea": "0x000012AC",
+      "orig_name": "sub_12AC",
+      "description": "Polls `0x1196` up to 400,000 times with a short delay between attempts; stores the byte and returns 0, or returns 1 on timeout.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "boot_receive_ram_loader"
+      ],
+      "callees": [
+        "boot_link_poll_rx_byte",
+        "boot_short_delay"
+      ]
+    },
+    "boot_match_target_id": {
+      "ea": "0x000012E4",
+      "orig_name": "sub_12E4",
+      "description": "Takes one received byte, shifts it into a 9-byte window and compares the window with `ICOM3393S`. On a match it answers `0x55` and returns 0; otherwise returns 1.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "boot_update_mode"
+      ],
+      "callees": [
+        "boot_link_poll_rx_byte",
+        "boot_link_send_byte",
+        "boot_memcmp"
+      ]
+    },
+    "boot_check_mode_code": {
+      "ea": "0x00001346",
+      "orig_name": "sub_1346",
+      "description": "Validates handshake byte B (pointer in ER0) against the unit's 10-byte NUL-terminated tag string at `0x500`. Accepts `0x63` always (and normalises any value to `0x63` if the tag were `P-SCAN ON`), `0x1E` with tag `CTCSS AGC` (this image), `0x28` with tag `MSK TRAIN`; anything else becomes `0x0A`, the reject code. Writes the result back through the pointer and returns it in R0L.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "boot_receive_ram_loader"
+      ],
+      "callees": [
+        "boot_memcmp"
+      ]
+    },
+    "boot_version_to_number": {
+      "ea": "0x000013BA",
+      "orig_name": "sub_13BA",
+      "description": "Packs an ASCII version string of `len` characters into a 32-bit number, 4 bits per character: digits keep their value, `-`, `.`, `A`, `J` and `E` count as 0, any other character makes the result 0.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_version_is_older"
+      ],
+      "callees": []
+    },
+    "boot_version_is_older": {
+      "ea": "0x0000140A",
+      "orig_name": "sub_140A",
+      "description": "Returns 1 if the 8-character version offered by the updater is numerically below the minimum version stored at `0x41CD` (`0.00-000`, so nothing is ever refused with this image).",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "boot_receive_ram_loader"
+      ],
+      "callees": [
+        "boot_version_to_number"
+      ]
+    },
+    "boot_cipher_decrypt_byte": {
+      "ea": "0x0000142E",
+      "orig_name": "sub_142E",
+      "description": "Rolling cipher: returns `c ^ (state + counter)`, stores the plain byte as the new state and increments the counter.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_receive_ram_loader"
+      ],
+      "callees": []
+    },
+    "boot_receive_ram_loader": {
+      "ea": "0x00001452",
+      "orig_name": "sub_1452",
+      "description": "Seven-step state machine for the handshake in the table above: echo, seed, mode code, version check, length, then decrypting the RAM loader into `0xFFE0FC`. When complete it copies the flash routines to `0xFFDF80` and the block table to `0xFFE5FC`, erases all application blocks and answers `0xAA`. Returns 0 on success and 1 on timeout; a rejected mode code or version and an erase failure do not return, they send `0xFF` and hang in `0x1272` (`ERROR`).",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 7,
+      "callers": [
+        "boot_update_mode"
+      ],
+      "callees": [
+        "boot_check_mode_code",
+        "boot_cipher_decrypt_byte",
+        "boot_link_rx_byte_timeout",
+        "boot_link_send_byte",
+        "boot_memcpy",
+        "boot_send_error_and_hang",
+        "boot_version_is_older"
+      ]
+    },
+    "boot_link_init": {
+      "ea": "0x00001638",
+      "orig_name": "sub_1638",
+      "description": "Prepares the Main CPU link for polled use: stops SCI3_3 and gates its clock, clears the IRQ1 pin function, keeps P25 as SCK3_2, leaves P26/P27 as port pins, and sets SCI3_2 to clocked synchronous mode with external clock (SMR `0x80`, SCR3 `0x02`).",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_update_mode"
+      ],
+      "callees": []
+    },
+    "boot_update_mode": {
+      "ea": "0x00001674",
+      "orig_name": "sub_1674",
+      "description": "Update mode, never returns. Disables interrupts, sets up the link, waits for the target ID, receives the RAM loader, then calls it at `0xFFE0FC` with the current cipher state in R0L and counter in R0H. Any failure sends `ERROR`. Also entered from the running application by the `FB 02 FE` command.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 2,
+      "out_degree": 4,
+      "callers": [
+        "boot_reset",
+        "poll_main_request"
+      ],
+      "callees": [
+        "boot_link_init",
+        "boot_match_target_id",
+        "boot_receive_ram_loader",
+        "boot_send_error_and_hang"
+      ]
+    },
+    "boot_memcmp": {
+      "ea": "0x000016CC",
+      "orig_name": "sub_16CC",
+      "description": "Compares two byte strings over a 16-bit length passed on the stack; returns 0 if equal, 1 at the first difference.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "boot_app_signature_differs",
+        "boot_check_mode_code",
+        "boot_match_target_id"
+      ],
+      "callees": []
+    },
+    "boot_memcpy": {
+      "ea": "0x000016FA",
+      "orig_name": "sub_16FA",
+      "description": "Copies a 32-bit byte count (passed on the stack) from ER1 to ER0, one byte at a time.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "boot_receive_ram_loader"
+      ],
+      "callees": []
+    },
+    "port_init_run": {
+      "ea": "0x0000171E",
+      "orig_name": "sub_171E",
+      "description": "Sets data and direction registers of all ports for normal operation: P1 dir `E8`, P2 `84`/`9D` (P27 and P22 high), P3 `80`/`BF`, P5 `00`/`3F`, P6 `40`/`C0` (P66 high = DDS held in reset), PB `30`/`F1`, the rest inputs. Used by boot update mode and again by the application after wake-up.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "app_main",
+        "boot_reset"
+      ],
+      "callees": []
+    },
+    "flash_erase_boot_block": {
+      "ea": "0x00001760",
+      "orig_name": "sub_1760",
+      "description": "Runs from RAM at `0xFFDF80`. Calls the class eraser with class 1, i.e. erases the 16 KB boot block. The RAM loader calls it when it finds that the boot area must change.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_select_ew1": {
+      "ea": "0x00001768",
+      "orig_name": "sub_1768",
+      "description": "Runs from RAM at `0xFFDF88`. Selects erase/write mode EW1 with 16-bit writes via `0x1882` and returns 0. First step of the application erase.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_get_error": {
+      "ea": "0x00001770",
+      "orig_name": "sub_1770",
+      "description": "Decodes FLMSTR after an operation: 1 if FMEBSF and FMPRSF are both set (command sequence error), 2 for FMEBSF alone (erase error), 3 for FMPRSF alone (program error), 0 if clean.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "flash_erase_block"
+      ],
+      "callees": []
+    },
+    "flash_erase_block": {
+      "ea": "0x0000179E",
+      "orig_name": "sub_179E",
+      "description": "Erases block 0..3: enables flash commands, writes the block-erase command to the start address taken from the table copy at `0xFFE5FC`, waits for FMRDY and returns 0, or clears the status and returns 1 on error or if the index is above 3.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "flash_get_error"
+      ]
+    },
+    "flash_erase_class": {
+      "ea": "0x000017EC",
+      "orig_name": "sub_17EC",
+      "description": "Walks blocks 3 down to 0 and erases each whose class word equals the argument (0 = application, 1 = boot), allowing three attempts per block. Returns 1 if a block fails, 0 when done.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 1,
+      "callers": [],
+      "callees": [
+        "flash_erase_with_retry"
+      ]
+    },
+    "flash_erase_with_retry": {
+      "ea": "0x0000183E",
+      "orig_name": "sub_183E",
+      "description": "Takes {block, tries}; repeats the block erase while it returns 1, decrementing `tries`. A non-zero `tries` on return means success.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "flash_erase_class"
+      ],
+      "callees": []
+    },
+    "flash_mode_ew0": {
+      "ea": "0x00001870",
+      "orig_name": "sub_1870",
+      "description": "FLMCR1: clears FMEWMOD (EW0 mode, CPU keeps running from RAM) and sets FMWUS (word writes). Not called in this image.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_mode_ew1": {
+      "ea": "0x00001882",
+      "orig_name": "sub_1882",
+      "description": "FLMCR1: sets both FMEWMOD (EW1 mode) and FMWUS; reached through `0x1768`.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_cmd_block_erase": {
+      "ea": "0x00001894",
+      "orig_name": "sub_1894",
+      "description": "Issues the two-word block-erase command `0x2020`, `0xD0D0` at the flash address in ER0.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_cmd_program_4": {
+      "ea": "0x000018A2",
+      "orig_name": "sub_18A2",
+      "description": "Issues the program command `0x4141` followed by the two data words of ER1 at the flash address in ER0 (4 bytes per command). Copied to RAM but unused, since the RAM loader has its own copy.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_cmd_clear_status": {
+      "ea": "0x000018B2",
+      "orig_name": "sub_18B2",
+      "description": "Writes the clear-status command `0x5050` to the flash address in ER0 after a failed operation.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "flash_cmd_enable": {
+      "ea": "0x000018BA",
+      "orig_name": "sub_18BA",
+      "description": "Writes FLMCR1 twice, first with FMCMDEN and FMLBD cleared, then with both set, which is the required unlock sequence for flash commands with lock bits disabled.",
+      "confidence": "high",
+      "doc_file": "boot_and_flash_update.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "vec_default": {
+      "ea": "0x000041D6",
+      "orig_name": "App_Vec_Default",
+      "description": "Empty handler (a single `rts`) installed for all application vectors that are not used.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "bcd_byte_to_bin": {
+      "ea": "0x000041D8",
+      "orig_name": "sub_41D8",
+      "description": "Converts one packed BCD byte (0..99) to binary with shifts and adds.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "bcd10_to_bin",
+        "link_store_parameters"
+      ],
+      "callees": []
+    },
+    "bcd4_to_bin": {
+      "ea": "0x000041EA",
+      "orig_name": "sub_41EA",
+      "description": "Converts two packed BCD bytes at ER0, high byte first, to 0..9999; works on both bytes in parallel in one 16-bit register.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "apply_tuning_parameters",
+        "bcd8_to_bin"
+      ],
+      "callees": []
+    },
+    "bcd8_to_bin": {
+      "ea": "0x00004222",
+      "orig_name": "sub_4222",
+      "description": "Converts four packed BCD bytes to a 32-bit value: first pair x 10,000 plus second pair.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "bcd10_to_bin"
+      ],
+      "callees": [
+        "bcd4_to_bin",
+        "mul32"
+      ]
+    },
+    "bcd10_to_bin": {
+      "ea": "0x00004248",
+      "orig_name": "sub_4248",
+      "description": "Converts five packed BCD bytes (up to 10 digits) to a 32-bit value: first byte x 100,000,000 plus the remaining eight digits. Turns the received frequency into Hz.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "apply_tuning_parameters"
+      ],
+      "callees": [
+        "bcd8_to_bin",
+        "bcd_byte_to_bin",
+        "mul32"
+      ]
+    },
+    "app_main": {
+      "ea": "0x00004272",
+      "orig_name": "sub_4272",
+      "description": "Standby loop and main loop. Sleeps in software standby with IRQ1 enabled until a frame `FB 01 FE` arrives, then initialises ports, timer, TX-line cache, diode scan, band-edge copy, D/A and serial input, sets all \"force update\" flags plus the \"no frequency yet\" TX block, and runs the eight-step main loop forever. The C listing shows the loop tail at 0x4B0A as part of this function.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 16,
+      "callers": [
+        "app_reset"
+      ],
+      "callees": [
+        "apply_flag_byte",
+        "band_edges_load",
+        "dac_init",
+        "ext_serial_init",
+        "ext_serial_poll",
+        "link_receive_frame",
+        "poll_main_request",
+        "poll_port6_inputs",
+        "port_init_run",
+        "scan_config_diodes",
+        "send_status_report",
+        "synth_task",
+        "timebase_init",
+        "tx_gate_task",
+        "tx_lines_init",
+        "update_dac_outputs"
+      ]
+    },
+    "isr_irq1_main_request": {
+      "ea": "0x000042B6",
+      "orig_name": "App_Vec_023",
+      "description": "IRQ1 handler: sets `FFE1D5` = 1 and clears the interrupt flag. The transfer itself is done by the main loop.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "port_init_standby": {
+      "ea": "0x00004310",
+      "orig_name": "sub_4310",
+      "description": "Loads data and direction registers for the low-power state: most synthesizer pins become inputs, only P13/P15-P17 (low), P27, P66, PB4 and PB5 (high) and the P30-P35 group stay driven.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "app_reset"
+      ],
+      "callees": []
+    },
+    "timebase_init": {
+      "ea": "0x0000434E",
+      "orig_name": "sub_434E",
+      "description": "Clears the tick dividers, un-gates Timer RC, selects clock/4, sets compare A to now + 2457 counts (0.5 ms at the inferred 19.6608 MHz), starts it and enables the compare interrupt.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "app_main"
+      ],
+      "callees": []
+    },
+    "isr_timebase_tick": {
+      "ea": "0x0000437E",
+      "orig_name": "App_Vec_071",
+      "description": "Timer RC compare A: advances GRA (`0xFFFF82`) by 2457, clears IMFA (`0xFFFF8D` bit 0), and increments cascaded counters for 0.5, 1 (8- and 16-bit), 2, 4, 10 (mod-5 divider off 2 ms) and 100 ms (8- and 16-bit; master divider wraps at 200 ticks). Nothing in the firmware reads the counters.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "sci_set_baud": {
+      "ea": "0x00004418",
+      "orig_name": "sub_4418",
+      "description": "Arguments: R0L = SCI channel index, R0H = rate index, R1L = 1 to wait one bit time. Writes SMR and BRR of that channel from the table at 0x61BC through the register pointers at 0x61D4.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "ext_serial_init"
+      ],
+      "callees": [
+        "delay_loop"
+      ]
+    },
+    "freq_to_band_index": {
+      "ea": "0x00004462",
+      "orig_name": "sub_4462",
+      "description": "Returns the row 0..8 of the VCO table for a frequency in Hz, using the limits 15, 30, 60, 74.8, 108, 115.513, 148.000001 and 400 MHz; starts from the middle entry to save compares.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "apply_tuning_parameters",
+        "select_vco_pins"
+      ],
+      "callees": []
+    },
+    "link_init": {
+      "ea": "0x000044AE",
+      "orig_name": "sub_44AE",
+      "description": "Clears the 28-byte receive state block, keeps P25 as serial clock with P26/P27 as port pins, un-gates SCI3_2 and sets clocked synchronous mode with external clock.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "app_reset"
+      ],
+      "callees": [
+        "memset"
+      ]
+    },
+    "dtc_enable_clock": {
+      "ea": "0x000044EE",
+      "orig_name": "sub_44EE",
+      "description": "Clears the DTC module-stop bit (MSTCR1 bit 2) so that link transfers can run without CPU help.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "app_reset"
+      ],
+      "callees": []
+    },
+    "link_get_state": {
+      "ea": "0x000044F4",
+      "orig_name": "sub_44F4",
+      "description": "Returns the link state byte `FFE285`: 0 idle, 1 receiving, 2 sending, 3 receive overrun.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "ext_serial_poll",
+        "send_status_report"
+      ],
+      "callees": []
+    },
+    "isr_link_rx": {
+      "ea": "0x000044FA",
+      "orig_name": "App_Vec_041_042",
+      "description": "SCI3_2 receive-full/error handler: clears RDRF and the receive interrupt enable; if an overrun occurred clears it and sets link state 3, else state 0. Runs only when the DTC count expires or on error.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "isr_link_tx_empty": {
+      "ea": "0x00004522",
+      "orig_name": "App_Vec_043",
+      "description": "SCI3_2 transmit-empty handler, reached after the DTC loaded the last byte: disables that interrupt and enables transmit-end instead.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "isr_link_tx_end": {
+      "ea": "0x0000453A",
+      "orig_name": "App_Vec_044",
+      "description": "SCI3_2 transmit-end handler: disables the transmitter, drives P27 high again, returns it to port function and marks the link idle.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "link_receive_frame": {
+      "ea": "0x0000455C",
+      "orig_name": "sub_455C",
+      "description": "Waits for an idle link (`FFE285 == 0`), arms DTC descriptor `FFEF68` for up to 21 bytes into `FFE26A`, routes P26 to RXD_2, enables SCI3_2 RIE/RE, drives PB5 low and waits until P11 returns high or overrun (`FFE285 == 3`). Releases PB5, disables RE, returns P26 to port mode, disarms the DTC, stores `21 - remaining` in `FFE284`, checks length >= 3, first byte `FB`/`FC`, last byte `FE` and no overrun, dispatches via `0x4982`, and resets `FFE285` to 0. Returns 1 = invalid, 2 = wake-up command, 3 = update command, 4 = parameters stored.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 2,
+      "out_degree": 1,
+      "callers": [
+        "app_main",
+        "poll_main_request"
+      ],
+      "callees": [
+        "link_dispatch_frame"
+      ]
+    },
+    "link_store_parameters": {
+      "ea": "0x00004648",
+      "orig_name": "sub_4648",
+      "description": "Parses an `FC` frame: byte 1 is the first parameter number (0..15), the rest are stored by a fall-through switch into `FFE142..E151`, each setting its pending bit in `FFE1D7`. Masks parameters 0, 7 and 12 to a nibble, maps the mode code through table 0x6254 and un-escapes `FF n` for the two D/A values.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "link_dispatch_frame"
+      ],
+      "callees": [
+        "bcd_byte_to_bin"
+      ]
+    },
+    "apply_flag_byte": {
+      "ea": "0x000048C0",
+      "orig_name": "sub_48C0",
+      "description": "Runs when parameter 15 was received (`FFE1D7` bit 2). Bit 6 copies to `FFE141` bit 6 and schedules synthesizer init plus retune; a change of bit 0 or 1 (or the first pass, `FFE1D8` bit 4) schedules a retune; a change of bit 2 (or the first pass) updates `FFE141` bit 2 and switches the external serial receiver via `0x5972`; bits 5 and 4 queue a version or input report. One-shot bits (4..6 in `FFE151`) and `FFE1D8` bit 4 are cleared afterwards.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "app_main"
+      ],
+      "callees": [
+        "ext_serial_enable"
+      ]
+    },
+    "link_dispatch_frame": {
+      "ea": "0x00004982",
+      "orig_name": "sub_4982",
+      "description": "Looks at the first two bytes of a received frame: `FB 01` returns 2, `FB 02` returns 3, `FC` stores the parameters and returns 4, everything else returns 1.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "link_receive_frame"
+      ],
+      "callees": [
+        "link_store_parameters"
+      ]
+    },
+    "link_send_frame": {
+      "ea": "0x000049B6",
+      "orig_name": "sub_49B6",
+      "description": "Starts a DTC transmission (descriptor `FFEF74`) of `len` (R1L) bytes from `buf` (ER0). Requires no pending IRQ1 request (`FFE1D5 == 0`) and P26 high; arms DTC, pulls P27 low, waits for P26 low (or `FFE1D5 != 0`), then sets link state 2, routes P27 to TXD_2 and enables SCI3_2 TIE/TE. Returns 1 if started, 0 if refused or interrupted by an incoming request (P27 released high, DTC disarmed).",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "ext_serial_relay",
+        "send_status_report"
+      ],
+      "callees": []
+    },
+    "poll_port6_inputs": {
+      "ea": "0x00004A4C",
+      "orig_name": "sub_4A4C",
+      "description": "Copies pins P60..P65 into `FFE195`; on the first pass or when P60 or P61 changed it queues an input report. Always saves the sample to `FFE173`.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "app_main"
+      ],
+      "callees": []
+    },
+    "poll_main_request": {
+      "ea": "0x00004AF0",
+      "orig_name": "sub_4AF0",
+      "description": "If IRQ1 has flagged a request, receives and stores the frame; when it was `FB 02 FE`, calls the boot ROM's update mode and never comes back.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "app_main"
+      ],
+      "callees": [
+        "boot_update_mode",
+        "link_receive_frame"
+      ]
+    },
+    "dds1_write_register": {
+      "ea": "0x00004B2A",
+      "orig_name": "sub_4B2A",
+      "description": "Writes one AD995x register: R0L = register address, R0H = data length 1..4, ER1 = data bytes. Frames the transfer with P32 low and sends the address first.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "synth_init"
+      ],
+      "callees": []
+    },
+    "dds1_write_ftw": {
+      "ea": "0x00004B84",
+      "orig_name": "sub_4B84",
+      "description": "Writes the four-byte tuning word at ER0 to AD995x register 4 (FTW0), chip select on P32.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "lo1_lo3_program"
+      ],
+      "callees": []
+    },
+    "dds1_write_amplitude": {
+      "ea": "0x00004BB4",
+      "orig_name": "sub_4BB4",
+      "description": "Writes a two-byte amplitude scale factor at ER0 to AD995x register 2 (ASF).",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "lo1_lo3_program"
+      ],
+      "callees": []
+    },
+    "dds2_write_word": {
+      "ea": "0x00004BDC",
+      "orig_name": "sub_4BDC",
+      "description": "Sends one 16-bit word to the AD9833 type generator, high byte first, with FSYNC (P35) low; leaves the clock high.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 2,
+      "out_degree": 1,
+      "callers": [
+        "lo1_lo3_program",
+        "synth_init"
+      ],
+      "callees": [
+        "spi_send_byte_falling"
+      ]
+    },
+    "select_vco_pins": {
+      "ea": "0x00004BFC",
+      "orig_name": "sub_4BFC",
+      "description": "Looks up the VCO, divider and P67 settings for the current band (in WFM for f + 10.245 MHz) and stores them in `FFE2AB..AD` for the pin writer.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "lo1_lo3_program"
+      ],
+      "callees": [
+        "freq_to_band_index"
+      ]
+    },
+    "synth_init": {
+      "ea": "0x00004C4C",
+      "orig_name": "sub_4C4C",
+      "description": "Releases the AD995x from reset (P66), loads its six registers from 0x6276, applies them, turns all VCO/divider pins off, sends the eight AD9833 start-up words from 0x6266, and marks both cached tuning words invalid so that the next tune rewrites them.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 3,
+      "callers": [
+        "synth_task"
+      ],
+      "callees": [
+        "dds1_write_register",
+        "dds2_write_word",
+        "memset"
+      ]
+    },
+    "synth_task": {
+      "ea": "0x00004D80",
+      "orig_name": "sub_4D80",
+      "description": "Main-loop step. If initialisation was requested, drops the TX lines and runs `synth_init`. Then, if tuning data is pending and the synthesizer is up, applies the parameters and programs the first and third LO unless the parameter step defers the change.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 5,
+      "callers": [
+        "app_main"
+      ],
+      "callees": [
+        "apply_tuning_parameters",
+        "lo1_lo3_program",
+        "lo1_program_entry",
+        "synth_init",
+        "tx_lines_update"
+      ]
+    },
+    "lo1_program_entry": {
+      "ea": "0x00004DC4",
+      "orig_name": "sub_4DC4",
+      "description": "Takes a snapshot of frequency, mode, RIT enable (forced off while TX or flag bit 1 is set), RIT offset and RTTY shift index into `FFE28E..E29E`, then jumps to the first-LO calculation at 0x4E36.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "synth_task"
+      ],
+      "callees": [
+        "lo1_lo3_program"
+      ]
+    },
+    "lo1_lo3_program": {
+      "ea": "0x00004E06",
+      "orig_name": "sub_4E06",
+      "description": "Contains three parts. 0x4E06: snapshot for the third LO and jump to 0x526C. 0x4E36: first LO, computes FTW = round(LO1/N * 2^32 / 372.096 MHz) with N = 2, 4 or 8, picks the amplitude, writes only changed registers to the AD995x and only changed VCO/divider pins. 0x526C: third LO, computes round(LO3 * 2^28 / 10.336 MHz) around 419 kHz with CW pitch and RTTY terms, writes it to the idle AD9833 frequency register and toggles the select bit, or sets sleep in WFM. Returns without writing when nothing changed.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 2,
+      "out_degree": 6,
+      "callers": [
+        "lo1_program_entry",
+        "synth_task"
+      ],
+      "callees": [
+        "dds1_write_amplitude",
+        "dds1_write_ftw",
+        "dds2_write_word",
+        "mul32",
+        "select_vco_pins",
+        "udiv32"
+      ]
+    },
+    "apply_tuning_parameters": {
+      "ea": "0x000054BE",
+      "orig_name": "sub_54BE",
+      "description": "Converts the received BCD parameters to binary working values with range checks (mode <= 10, tone indices < 3, pitch 300..900 else 600), updates the band index and the TX and mode state. Returns 1 to proceed with programming, or 0 after requesting that the TX lines be dropped first, when they are active but TX is no longer allowed.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 4,
+      "callers": [
+        "synth_task"
+      ],
+      "callees": [
+        "bcd10_to_bin",
+        "bcd4_to_bin",
+        "freq_to_band_index",
+        "mark_frequency_received"
+      ]
+    },
+    "dac_init": {
+      "ea": "0x00005692",
+      "orig_name": "sub_5692",
+      "description": "Un-gates the D/A converter, zeroes both channels and enables outputs DA0 (PB6) and DA1 (PB7).",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "app_main"
+      ],
+      "callees": []
+    },
+    "update_dac_outputs": {
+      "ea": "0x000056B6",
+      "orig_name": "sub_56B6",
+      "description": "Runs when parameters 12..14 arrived (`FFE1D7` bit 5). Writes PB0 from parameter 12 bit 0, DADR0 from 13, and DADR1 from 14 — all three unconditionally on the first run (`FFE1D8` bit 6, cleared afterwards), and only changed values compared to `FFE13E..40` thereafter.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "app_main"
+      ],
+      "callees": []
+    },
+    "send_status_report": {
+      "ea": "0x00005738",
+      "orig_name": "sub_5738",
+      "description": "If a report is pending and the link idle, builds the `FC` frame: sub-code 00 with diode bytes, version digits picked from `SX3393 SUB V3.41-E00` and `1.00-E00` and 16 zero bytes, or sub-code 20 with the port 6 byte, then sends it. On failure the pending bit is set again; on success the request bits are cleared.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 5,
+      "callers": [
+        "app_main"
+      ],
+      "callees": [
+        "link_get_state",
+        "link_send_frame",
+        "memcpy",
+        "memcpy_fast",
+        "memset"
+      ]
+    },
+    "ext_serial_enable": {
+      "ea": "0x00005972",
+      "orig_name": "sub_5972",
+      "description": "Argument non-zero: empties the ring, marks the relay active, clears SCI3_3 errors and enables its receiver and interrupt. Zero: disables both and marks the relay inactive.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "apply_flag_byte"
+      ],
+      "callees": []
+    },
+    "ext_serial_init": {
+      "ea": "0x000059CC",
+      "orig_name": "sub_59CC",
+      "description": "Clears the relay buffers, un-gates SCI3_3, unlocks the pin mux and assigns P36/P37 to RXD_3/TXD_3, and sets 9600 baud, 8 data bits, no parity. Reception stays off until the Main CPU asks for it.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "app_main"
+      ],
+      "callees": [
+        "memset",
+        "sci_set_baud"
+      ]
+    },
+    "isr_ext_serial_rx": {
+      "ea": "0x00005A46",
+      "orig_name": "App_Vec_045_046",
+      "description": "SCI3_3 receive/error handler: reads the byte, clears the status, and unless overrun or framing error was set stores it in the 60-byte ring at `FFE196` and flags relay work. No overflow check: old data is overwritten.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "ext_serial_relay": {
+      "ea": "0x00005A8E",
+      "orig_name": "sub_5A8E",
+      "description": "Atomically (interrupts masked via CCR) clears `FFE1D7` bit 3 and snapshots ring write/read indices (`FFE1D2`/`FFE1D3`), then copies all bytes up to the snapshot into an `FD ... FE` frame at `FFE1DB` (length in `FFE255`), escaping values >= `FB` as `FF` plus low nibble. Sends via `0x49B6` when length >= 3; advances `FFE1D3` only if accepted, otherwise re-sets `FFE1D7` bit 3.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "ext_serial_poll"
+      ],
+      "callees": [
+        "link_send_frame"
+      ]
+    },
+    "ext_serial_poll": {
+      "ea": "0x00005B48",
+      "orig_name": "sub_5B48",
+      "description": "Main-loop step: calls the relay when bytes are waiting, the relay is enabled and the link to the Main CPU is idle.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "app_main"
+      ],
+      "callees": [
+        "ext_serial_relay",
+        "link_get_state"
+      ]
+    },
+    "tx_lines_update": {
+      "ea": "0x00005B6C",
+      "orig_name": "sub_5B6C",
+      "description": "Computes the wanted TX outputs: none, or P13 plus P15, P16 or P17 according to the band's TX class (HF/50, VHF, UHF), provided the synthesizer is initialised and TX is active; writes port 1 only on change.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "synth_task",
+        "tx_gate_task"
+      ],
+      "callees": []
+    },
+    "tx_lines_init": {
+      "ea": "0x00005BD6",
+      "orig_name": "sub_5BD6",
+      "description": "Clears the TX-active flag and sets the TX output cache `FFE2B2` to FF, so that the first `tx_lines_update` really writes the pins low.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "app_main"
+      ],
+      "callees": []
+    },
+    "tx_gate_task": {
+      "ea": "0x00005BE2",
+      "orig_name": "sub_5BE2",
+      "description": "Main-loop step. Compares pin P12 with the TX-active flag; goes active only if P12 is high, the TX flag is set, a frequency was received and the mode is not WFM. If the tuner asked for it, drops TX and requests a retune. Finally updates the TX lines.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "app_main"
+      ],
+      "callees": [
+        "tx_lines_update"
+      ]
+    },
+    "band_edges_load": {
+      "ea": "0x00005C52",
+      "orig_name": "sub_5C52",
+      "description": "Fills a 33-entry table at `FFE2B8` with FFFFFFFF, then copies the TX band-edge list from 0x62F8 up to its FFFFFFFF terminator.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "app_main"
+      ],
+      "callees": [
+        "memset"
+      ]
+    },
+    "band_edge_vhf_uhf": {
+      "ea": "0x00005C9C",
+      "orig_name": "sub_5C9C",
+      "description": "Returns one edge of the 144 MHz pair (R0L = 0) or the 430 MHz pair (R0L non-zero); R0H = 0 for the lower, 1 for the upper edge. Reads ROM entries 6..9 at 0x62F8. Never called.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "scan_config_diodes": {
+      "ea": "0x00005CC0",
+      "orig_name": "sub_5CC0",
+      "description": "Drives the eight matrix lines one at a time, reads PA4..PA7 with a 10-sample debounce, collects four bytes, stores them inverted at `FFE2B4..B7` and restores the port levels.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 1,
+      "out_degree": 2,
+      "callers": [
+        "app_main"
+      ],
+      "callees": [
+        "delay_loop",
+        "memcpy_fast"
+      ]
+    },
+    "mark_frequency_received": {
+      "ea": "0x00005E8C",
+      "orig_name": "sub_5E8C",
+      "description": "Clears bit 4 of `FFE1D6`, which has blocked transmission since start-up; called when the first new frequency is applied.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "apply_tuning_parameters"
+      ],
+      "callees": []
+    },
+    "bin_to_bcd3": {
+      "ea": "0x00005E94",
+      "orig_name": "sub_5E94",
+      "description": "Converts 0..255 to BCD: hundreds in R0H, tens and units in R0L. Unused in this image.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "bin16_to_bcd5": {
+      "ea": "0x00005EAC",
+      "orig_name": "sub_5EAC",
+      "description": "Converts a 16-bit value to five BCD digits in ER0, the ten-thousands digit in E0. Unused in this image.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "bcd_add": {
+      "ea": "0x00005EDC",
+      "orig_name": "sub_5EDC",
+      "description": "Adds two packed BCD numbers of `n` bytes, most significant byte first, using `daa`; result replaces the second operand, final carry is returned in R0L. No callers.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "bcd_subtract": {
+      "ea": "0x00005F12",
+      "orig_name": "sub_5F12",
+      "description": "Subtracts the first packed BCD number from the second (`das`), result in the second operand, final borrow in R0L. No callers.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "bcd_negate": {
+      "ea": "0x00005F48",
+      "orig_name": "sub_5F48",
+      "description": "Replaces a packed BCD number by its ten's complement and returns the borrow; used for signed display values elsewhere in Icom code, but without callers here.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "memcpy_short": {
+      "ea": "0x00005F74",
+      "orig_name": "sub_5F74",
+      "description": "Copies up to 255 bytes from ER0 to ER1 with the `eepmov.b` block instruction; count on the stack. No callers.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "delay_long": {
+      "ea": "0x00005F8A",
+      "orig_name": "sub_5F8A",
+      "description": "Nested busy-wait: R0L outer passes of 246 inner passes, each with a push/pop pair to slow it down. No callers.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "delay_loop": {
+      "ea": "0x00005FA0",
+      "orig_name": "sub_5FA0",
+      "description": "Decrements R0 (16 bit) to zero; used for the baud-rate settle time and the diode matrix settle time.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 2,
+      "out_degree": 0,
+      "callers": [
+        "scan_config_diodes",
+        "sci_set_baud"
+      ],
+      "callees": []
+    },
+    "empty_function": {
+      "ea": "0x00005FA6",
+      "orig_name": "nullsub_2",
+      "description": "A lone `rts` after the delay routine; nothing refers to it.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "spi_send_byte_rising": {
+      "ea": "0x00005FA8",
+      "orig_name": "sub_5FA8",
+      "description": "Shifts out R0L, MSB first, on P31 with clock P30 low-then-high per bit (receiver latches on the rising edge); used for the AD995x. Interrupts disabled during the byte.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 0,
+      "out_degree": 0,
+      "callers": [],
+      "callees": []
+    },
+    "spi_send_byte_falling": {
+      "ea": "0x00006020",
+      "orig_name": "sub_6020",
+      "description": "Same bus with opposite clock polarity: shifts out R0L, MSB first, setting data on P31 while P30 is high and latching on the falling edge (leaving P30 low); used for the AD9833 type chip. Interrupts disabled during the byte.",
+      "confidence": "high",
+      "doc_file": "synthesizer_and_tx_control.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "dds2_write_word"
+      ],
+      "callees": []
+    },
+    "udiv32": {
+      "ea": "0x00006098",
+      "orig_name": "sub_6098",
+      "description": "Unsigned 32/32 divide: quotient in ER0, remainder in ER1. Uses two `divxu.w` steps when the divisor fits in 16 bits, else a 16-step shift-and-subtract loop. In the C listings the remainder appears as `extraout_er1` or `extraout_r1` after the call.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 1,
+      "out_degree": 0,
+      "callers": [
+        "lo1_lo3_program"
+      ],
+      "callees": []
+    },
+    "mul32": {
+      "ea": "0x000060D4",
+      "orig_name": "sub_60D4",
+      "description": "32 x 32 multiply returning the low 32 bits, built from three 16 x 16 products.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "bcd10_to_bin",
+        "bcd8_to_bin",
+        "lo1_lo3_program"
+      ],
+      "callees": []
+    },
+    "memcpy_fast": {
+      "ea": "0x000060EC",
+      "orig_name": "sub_60EC",
+      "description": "Copies ER2 bytes from ER0 to ER1, preserving ER0..ER3 (used by `0x6154` to recover the destination pointer). Aligns destination to even first (assumes ER2 > 0 if ER1 is odd), then moves long words and an optional trailing word — directly when ER0 is even, or assembled from byte reads when ER0 is odd — plus a final odd byte. The byte count in ER2 is a hidden argument in the Ghidra C.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 3,
+      "out_degree": 0,
+      "callers": [
+        "memcpy",
+        "scan_config_diodes",
+        "send_status_report"
+      ],
+      "callees": []
+    },
+    "memcpy": {
+      "ea": "0x00006154",
+      "orig_name": "sub_6154",
+      "description": "C library form (destination ER0, source ER1, count on the stack): skips empty or self copies, otherwise swaps the arguments and calls the fast copy. Returns the destination.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 1,
+      "out_degree": 1,
+      "callers": [
+        "send_status_report"
+      ],
+      "callees": [
+        "memcpy_fast"
+      ]
+    },
+    "memset": {
+      "ea": "0x0000617E",
+      "orig_name": "sub_617E",
+      "description": "Fills a buffer (ER0, value R1L, count on the stack) from the end towards the start, long words in the middle and single bytes at both ends.",
+      "confidence": "high",
+      "doc_file": "runtime_library.md",
+      "in_degree": 5,
+      "out_degree": 0,
+      "callers": [
+        "band_edges_load",
+        "ext_serial_init",
+        "link_init",
+        "send_status_report",
+        "synth_init"
+      ],
+      "callees": []
+    },
+    "app_reset": {
+      "ea": "0x00006324",
+      "orig_name": "App_Vec_000_Reset",
+      "description": "Application entry called by the boot ROM: routes P11 to IRQ1, sets all nine interrupt priority registers to `0xFF`, clears pending IRQs, initialises the link and DTC, zeroes the working RAM, loads the standby port state and calls `app_main`.",
+      "confidence": "high",
+      "doc_file": "main_link_and_system.md",
+      "in_degree": 0,
+      "out_degree": 4,
+      "callers": [],
+      "callees": [
+        "app_main",
+        "dtc_enable_clock",
+        "link_init",
+        "port_init_standby"
+      ]
+    }
+  }
+}

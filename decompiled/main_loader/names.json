@@ -1,0 +1,157 @@
+[
+  {
+    "ea": "0x00000000",
+    "name": "ram_verify_fail_hook",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0000027C",
+    "name": "loader_main",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x00000320",
+    "name": "sci_send_byte",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x00000341",
+    "name": "delay_ms",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x00000359",
+    "name": "cmd_dispatch",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x0000040C",
+    "name": "verify_flash_page",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x00000460",
+    "name": "fcu_reset",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x00000480",
+    "name": "fcu_wait_ready",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x000004F9",
+    "name": "fcu_enter_read_mode",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x0000051E",
+    "name": "fcu_enter_pe_mode",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x0000053D",
+    "name": "fcu_program_256b",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x00000597",
+    "name": "flash_program_and_verify",
+    "is_func_start": true
+  },
+  {
+    "ea": "0x00088028",
+    "name": "WDT_TCSR_WINA",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0008802A",
+    "name": "WDT_RSTCSR_WINA",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x00088250",
+    "name": "SCI2_SMR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x00088252",
+    "name": "SCI2_SCR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x00088253",
+    "name": "SCI2_TDR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x00088254",
+    "name": "SCI2_SSR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x00088255",
+    "name": "SCI2_RDR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0008C003",
+    "name": "PORT3_BASE",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0008C043",
+    "name": "PORT3_PORT",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0008C288",
+    "name": "FLASH_FMODR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x0008C289",
+    "name": "FLASH_FASTAT",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x007FC410",
+    "name": "FCU_FSTATR_BASE",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x007FFFB0",
+    "name": "FCU_FSTATR0",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x007FFFB1",
+    "name": "FCU_FSTATR1",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x007FFFB2",
+    "name": "FCU_FENTRYR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x007FFFB4",
+    "name": "FCU_FPROTR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x007FFFB6",
+    "name": "FCU_FRESETR",
+    "is_func_start": false
+  },
+  {
+    "ea": "0x00F00000",
+    "name": "FLASH_PE_CMD_BASE",
+    "is_func_start": false
+  },
+  {
+    "ea": "0xFFF00000",
+    "name": "FLASH_ROM_READ_BASE",
+    "is_func_start": false
+  }
+]

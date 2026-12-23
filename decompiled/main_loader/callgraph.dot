@@ -1,0 +1,16 @@
+digraph CallGraph {
+  rankdir=LR;
+  node [shape=box, fontname="Consolas"];
+  "cmd_dispatch" -> "delay_ms";
+  "cmd_dispatch" -> "flash_program_and_verify";
+  "cmd_dispatch" -> "sci_send_byte";
+  "cmd_dispatch" -> "verify_flash_page";
+  "fcu_enter_pe_mode" -> "fcu_wait_ready";
+  "fcu_enter_read_mode" -> "fcu_wait_ready";
+  "fcu_program_256b" -> "fcu_enter_pe_mode";
+  "fcu_program_256b" -> "fcu_enter_read_mode";
+  "fcu_program_256b" -> "fcu_wait_ready";
+  "fcu_wait_ready" -> "fcu_reset";
+  "flash_program_and_verify" -> "fcu_program_256b";
+  "loader_main" -> "cmd_dispatch";
+}

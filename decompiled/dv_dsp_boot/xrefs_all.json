@@ -1,0 +1,4672 @@
+[
+  {
+    "from": "0x0000E00A",
+    "to": "0x0000009A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E023",
+    "to": "0x00020000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E030",
+    "to": "0x00010000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E041",
+    "to": "0x0000E70B",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E05C",
+    "to": "0x0000E06A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E070",
+    "to": "0x0000E096",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E077",
+    "to": "0x0000E16D",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E07B",
+    "to": "0x0000E1C9",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E085",
+    "to": "0x0000E207",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E08F",
+    "to": "0x0000E1FC",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E093",
+    "to": "0x0000E210",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E09C",
+    "to": "0x0000E124",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E0A6",
+    "to": "0x0000E210",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E0AF",
+    "to": "0x0000E0D5",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E0D2",
+    "to": "0x0000E0B6",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E0E9",
+    "to": "0x0000E118",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E115",
+    "to": "0x0000E210",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E121",
+    "to": "0x0000E210",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E124",
+    "to": "0x00000002",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E127",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E12A",
+    "to": "0x00000006",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E135",
+    "to": "0x00000004",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E16A",
+    "to": "0x0000E210",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E16D",
+    "to": "0x00000002",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E16F",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E185",
+    "to": "0x0000E1C2",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E1BF",
+    "to": "0x0000E210",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E1C4",
+    "to": "0x0000E210",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E1C9",
+    "to": "0x00000002",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E1CB",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E1FA",
+    "to": "0x0000E210",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E205",
+    "to": "0x0000E210",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E21C",
+    "to": "0x0000E036",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E222",
+    "to": "0x0000009A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E000",
+    "from_func_ea": "0x0000E000",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E235",
+    "to": "0x0000E000",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E233",
+    "from_func_ea": "0x0000E233",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000E238",
+    "to": "0x0000E246",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E233",
+    "from_func_ea": "0x0000E233",
+    "to_func": "sub_E233",
+    "to_func_ea": "0x0000E233"
+  },
+  {
+    "from": "0x0000E23A",
+    "to": "0x0000E95D",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E233",
+    "from_func_ea": "0x0000E233",
+    "to_func": "sub_E95D",
+    "to_func_ea": "0x0000E95D"
+  },
+  {
+    "from": "0x0000E23E",
+    "to": "0x00000100",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E233",
+    "from_func_ea": "0x0000E233",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E24E",
+    "to": "0x0000009A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E24A",
+    "from_func_ea": "0x0000E24A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E255",
+    "to": "0x00020000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E24A",
+    "from_func_ea": "0x0000E24A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E26D",
+    "to": "0x0000E70B",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E24A",
+    "from_func_ea": "0x0000E24A",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E27D",
+    "to": "0x00080000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E24A",
+    "from_func_ea": "0x0000E24A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E296",
+    "to": "0x0000E262",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E24A",
+    "from_func_ea": "0x0000E24A",
+    "to_func": "sub_E24A",
+    "to_func_ea": "0x0000E24A"
+  },
+  {
+    "from": "0x0000E29B",
+    "to": "0x0000009A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E24A",
+    "from_func_ea": "0x0000E24A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E2B1",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E2A6",
+    "from_func_ea": "0x0000E2A6",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E2B6",
+    "to": "0x0000E7E9",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E2A6",
+    "from_func_ea": "0x0000E2A6",
+    "to_func": "sub_E7E9",
+    "to_func_ea": "0x0000E7E9"
+  },
+  {
+    "from": "0x0000E2BA",
+    "to": "0x0000E69C",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E2A6",
+    "from_func_ea": "0x0000E2A6",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E2C1",
+    "to": "0x0000E2CD",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E2A6",
+    "from_func_ea": "0x0000E2A6",
+    "to_func": "sub_E2A6",
+    "to_func_ea": "0x0000E2A6"
+  },
+  {
+    "from": "0x0000E2C3",
+    "to": "0x0000E69C",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E2A6",
+    "from_func_ea": "0x0000E2A6",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E2CA",
+    "to": "0x0000E2C3",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E2A6",
+    "from_func_ea": "0x0000E2A6",
+    "to_func": "sub_E2A6",
+    "to_func_ea": "0x0000E2A6"
+  },
+  {
+    "from": "0x0000E2CD",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E2A6",
+    "from_func_ea": "0x0000E2A6",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E2D5",
+    "to": "0x0000E55F",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E2A6",
+    "from_func_ea": "0x0000E2A6",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E2D9",
+    "to": "0x0000E828",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E2A6",
+    "from_func_ea": "0x0000E2A6",
+    "to_func": "sub_E828",
+    "to_func_ea": "0x0000E828"
+  },
+  {
+    "from": "0x0000E2E7",
+    "to": "0x00005830",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E2EF",
+    "to": "0x0000E32F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": "sub_E2E5",
+    "to_func_ea": "0x0000E2E5"
+  },
+  {
+    "from": "0x0000E2F8",
+    "to": "0x0000E36B",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": "sub_E2E5",
+    "to_func_ea": "0x0000E2E5"
+  },
+  {
+    "from": "0x0000E303",
+    "to": "0x0000E24A",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": "sub_E24A",
+    "to_func_ea": "0x0000E24A"
+  },
+  {
+    "from": "0x0000E306",
+    "to": "0x0000582C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E30F",
+    "to": "0x0000E36B",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": "sub_E2E5",
+    "to_func_ea": "0x0000E2E5"
+  },
+  {
+    "from": "0x0000E312",
+    "to": "0x0000593E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E317",
+    "to": "0x0000E36B",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": "sub_E2E5",
+    "to_func_ea": "0x0000E2E5"
+  },
+  {
+    "from": "0x0000E31A",
+    "to": "0x0007FFF8",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E320",
+    "to": "0x0000F34A",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E32A",
+    "to": "0x0000E2A6",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": "sub_E2A6",
+    "to_func_ea": "0x0000E2A6"
+  },
+  {
+    "from": "0x0000E32D",
+    "to": "0x0000E36B",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": "sub_E2E5",
+    "to_func_ea": "0x0000E2E5"
+  },
+  {
+    "from": "0x0000E331",
+    "to": "0x00005828",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E344",
+    "to": "0x0000593E",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E349",
+    "to": "0x0000593E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E350",
+    "to": "0x0000E361",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": "sub_E2E5",
+    "to_func_ea": "0x0000E2E5"
+  },
+  {
+    "from": "0x0000E358",
+    "to": "0x0000E2A6",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": "sub_E2A6",
+    "to_func_ea": "0x0000E2A6"
+  },
+  {
+    "from": "0x0000E35B",
+    "to": "0x00005828",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E365",
+    "to": "0x00005828",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E2E5",
+    "from_func_ea": "0x0000E2E5",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E37A",
+    "to": "0x00005940",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E381",
+    "to": "0x0000E3C6",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": "sub_E36F",
+    "to_func_ea": "0x0000E36F"
+  },
+  {
+    "from": "0x0000E384",
+    "to": "0x0000E3C2",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": "sub_E36F",
+    "to_func_ea": "0x0000E36F"
+  },
+  {
+    "from": "0x0000E389",
+    "to": "0x00005830",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E38F",
+    "to": "0x00005938",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E3A0",
+    "to": "0x00005938",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E3A8",
+    "to": "0x00005938",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E3AF",
+    "to": "0x0000E3BD",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": "sub_E36F",
+    "to_func_ea": "0x0000E36F"
+  },
+  {
+    "from": "0x0000E3B4",
+    "to": "0x0000E2E5",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": "sub_E2E5",
+    "to_func_ea": "0x0000E2E5"
+  },
+  {
+    "from": "0x0000E3B7",
+    "to": "0x00005938",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E3BF",
+    "to": "0x0000E389",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": "sub_E36F",
+    "to_func_ea": "0x0000E36F"
+  },
+  {
+    "from": "0x0000E3C2",
+    "to": "0x0000ED7D",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E36F",
+    "from_func_ea": "0x0000E36F",
+    "to_func": "sub_ED7D",
+    "to_func_ea": "0x0000ED7D"
+  },
+  {
+    "from": "0x0000E3D2",
+    "to": "0x0007FFF8",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E3CE",
+    "from_func_ea": "0x0000E3CE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E3DC",
+    "to": "0x0000E70B",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E3CE",
+    "from_func_ea": "0x0000E3CE",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E3E2",
+    "to": "0x0000F34A",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E3CE",
+    "from_func_ea": "0x0000E3CE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E3EB",
+    "to": "0x0000E3FC",
+    "type": "Data_Informational",
+    "is_code": false,
+    "from_func": "sub_E3CE",
+    "from_func_ea": "0x0000E3CE",
+    "to_func": "sub_E3CE",
+    "to_func_ea": "0x0000E3CE"
+  },
+  {
+    "from": "0x0000E3F8",
+    "to": "0x0000E400",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E3CE",
+    "from_func_ea": "0x0000E3CE",
+    "to_func": "sub_E3CE",
+    "to_func_ea": "0x0000E3CE"
+  },
+  {
+    "from": "0x0000E3FE",
+    "to": "0x0000E402",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E3CE",
+    "from_func_ea": "0x0000E3CE",
+    "to_func": "sub_E3CE",
+    "to_func_ea": "0x0000E3CE"
+  },
+  {
+    "from": "0x0000E40A",
+    "to": "0x0000009A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E414",
+    "to": "0x0000E7E9",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E7E9",
+    "to_func_ea": "0x0000E7E9"
+  },
+  {
+    "from": "0x0000E41B",
+    "to": "0x0000E867",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E41F",
+    "to": "0x0000E69C",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E426",
+    "to": "0x0000E432",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E406",
+    "to_func_ea": "0x0000E406"
+  },
+  {
+    "from": "0x0000E428",
+    "to": "0x0000E69C",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E42F",
+    "to": "0x0000E428",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E406",
+    "to_func_ea": "0x0000E406"
+  },
+  {
+    "from": "0x0000E432",
+    "to": "0x0000E828",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E828",
+    "to_func_ea": "0x0000E828"
+  },
+  {
+    "from": "0x0000E43F",
+    "to": "0x0000E70B",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E448",
+    "to": "0x0000E459",
+    "type": "Data_Informational",
+    "is_code": false,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E406",
+    "to_func_ea": "0x0000E406"
+  },
+  {
+    "from": "0x0000E44F",
+    "to": "0x0000E459",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E406",
+    "to_func_ea": "0x0000E406"
+  },
+  {
+    "from": "0x0000E457",
+    "to": "0x0000E45B",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E406",
+    "to_func_ea": "0x0000E406"
+  },
+  {
+    "from": "0x0000E46B",
+    "to": "0x0000E439",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": "sub_E406",
+    "to_func_ea": "0x0000E406"
+  },
+  {
+    "from": "0x0000E46E",
+    "to": "0x0000009A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E406",
+    "from_func_ea": "0x0000E406",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E483",
+    "to": "0x0000593A",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E479",
+    "from_func_ea": "0x0000E479",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E48A",
+    "to": "0x0000E4CE",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E479",
+    "from_func_ea": "0x0000E479",
+    "to_func": "sub_E479",
+    "to_func_ea": "0x0000E479"
+  },
+  {
+    "from": "0x0000E48D",
+    "to": "0x0000F30C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E479",
+    "from_func_ea": "0x0000E479",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E49C",
+    "to": "0x0000E4C5",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E479",
+    "from_func_ea": "0x0000E479",
+    "to_func": "sub_E479",
+    "to_func_ea": "0x0000E479"
+  },
+  {
+    "from": "0x0000E4B3",
+    "to": "0x00000008",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E479",
+    "from_func_ea": "0x0000E479",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E4B8",
+    "to": "0x0000E406",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E479",
+    "from_func_ea": "0x0000E479",
+    "to_func": "sub_E406",
+    "to_func_ea": "0x0000E406"
+  },
+  {
+    "from": "0x0000E4BB",
+    "to": "0x00000008",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E479",
+    "from_func_ea": "0x0000E479",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E4C9",
+    "to": "0x0000E499",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E479",
+    "from_func_ea": "0x0000E479",
+    "to_func": "sub_E479",
+    "to_func_ea": "0x0000E479"
+  },
+  {
+    "from": "0x0000E4CC",
+    "to": "0x0000E4D0",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E479",
+    "from_func_ea": "0x0000E479",
+    "to_func": "sub_E479",
+    "to_func_ea": "0x0000E479"
+  },
+  {
+    "from": "0x0000E4E0",
+    "to": "0x0000593A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E4E6",
+    "to": "0x0000E479",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": "sub_E479",
+    "to_func_ea": "0x0000E479"
+  },
+  {
+    "from": "0x0000E4E9",
+    "to": "0x0000E514",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": "sub_E4DE",
+    "to_func_ea": "0x0000E4DE"
+  },
+  {
+    "from": "0x0000E4F0",
+    "to": "0x0000F1B7",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": "sub_F1B7",
+    "to_func_ea": "0x0000F1B7"
+  },
+  {
+    "from": "0x0000E4F4",
+    "to": "0x0000ED86",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": "sub_ED86",
+    "to_func_ea": "0x0000ED86"
+  },
+  {
+    "from": "0x0000E4F8",
+    "to": "0x00005938",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E4FE",
+    "to": "0x00020000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E506",
+    "to": "0x00005828",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E50C",
+    "to": "0x00005940",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E512",
+    "to": "0x0000E516",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": "sub_E4DE",
+    "to_func_ea": "0x0000E4DE"
+  },
+  {
+    "from": "0x0000E514",
+    "to": "0x0000E514",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E4DE",
+    "from_func_ea": "0x0000E4DE",
+    "to_func": "sub_E4DE",
+    "to_func_ea": "0x0000E4DE"
+  },
+  {
+    "from": "0x0000E51E",
+    "to": "0x0000E7E9",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E7E9",
+    "to_func_ea": "0x0000E7E9"
+  },
+  {
+    "from": "0x0000E524",
+    "to": "0x0000E635",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E635",
+    "to_func_ea": "0x0000E635"
+  },
+  {
+    "from": "0x0000E528",
+    "to": "0x0000E69C",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E52F",
+    "to": "0x0000E53B",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E51A",
+    "to_func_ea": "0x0000E51A"
+  },
+  {
+    "from": "0x0000E531",
+    "to": "0x0000E69C",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E538",
+    "to": "0x0000E531",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E51A",
+    "to_func_ea": "0x0000E51A"
+  },
+  {
+    "from": "0x0000E53B",
+    "to": "0x0000E828",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E828",
+    "to_func_ea": "0x0000E828"
+  },
+  {
+    "from": "0x0000E53F",
+    "to": "0x00005830",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E54A",
+    "to": "0x00005940",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E550",
+    "to": "0x0000E559",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E51A",
+    "to_func_ea": "0x0000E51A"
+  },
+  {
+    "from": "0x0000E552",
+    "to": "0x0000ED75",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_ED75",
+    "to_func_ea": "0x0000ED75"
+  },
+  {
+    "from": "0x0000E556",
+    "to": "0x0000E4DE",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E4DE",
+    "to_func_ea": "0x0000E4DE"
+  },
+  {
+    "from": "0x0000E559",
+    "to": "0x0000ED4B",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_ED4B",
+    "to_func_ea": "0x0000ED4B"
+  },
+  {
+    "from": "0x0000E55D",
+    "to": "0x0000E559",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E51A",
+    "from_func_ea": "0x0000E51A",
+    "to_func": "sub_E51A",
+    "to_func_ea": "0x0000E51A"
+  },
+  {
+    "from": "0x0000E56D",
+    "to": "0x0000E631",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E573",
+    "to": "0x0000E631",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E57C",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E584",
+    "to": "0x00000002",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E589",
+    "to": "0x00000004",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E590",
+    "to": "0x0000E59A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E597",
+    "to": "0x0000E592",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E5C0",
+    "to": "0x0000E5BB",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E5C8",
+    "to": "0x0000E5D2",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E5CF",
+    "to": "0x0000E5CA",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E5D7",
+    "to": "0x0000E5FF",
+    "type": "Data_Informational",
+    "is_code": false,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E5ED",
+    "to": "0x0000E5E8",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E5F5",
+    "to": "0x0000E5FF",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E5FC",
+    "to": "0x0000E5F7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E607",
+    "to": "0x0000E62F",
+    "type": "Data_Informational",
+    "is_code": false,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E61D",
+    "to": "0x0000E618",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E625",
+    "to": "0x0000E62F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E62C",
+    "to": "0x0000E627",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E55F",
+    "from_func_ea": "0x0000E55F",
+    "to_func": "sub_E55F",
+    "to_func_ea": "0x0000E55F"
+  },
+  {
+    "from": "0x0000E63C",
+    "to": "0x0000E646",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E635",
+    "from_func_ea": "0x0000E635",
+    "to_func": "sub_E635",
+    "to_func_ea": "0x0000E635"
+  },
+  {
+    "from": "0x0000E643",
+    "to": "0x0000E63E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E635",
+    "from_func_ea": "0x0000E635",
+    "to_func": "sub_E635",
+    "to_func_ea": "0x0000E635"
+  },
+  {
+    "from": "0x0000E665",
+    "to": "0x0000E660",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E635",
+    "from_func_ea": "0x0000E635",
+    "to_func": "sub_E635",
+    "to_func_ea": "0x0000E635"
+  },
+  {
+    "from": "0x0000E66D",
+    "to": "0x0000E677",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E635",
+    "from_func_ea": "0x0000E635",
+    "to_func": "sub_E635",
+    "to_func_ea": "0x0000E635"
+  },
+  {
+    "from": "0x0000E674",
+    "to": "0x0000E66F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E635",
+    "from_func_ea": "0x0000E635",
+    "to_func": "sub_E635",
+    "to_func_ea": "0x0000E635"
+  },
+  {
+    "from": "0x0000E688",
+    "to": "0x0000E683",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E635",
+    "from_func_ea": "0x0000E635",
+    "to_func": "sub_E635",
+    "to_func_ea": "0x0000E635"
+  },
+  {
+    "from": "0x0000E690",
+    "to": "0x0000E69A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E635",
+    "from_func_ea": "0x0000E635",
+    "to_func": "sub_E635",
+    "to_func_ea": "0x0000E635"
+  },
+  {
+    "from": "0x0000E697",
+    "to": "0x0000E692",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E635",
+    "from_func_ea": "0x0000E635",
+    "to_func": "sub_E635",
+    "to_func_ea": "0x0000E635"
+  },
+  {
+    "from": "0x0000E6A1",
+    "to": "0x0000E6AB",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E69C",
+    "from_func_ea": "0x0000E69C",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E6A8",
+    "to": "0x0000E6A3",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E69C",
+    "from_func_ea": "0x0000E69C",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E6CA",
+    "to": "0x0000E6C5",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E69C",
+    "from_func_ea": "0x0000E69C",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E6D2",
+    "to": "0x0000E6DC",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E69C",
+    "from_func_ea": "0x0000E69C",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E6D9",
+    "to": "0x0000E6D4",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E69C",
+    "from_func_ea": "0x0000E69C",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E6F0",
+    "to": "0x0000E6EB",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E69C",
+    "from_func_ea": "0x0000E69C",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E6F8",
+    "to": "0x0000E702",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E69C",
+    "from_func_ea": "0x0000E69C",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E6FF",
+    "to": "0x0000E6FA",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E69C",
+    "from_func_ea": "0x0000E69C",
+    "to_func": "sub_E69C",
+    "to_func_ea": "0x0000E69C"
+  },
+  {
+    "from": "0x0000E719",
+    "to": "0x0000E7E5",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E71F",
+    "to": "0x0000E7E5",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E728",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E730",
+    "to": "0x00000002",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E735",
+    "to": "0x00000004",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E73C",
+    "to": "0x0000E746",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E743",
+    "to": "0x0000E73E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E76C",
+    "to": "0x0000E767",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E774",
+    "to": "0x0000E77E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E77B",
+    "to": "0x0000E776",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E783",
+    "to": "0x0000E7AB",
+    "type": "Data_Informational",
+    "is_code": false,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E799",
+    "to": "0x0000E794",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E7A1",
+    "to": "0x0000E7AB",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E7A8",
+    "to": "0x0000E7A3",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E7B3",
+    "to": "0x0000E7E3",
+    "type": "Data_Informational",
+    "is_code": false,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E7CA",
+    "to": "0x0000E7C5",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E7D2",
+    "to": "0x0000E7DC",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E7D9",
+    "to": "0x0000E7D4",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E70B",
+    "from_func_ea": "0x0000E70B",
+    "to_func": "sub_E70B",
+    "to_func_ea": "0x0000E70B"
+  },
+  {
+    "from": "0x0000E7EE",
+    "to": "0x0000E7F8",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E7E9",
+    "from_func_ea": "0x0000E7E9",
+    "to_func": "sub_E7E9",
+    "to_func_ea": "0x0000E7E9"
+  },
+  {
+    "from": "0x0000E7F5",
+    "to": "0x0000E7F0",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E7E9",
+    "from_func_ea": "0x0000E7E9",
+    "to_func": "sub_E7E9",
+    "to_func_ea": "0x0000E7E9"
+  },
+  {
+    "from": "0x0000E814",
+    "to": "0x0000E80F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E7E9",
+    "from_func_ea": "0x0000E7E9",
+    "to_func": "sub_E7E9",
+    "to_func_ea": "0x0000E7E9"
+  },
+  {
+    "from": "0x0000E81C",
+    "to": "0x0000E826",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E7E9",
+    "from_func_ea": "0x0000E7E9",
+    "to_func": "sub_E7E9",
+    "to_func_ea": "0x0000E7E9"
+  },
+  {
+    "from": "0x0000E823",
+    "to": "0x0000E81E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E7E9",
+    "from_func_ea": "0x0000E7E9",
+    "to_func": "sub_E7E9",
+    "to_func_ea": "0x0000E7E9"
+  },
+  {
+    "from": "0x0000E82D",
+    "to": "0x0000E837",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E828",
+    "from_func_ea": "0x0000E828",
+    "to_func": "sub_E828",
+    "to_func_ea": "0x0000E828"
+  },
+  {
+    "from": "0x0000E834",
+    "to": "0x0000E82F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E828",
+    "from_func_ea": "0x0000E828",
+    "to_func": "sub_E828",
+    "to_func_ea": "0x0000E828"
+  },
+  {
+    "from": "0x0000E853",
+    "to": "0x0000E84E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E828",
+    "from_func_ea": "0x0000E828",
+    "to_func": "sub_E828",
+    "to_func_ea": "0x0000E828"
+  },
+  {
+    "from": "0x0000E85B",
+    "to": "0x0000E865",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E828",
+    "from_func_ea": "0x0000E828",
+    "to_func": "sub_E828",
+    "to_func_ea": "0x0000E828"
+  },
+  {
+    "from": "0x0000E862",
+    "to": "0x0000E85D",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E828",
+    "from_func_ea": "0x0000E828",
+    "to_func": "sub_E828",
+    "to_func_ea": "0x0000E828"
+  },
+  {
+    "from": "0x0000E86E",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E876",
+    "to": "0x00000002",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E87B",
+    "to": "0x00000004",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E882",
+    "to": "0x0000E88C",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E889",
+    "to": "0x0000E884",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E8AB",
+    "to": "0x0000E8A6",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E8B3",
+    "to": "0x0000E8BD",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E8BA",
+    "to": "0x0000E8B5",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E8C2",
+    "to": "0x0000E8EA",
+    "type": "Data_Informational",
+    "is_code": false,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E8D8",
+    "to": "0x0000E8D3",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E8E0",
+    "to": "0x0000E8EA",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E8E7",
+    "to": "0x0000E8E2",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E867",
+    "from_func_ea": "0x0000E867",
+    "to_func": "sub_E867",
+    "to_func_ea": "0x0000E867"
+  },
+  {
+    "from": "0x0000E8F5",
+    "to": "0x0000E8FF",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E8F0",
+    "from_func_ea": "0x0000E8F0",
+    "to_func": "sub_E8F0",
+    "to_func_ea": "0x0000E8F0"
+  },
+  {
+    "from": "0x0000E8FC",
+    "to": "0x0000E8F7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E8F0",
+    "from_func_ea": "0x0000E8F0",
+    "to_func": "sub_E8F0",
+    "to_func_ea": "0x0000E8F0"
+  },
+  {
+    "from": "0x0000E91B",
+    "to": "0x0000E916",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E8F0",
+    "from_func_ea": "0x0000E8F0",
+    "to_func": "sub_E8F0",
+    "to_func_ea": "0x0000E8F0"
+  },
+  {
+    "from": "0x0000E923",
+    "to": "0x0000E92D",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E8F0",
+    "from_func_ea": "0x0000E8F0",
+    "to_func": "sub_E8F0",
+    "to_func_ea": "0x0000E8F0"
+  },
+  {
+    "from": "0x0000E92A",
+    "to": "0x0000E925",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E8F0",
+    "from_func_ea": "0x0000E8F0",
+    "to_func": "sub_E8F0",
+    "to_func_ea": "0x0000E8F0"
+  },
+  {
+    "from": "0x0000E934",
+    "to": "0x0000E93E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E92F",
+    "from_func_ea": "0x0000E92F",
+    "to_func": "sub_E92F",
+    "to_func_ea": "0x0000E92F"
+  },
+  {
+    "from": "0x0000E93B",
+    "to": "0x0000E936",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E92F",
+    "from_func_ea": "0x0000E92F",
+    "to_func": "sub_E92F",
+    "to_func_ea": "0x0000E92F"
+  },
+  {
+    "from": "0x0000E97C",
+    "to": "0x0000E986",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E977",
+    "from_func_ea": "0x0000E977",
+    "to_func": "sub_E977",
+    "to_func_ea": "0x0000E977"
+  },
+  {
+    "from": "0x0000E983",
+    "to": "0x0000E97E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E977",
+    "from_func_ea": "0x0000E977",
+    "to_func": "sub_E977",
+    "to_func_ea": "0x0000E977"
+  },
+  {
+    "from": "0x0000E990",
+    "to": "0x0000E98B",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_E977",
+    "from_func_ea": "0x0000E977",
+    "to_func": "sub_E977",
+    "to_func_ea": "0x0000E977"
+  },
+  {
+    "from": "0x0000E9CC",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E977",
+    "from_func_ea": "0x0000E977",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E9D3",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_E977",
+    "from_func_ea": "0x0000E977",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000E9FA",
+    "to": "0x0000560E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_E9FA",
+    "from_func_ea": "0x0000E9FA",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EA23",
+    "to": "0x0000EDB2",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EA08",
+    "from_func_ea": "0x0000EA08",
+    "to_func": "sub_EDB2",
+    "to_func_ea": "0x0000EDB2"
+  },
+  {
+    "from": "0x0000EA2F",
+    "to": "0x0000EE14",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EE14",
+    "to_func_ea": "0x0000EE14"
+  },
+  {
+    "from": "0x0000EA33",
+    "to": "0x0000EB84",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA37",
+    "to": "0x00005826",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EA3C",
+    "to": "0x0000EB84",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA40",
+    "to": "0x0000581E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EA45",
+    "to": "0x0000EA4E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA47",
+    "to": "0x0000581C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EA4C",
+    "to": "0x0000EA4E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA4E",
+    "to": "0x0000EAE6",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA58",
+    "to": "0x0000EABA",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA61",
+    "to": "0x0000EA95",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA6A",
+    "to": "0x0000EB4D",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA6E",
+    "to": "0x00000002",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EA72",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EA7C",
+    "to": "0x0000EB4F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA80",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EA8D",
+    "to": "0x0000EA08",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA08",
+    "to_func_ea": "0x0000EA08"
+  },
+  {
+    "from": "0x0000EA92",
+    "to": "0x0000EB4F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EA95",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EA99",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EAA3",
+    "to": "0x0000EB4F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EAA7",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EAB2",
+    "to": "0x0000EA08",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA08",
+    "to_func_ea": "0x0000EA08"
+  },
+  {
+    "from": "0x0000EAB7",
+    "to": "0x0000EB4F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EABA",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EAC4",
+    "to": "0x0000EB4F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EAC8",
+    "to": "0x0000560E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EADE",
+    "to": "0x0000EA08",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA08",
+    "to_func_ea": "0x0000EA08"
+  },
+  {
+    "from": "0x0000EAE3",
+    "to": "0x0000EB4F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EAE6",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EAF0",
+    "to": "0x0000EB4F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EAF3",
+    "to": "0x0000560E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EB00",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EB46",
+    "to": "0x0000EA08",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA08",
+    "to_func_ea": "0x0000EA08"
+  },
+  {
+    "from": "0x0000EB4B",
+    "to": "0x0000EB4F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EB61",
+    "to": "0x0000EB70",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EB63",
+    "to": "0x0000581C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EB6C",
+    "to": "0x0000EA4E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000EB70",
+    "to": "0x0000581E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EB77",
+    "to": "0x0000581C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EB7E",
+    "to": "0x0000581E",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EA2B",
+    "from_func_ea": "0x0000EA2B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EB8C",
+    "to": "0x0000560E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EB8A",
+    "from_func_ea": "0x0000EB8A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EBA8",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EB8A",
+    "from_func_ea": "0x0000EB8A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EBB3",
+    "to": "0x00005820",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EBB8",
+    "to": "0x0000560E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EBD8",
+    "to": "0x0000EE2A",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EE2A",
+    "to_func_ea": "0x0000EE2A"
+  },
+  {
+    "from": "0x0000EBDC",
+    "to": "0x00005820",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EBEA",
+    "to": "0x0000ECC2",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EBEE",
+    "to": "0x00005820",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EC09",
+    "to": "0x0000ECBA",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC1A",
+    "to": "0x00005824",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EC1F",
+    "to": "0x0000EC3F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC2C",
+    "to": "0x00005824",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EC3C",
+    "to": "0x0000ECC7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC49",
+    "to": "0x0000ECAB",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC54",
+    "to": "0x0000ECA6",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC5F",
+    "to": "0x0000EC6F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC69",
+    "to": "0x0000EC9B",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC6C",
+    "to": "0x0000ECC7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC6F",
+    "to": "0x0000F352",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EC75",
+    "to": "0x0000560E",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EC85",
+    "to": "0x0000ECC7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC92",
+    "to": "0x0000ECC7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000EC95",
+    "to": "0x0000E4DE",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_E4DE",
+    "to_func_ea": "0x0000E4DE"
+  },
+  {
+    "from": "0x0000EC99",
+    "to": "0x0000ECC7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000ECA0",
+    "to": "0x0000E36F",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_E36F",
+    "to_func_ea": "0x0000E36F"
+  },
+  {
+    "from": "0x0000ECA4",
+    "to": "0x0000ECC7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000ECA6",
+    "to": "0x0000EB8A",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EB8A",
+    "to_func_ea": "0x0000EB8A"
+  },
+  {
+    "from": "0x0000ECA9",
+    "to": "0x0000ECC7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000ECAB",
+    "to": "0x00005824",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ECB1",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ECB8",
+    "to": "0x0000ECC7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000ECBA",
+    "to": "0x00005822",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ECC0",
+    "to": "0x0000ECC7",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000ECC2",
+    "to": "0x00005820",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EBAF",
+    "from_func_ea": "0x0000EBAF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ECCD",
+    "to": "0x0000EE91",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_EE91",
+    "to_func_ea": "0x0000EE91"
+  },
+  {
+    "from": "0x0000ECD1",
+    "to": "0x0000ED47",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ECD4",
+    "to": "0x00005820",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ECD9",
+    "to": "0x0000ED44",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ECDC",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ECE4",
+    "to": "0x0000EE2A",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_EE2A",
+    "to_func_ea": "0x0000EE2A"
+  },
+  {
+    "from": "0x0000ECE8",
+    "to": "0x00005822",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ECED",
+    "to": "0x0000ED36",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ECF0",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ECF4",
+    "to": "0x0000ED47",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ECFB",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED01",
+    "to": "0x0000ED28",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ED04",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED0C",
+    "to": "0x0000ED28",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ED0F",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED11",
+    "to": "0x000056D2",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED16",
+    "to": "0x00005820",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED1C",
+    "to": "0x0000EE91",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_EE91",
+    "to_func_ea": "0x0000EE91"
+  },
+  {
+    "from": "0x0000ED20",
+    "to": "0x0000ED47",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ED23",
+    "to": "0x0000EBAF",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000ED26",
+    "to": "0x0000ED47",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ED28",
+    "to": "0x00005820",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED2E",
+    "to": "0x00005822",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED34",
+    "to": "0x0000ED47",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ED36",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED3C",
+    "to": "0x00005822",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED42",
+    "to": "0x0000ED47",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ED44",
+    "to": "0x0000EBAF",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_ECCB",
+    "from_func_ea": "0x0000ECCB",
+    "to_func": "sub_EBAF",
+    "to_func_ea": "0x0000EBAF"
+  },
+  {
+    "from": "0x0000ED4F",
+    "to": "0x00005824",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_ED4B",
+    "from_func_ea": "0x0000ED4B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED56",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ED4B",
+    "from_func_ea": "0x0000ED4B",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED5C",
+    "to": "0x0000ED61",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_ED4B",
+    "from_func_ea": "0x0000ED4B",
+    "to_func": "sub_ED4B",
+    "to_func_ea": "0x0000ED4B"
+  },
+  {
+    "from": "0x0000ED5E",
+    "to": "0x0000EA2B",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_ED4B",
+    "from_func_ea": "0x0000ED4B",
+    "to_func": "sub_EA2B",
+    "to_func_ea": "0x0000EA2B"
+  },
+  {
+    "from": "0x0000ED61",
+    "to": "0x0000ECCB",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_ED4B",
+    "from_func_ea": "0x0000ED4B",
+    "to_func": "sub_ECCB",
+    "to_func_ea": "0x0000ECCB"
+  },
+  {
+    "from": "0x0000ED6A",
+    "to": "0x0000E9FA",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_ED68",
+    "from_func_ea": "0x0000ED68",
+    "to_func": "sub_E9FA",
+    "to_func_ea": "0x0000E9FA"
+  },
+  {
+    "from": "0x0000ED6D",
+    "to": "0x0000EEA7",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_ED68",
+    "from_func_ea": "0x0000ED68",
+    "to_func": "sub_EEA7",
+    "to_func_ea": "0x0000EEA7"
+  },
+  {
+    "from": "0x0000ED75",
+    "to": "0x00005824",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ED75",
+    "from_func_ea": "0x0000ED75",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED7D",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ED7D",
+    "from_func_ea": "0x0000ED7D",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED86",
+    "to": "0x00005826",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ED86",
+    "from_func_ea": "0x0000ED86",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000ED8F",
+    "to": "0x00005004",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_ED8F",
+    "from_func_ea": "0x0000ED8F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EDAB",
+    "to": "0x00005004",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_ED8F",
+    "from_func_ea": "0x0000ED8F",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EDB6",
+    "to": "0x0000ED8F",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EDB2",
+    "from_func_ea": "0x0000EDB2",
+    "to_func": "sub_ED8F",
+    "to_func_ea": "0x0000ED8F"
+  },
+  {
+    "from": "0x0000EDBB",
+    "to": "0x0000ED8F",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EDB2",
+    "from_func_ea": "0x0000EDB2",
+    "to_func": "sub_ED8F",
+    "to_func_ea": "0x0000ED8F"
+  },
+  {
+    "from": "0x0000EDC4",
+    "to": "0x0000EDE3",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EDB2",
+    "from_func_ea": "0x0000EDB2",
+    "to_func": "sub_EDB2",
+    "to_func_ea": "0x0000EDB2"
+  },
+  {
+    "from": "0x0000EDCF",
+    "to": "0x0000EDE1",
+    "type": "Data_Informational",
+    "is_code": false,
+    "from_func": "sub_EDB2",
+    "from_func_ea": "0x0000EDB2",
+    "to_func": "sub_EDB2",
+    "to_func_ea": "0x0000EDB2"
+  },
+  {
+    "from": "0x0000EDDE",
+    "to": "0x0000ED8F",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EDB2",
+    "from_func_ea": "0x0000EDB2",
+    "to_func": "sub_ED8F",
+    "to_func_ea": "0x0000ED8F"
+  },
+  {
+    "from": "0x0000EDE7",
+    "to": "0x0000ED8F",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EDB2",
+    "from_func_ea": "0x0000EDB2",
+    "to_func": "sub_ED8F",
+    "to_func_ea": "0x0000ED8F"
+  },
+  {
+    "from": "0x0000EDFE",
+    "to": "0x0000560A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EDB2",
+    "from_func_ea": "0x0000EDB2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE04",
+    "to": "0x00005608",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EDB2",
+    "from_func_ea": "0x0000EDB2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE0A",
+    "to": "0x0000560C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EDB2",
+    "from_func_ea": "0x0000EDB2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE14",
+    "to": "0x00005006",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EE14",
+    "from_func_ea": "0x0000EE14",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE19",
+    "to": "0x00005004",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EE14",
+    "from_func_ea": "0x0000EE14",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE2C",
+    "to": "0x00005000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE31",
+    "to": "0x00005002",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE3A",
+    "to": "0x0000EE52",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": "sub_EE2A",
+    "to_func_ea": "0x0000EE2A"
+  },
+  {
+    "from": "0x0000EE45",
+    "to": "0x0000EE8F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": "sub_EE2A",
+    "to_func_ea": "0x0000EE2A"
+  },
+  {
+    "from": "0x0000EE4E",
+    "to": "0x0000EE5D",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": "sub_EE2A",
+    "to_func_ea": "0x0000EE2A"
+  },
+  {
+    "from": "0x0000EE50",
+    "to": "0x0000EE8F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": "sub_EE2A",
+    "to_func_ea": "0x0000EE2A"
+  },
+  {
+    "from": "0x0000EE5A",
+    "to": "0x0000EE8F",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": "sub_EE2A",
+    "to_func_ea": "0x0000EE2A"
+  },
+  {
+    "from": "0x0000EE65",
+    "to": "0x0000EE8A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": "sub_EE2A",
+    "to_func_ea": "0x0000EE2A"
+  },
+  {
+    "from": "0x0000EE6E",
+    "to": "0x00005000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE74",
+    "to": "0x0000EE88",
+    "type": "Data_Informational",
+    "is_code": false,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": "sub_EE2A",
+    "to_func_ea": "0x0000EE2A"
+  },
+  {
+    "from": "0x0000EE8A",
+    "to": "0x00005002",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EE2A",
+    "from_func_ea": "0x0000EE2A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE91",
+    "to": "0x00005002",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EE91",
+    "from_func_ea": "0x0000EE91",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EE96",
+    "to": "0x00005000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EE91",
+    "from_func_ea": "0x0000EE91",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EEA9",
+    "to": "0x00005000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EEA7",
+    "from_func_ea": "0x0000EEA7",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EEB5",
+    "to": "0x0000E977",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_EEA7",
+    "from_func_ea": "0x0000EEA7",
+    "to_func": "sub_E977",
+    "to_func_ea": "0x0000E977"
+  },
+  {
+    "from": "0x0000EEC8",
+    "to": "0x00000006",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EECD",
+    "to": "0x00000006",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EEE6",
+    "to": "0x00000008",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EEEB",
+    "to": "0x00000014",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EEF0",
+    "to": "0x0000001A",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF12",
+    "to": "0x0000EF6A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": "isr_PROG2_3_I2S1",
+    "to_func_ea": "0x0000EEC8"
+  },
+  {
+    "from": "0x0000EF1C",
+    "to": "0x00005000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF3B",
+    "to": "0x00005000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF40",
+    "to": "0x00005608",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF47",
+    "to": "0x0000EF6A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": "isr_PROG2_3_I2S1",
+    "to_func_ea": "0x0000EEC8"
+  },
+  {
+    "from": "0x0000EF4A",
+    "to": "0x0000560A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF51",
+    "to": "0x0000560A",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF56",
+    "to": "0x0000EF6A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": "isr_PROG2_3_I2S1",
+    "to_func_ea": "0x0000EEC8"
+  },
+  {
+    "from": "0x0000EF59",
+    "to": "0x00005608",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF6D",
+    "to": "0x0000EFC1",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": "isr_PROG2_3_I2S1",
+    "to_func_ea": "0x0000EEC8"
+  },
+  {
+    "from": "0x0000EF70",
+    "to": "0x0000560C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF77",
+    "to": "0x0000EFB9",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": "isr_PROG2_3_I2S1",
+    "to_func_ea": "0x0000EEC8"
+  },
+  {
+    "from": "0x0000EF7A",
+    "to": "0x00005006",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF7F",
+    "to": "0x00005004",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF8A",
+    "to": "0x0000560C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EF96",
+    "to": "0x0000EFBD",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": "isr_PROG2_3_I2S1",
+    "to_func_ea": "0x0000EEC8"
+  },
+  {
+    "from": "0x0000EFB2",
+    "to": "0x00005006",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EFB7",
+    "to": "0x0000EFBD",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": "isr_PROG2_3_I2S1",
+    "to_func_ea": "0x0000EEC8"
+  },
+  {
+    "from": "0x0000EFC9",
+    "to": "0x0000001A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EFCE",
+    "to": "0x00000014",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EFD3",
+    "to": "0x00000008",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "isr_PROG2_3_I2S1",
+    "from_func_ea": "0x0000EEC8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EFEB",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EFDE",
+    "from_func_ea": "0x0000EFDE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EFF4",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EFDE",
+    "from_func_ea": "0x0000EFDE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000EFFA",
+    "to": "0x0000F00D",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EFDE",
+    "from_func_ea": "0x0000EFDE",
+    "to_func": "sub_EFDE",
+    "to_func_ea": "0x0000EFDE"
+  },
+  {
+    "from": "0x0000EFFD",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_EFDE",
+    "from_func_ea": "0x0000EFDE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F004",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_EFDE",
+    "from_func_ea": "0x0000EFDE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F00A",
+    "to": "0x0000EFFD",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_EFDE",
+    "from_func_ea": "0x0000EFDE",
+    "to_func": "sub_EFDE",
+    "to_func_ea": "0x0000EFDE"
+  },
+  {
+    "from": "0x0000F0B2",
+    "to": "0x00000002",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F0B9",
+    "to": "0x0000008C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F0C0",
+    "to": "0x00000000",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F0C6",
+    "to": "0x0000008A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F0D2",
+    "to": "0x00000092",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F0DB",
+    "to": "0x0000F0EC",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": "sub_F0B2",
+    "to_func_ea": "0x0000F0B2"
+  },
+  {
+    "from": "0x0000F0DD",
+    "to": "0x00000094",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F0EA",
+    "to": "0x0000F0EE",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": "sub_F0B2",
+    "to_func_ea": "0x0000F0B2"
+  },
+  {
+    "from": "0x0000F0EE",
+    "to": "0x00000092",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F0F5",
+    "to": "0x00000094",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F0B2",
+    "from_func_ea": "0x0000F0B2",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F100",
+    "to": "0x0000F0B2",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_F0B2",
+    "to_func_ea": "0x0000F0B2"
+  },
+  {
+    "from": "0x0000F105",
+    "to": "0x0000EFDE",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_EFDE",
+    "to_func_ea": "0x0000EFDE"
+  },
+  {
+    "from": "0x0000F109",
+    "to": "0x0000F194",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_F194",
+    "to_func_ea": "0x0000F194"
+  },
+  {
+    "from": "0x0000F10D",
+    "to": "0x0000F031",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_F031",
+    "to_func_ea": "0x0000F031"
+  },
+  {
+    "from": "0x0000F111",
+    "to": "0x0000F011",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_F011",
+    "to_func_ea": "0x0000F011"
+  },
+  {
+    "from": "0x0000F115",
+    "to": "0x0000E92F",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_E92F",
+    "to_func_ea": "0x0000E92F"
+  },
+  {
+    "from": "0x0000F119",
+    "to": "0x0000F125",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_F0FE",
+    "to_func_ea": "0x0000F0FE"
+  },
+  {
+    "from": "0x0000F11B",
+    "to": "0x0000E3CE",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_E3CE",
+    "to_func_ea": "0x0000E3CE"
+  },
+  {
+    "from": "0x0000F11F",
+    "to": "0x0000F125",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_F0FE",
+    "to_func_ea": "0x0000F0FE"
+  },
+  {
+    "from": "0x0000F121",
+    "to": "0x0000E233",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_E233",
+    "to_func_ea": "0x0000E233"
+  },
+  {
+    "from": "0x0000F125",
+    "to": "0x0000ED68",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_ED68",
+    "to_func_ea": "0x0000ED68"
+  },
+  {
+    "from": "0x0000F12D",
+    "to": "0x0000E51A",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F0FE",
+    "from_func_ea": "0x0000F0FE",
+    "to_func": "sub_E51A",
+    "to_func_ea": "0x0000E51A"
+  },
+  {
+    "from": "0x0000F142",
+    "to": "0x00005948",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F135",
+    "from_func_ea": "0x0000F135",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F174",
+    "to": "0x0000F2DE",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F135",
+    "from_func_ea": "0x0000F135",
+    "to_func": "sub_F2DE",
+    "to_func_ea": "0x0000F2DE"
+  },
+  {
+    "from": "0x0000F178",
+    "to": "0x00005944",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F135",
+    "from_func_ea": "0x0000F135",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F183",
+    "to": "0x00000008",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F135",
+    "from_func_ea": "0x0000F135",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F196",
+    "to": "0x00005944",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F194",
+    "from_func_ea": "0x0000F194",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F1A1",
+    "to": "0x00005948",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F194",
+    "from_func_ea": "0x0000F194",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F1A8",
+    "to": "0x0000F135",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F194",
+    "from_func_ea": "0x0000F194",
+    "to_func": "sub_F135",
+    "to_func_ea": "0x0000F135"
+  },
+  {
+    "from": "0x0000F1AF",
+    "to": "0x00005944",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F1AF",
+    "from_func_ea": "0x0000F1AF",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F1C1",
+    "to": "0x0000F1BF",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_F1B7",
+    "from_func_ea": "0x0000F1B7",
+    "to_func": "sub_F1B7",
+    "to_func_ea": "0x0000F1B7"
+  },
+  {
+    "from": "0x0000F1C6",
+    "to": "0x0000F1BD",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_F1B7",
+    "from_func_ea": "0x0000F1B7",
+    "to_func": "sub_F1B7",
+    "to_func_ea": "0x0000F1B7"
+  },
+  {
+    "from": "0x0000F1D6",
+    "to": "0x0000F358",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F1DE",
+    "to": "0x0000F20A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": "_auto_init",
+    "to_func_ea": "0x0000F1D4"
+  },
+  {
+    "from": "0x0000F1E3",
+    "to": "0x0000F20A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": "_auto_init",
+    "to_func_ea": "0x0000F1D4"
+  },
+  {
+    "from": "0x0000F1F9",
+    "to": "0x0000F202",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": "_auto_init",
+    "to_func_ea": "0x0000F1D4"
+  },
+  {
+    "from": "0x0000F200",
+    "to": "0x0000F1E1",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": "_auto_init",
+    "to_func_ea": "0x0000F1D4"
+  },
+  {
+    "from": "0x0000F208",
+    "to": "0x0000F1E1",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": "_auto_init",
+    "to_func_ea": "0x0000F1D4"
+  },
+  {
+    "from": "0x0000F20A",
+    "to": "0x00FFFFFE",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F212",
+    "to": "0x0000F21D",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": "_auto_init",
+    "to_func_ea": "0x0000F1D4"
+  },
+  {
+    "from": "0x0000F217",
+    "to": "0x0000F21D",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": "_auto_init",
+    "to_func_ea": "0x0000F1D4"
+  },
+  {
+    "from": "0x0000F21B",
+    "to": "0x0000F214",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "_auto_init",
+    "from_func_ea": "0x0000F1D4",
+    "to_func": "_auto_init",
+    "to_func_ea": "0x0000F1D4"
+  },
+  {
+    "from": "0x0000F23E",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F221",
+    "from_func_ea": "0x0000F221",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F244",
+    "to": "0x0000F264",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_F221",
+    "from_func_ea": "0x0000F221",
+    "to_func": "sub_F221",
+    "to_func_ea": "0x0000F221"
+  },
+  {
+    "from": "0x0000F264",
+    "to": "0x0000F0FE",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F221",
+    "from_func_ea": "0x0000F221",
+    "to_func": "sub_F0FE",
+    "to_func_ea": "0x0000F0FE"
+  },
+  {
+    "from": "0x0000F26E",
+    "to": "0x0000594C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F26C",
+    "from_func_ea": "0x0000F26C",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F278",
+    "to": "0x00005958",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F26C",
+    "from_func_ea": "0x0000F26C",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F27E",
+    "to": "0x0000F28A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_F26C",
+    "from_func_ea": "0x0000F26C",
+    "to_func": "sub_F26C",
+    "to_func_ea": "0x0000F26C"
+  },
+  {
+    "from": "0x0000F280",
+    "to": "0x00005958",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F26C",
+    "from_func_ea": "0x0000F26C",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F28A",
+    "to": "0x00005954",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F26C",
+    "from_func_ea": "0x0000F26C",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F290",
+    "to": "0x0000F29A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_F26C",
+    "from_func_ea": "0x0000F26C",
+    "to_func": "sub_F26C",
+    "to_func_ea": "0x0000F26C"
+  },
+  {
+    "from": "0x0000F292",
+    "to": "0x00005954",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F26C",
+    "from_func_ea": "0x0000F26C",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F29A",
+    "to": "0x00005950",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F26C",
+    "from_func_ea": "0x0000F26C",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2A2",
+    "to": "0x0000F303",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_F26C",
+    "from_func_ea": "0x0000F26C",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2AA",
+    "to": "0x0000C800",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "_c_int00",
+    "from_func_ea": "0x0000F2AA",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2B0",
+    "to": "0x0000E000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "_c_int00",
+    "from_func_ea": "0x0000F2AA",
+    "to_func": "sub_E000",
+    "to_func_ea": "0x0000E000"
+  },
+  {
+    "from": "0x0000F2B6",
+    "to": "0x00000006",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "_c_int00",
+    "from_func_ea": "0x0000F2AA",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2BB",
+    "to": "0x00000006",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "_c_int00",
+    "from_func_ea": "0x0000F2AA",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2C0",
+    "to": "0x00000096",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "_c_int00",
+    "from_func_ea": "0x0000F2AA",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2C5",
+    "to": "0x00000096",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "_c_int00",
+    "from_func_ea": "0x0000F2AA",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2D0",
+    "to": "0x0000F1D4",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "_c_int00",
+    "from_func_ea": "0x0000F2AA",
+    "to_func": "_auto_init",
+    "to_func_ea": "0x0000F1D4"
+  },
+  {
+    "from": "0x0000F2D4",
+    "to": "0x0000F221",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "_c_int00",
+    "from_func_ea": "0x0000F2AA",
+    "to_func": "sub_F221",
+    "to_func_ea": "0x0000F221"
+  },
+  {
+    "from": "0x0000F2DA",
+    "to": "0x0000F26C",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "_c_int00",
+    "from_func_ea": "0x0000F2AA",
+    "to_func": "sub_F26C",
+    "to_func_ea": "0x0000F26C"
+  },
+  {
+    "from": "0x0000F2E2",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F2DE",
+    "from_func_ea": "0x0000F2DE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2E7",
+    "to": "0x00000000",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_F2DE",
+    "from_func_ea": "0x0000F2DE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2F1",
+    "to": "0x00005950",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F2F1",
+    "from_func_ea": "0x0000F2F1",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F2F9",
+    "to": "0x0000594C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_F2F9",
+    "from_func_ea": "0x0000F2F9",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x0000F308",
+    "to": "0x0000F308",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "C$$EXIT_loop",
+    "from_func_ea": "0x0000F308",
+    "to_func": "C$$EXIT_loop",
+    "to_func_ea": "0x0000F308"
+  }
+]

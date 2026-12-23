@@ -1,0 +1,2459 @@
+{
+  "0x11800000": {
+    "name": "fifo_update_flags",
+    "orig_name": "sub_11800000",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Recomputes the two FIFO flags: not-empty when read count < write count, not-full when write count < read count + capacity."
+  },
+  "0x11800044": {
+    "name": "fifo_push",
+    "orig_name": "sub_11800044",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Updates the flags, stores one word at the write index, increments the write count, wraps the index and writes the sentinel 0xDEADDEAD in the next slot; the interrupt handler has the same code inlined."
+  },
+  "0x118000C4": {
+    "name": "vox_detect_update",
+    "orig_name": "sub_118000C4",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "VOX decision: holds peaks of |mic| and |0.3·speaker| until a 96-tick countdown reaches 0 (97 ticks per window), smooths the mic peak (0.05/0.95), updates status bit 5 (VOX) with on/off hysteresis and bit 4 (anti-VOX) against their thresholds, honouring the 0xFF override flags (0x1182D9F0 forces VOX off; 0x1182D9F1 clears VOX when anti-VOX triggers); out-of-line copy of code in `tx_chain`."
+  },
+  "0x1180020C": {
+    "name": "vox_delay_line",
+    "orig_name": "sub_1180020C",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Writes one sample into the 2400-entry ring at 0x11819F38 and returns the sample at the read index, both advancing modulo 2400."
+  },
+  "0x11800258": {
+    "name": "volume_taper",
+    "orig_name": "sub_11800258",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Converts a volume byte to gain: values below 2 give 0, else x = n/256 and result min(x, 0.03x + 1.8x³), an approximately logarithmic knob law; out-of-line copy."
+  },
+  "0x118002D4": {
+    "name": "af_volume_apply",
+    "orig_name": "sub_118002D4",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Multiplies a sample by the AF volume: recomputes the taper (with the < 2 deadzone) when command 0x42 changed and smooths the gain with 0.01/0.99 to avoid clicks; out-of-line copy of code inlined in the frame code."
+  },
+  "0x118003C0": {
+    "name": "filter_ctor",
+    "orig_name": "sub_118003C0",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Constructs a filter object (allocates 40 bytes if no address is given): no sections, gain 1.0, IIR type, and the constants −100000 and 50000."
+  },
+  "0x11800428": {
+    "name": "_word_object_ctor_zero",
+    "orig_name": "sub_11800428",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Constructor of a one-word object: allocates 4 bytes if no address is given and stores 0."
+  },
+  "0x11800454": {
+    "name": "level_set_u8",
+    "orig_name": "sub_11800454",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Stores byte/255 as a float in a level object (sidetone or beep volume)."
+  },
+  "0x11800474": {
+    "name": "get_word",
+    "orig_name": "sub_11800474",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Returns the first word of an object; getter that the compiler inlined everywhere else."
+  },
+  "0x11800478": {
+    "name": "filter_clear_state",
+    "orig_name": "sub_11800478",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Sets the 2·n state words of an IIR filter to zero."
+  },
+  "0x118004D8": {
+    "name": "filter_load_iir",
+    "orig_name": "sub_118004D8",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Loads an IIR filter from a descriptor: enlarges coefficient (16 bytes per section) and state memory (8 bytes) if needed, copies coefficients and gain, and clears the state only after a new allocation."
+  },
+  "0x11800638": {
+    "name": "filter_load_iir_checked",
+    "orig_name": "sub_11800638",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Calls `filter_load_iir` unless the descriptor pointer is null."
+  },
+  "0x11800650": {
+    "name": "fir_step",
+    "orig_name": "sub_11800650",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "FIR kernel for one sample: puts the sample at the end of the delay line, shifts it and returns the sum of products; stand-alone form of the FIR branch."
+  },
+  "0x118006C0": {
+    "name": "biquad_cascade_step",
+    "orig_name": "sub_118006C0",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Runs one sample through n biquads given by separate coefficient and state pointers, without gain; stand-alone form of the loop in `filter_process`, with a second, faster version for the case that the two arrays do not overlap."
+  },
+  "0x1180082C": {
+    "name": "filter_process",
+    "orig_name": "sub_1180082C",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Filters one sample: for IIR multiplies by the gain and runs the biquad cascade, for FIR shifts the delay line and sums the products; interrupts are disabled inside the pipelined loop."
+  },
+  "0x11800964": {
+    "name": "ssb_tx_filter_clear",
+    "orig_name": "sub_11800964",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Zeroes the state of the SSB sideband filter at 0x11819D08."
+  },
+  "0x118009A0": {
+    "name": "am_modulator_clear",
+    "orig_name": "sub_118009A0",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Zeroes the states of the four AM modulator filters at 0x11819768, 0x11819790, 0x118197B8 and 0x118197E0."
+  },
+  "0x11800A88": {
+    "name": "tone_eq_ctor",
+    "orig_name": "sub_11800A88",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Constructor of the tone control object used by `tx_chain` and `rx_chain`: a filter object in a wrapper class, built with `filter_ctor`."
+  },
+  "0x11800AAC": {
+    "name": "filter_load_iir_from_copy",
+    "orig_name": "sub_11800AAC",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Copies a 12-byte descriptor to the stack and passes the copy to `filter_load_iir`; out-of-line method of the tone control class."
+  },
+  "0x11800AEC": {
+    "name": "tone_eq_design_12k",
+    "orig_name": "sub_11800AEC",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Loads the 12 kHz tone control (transmit chain, and receive audio through `sub_1180D994`): one of 11 bass and one of 11 treble biquads calculated for 12 kHz, index above 10 treated as flat (5)."
+  },
+  "0x11800C0C": {
+    "name": "tx_tone_eq",
+    "orig_name": "sub_11800C0C",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Applies transmit bass/treble to one sample; reloads the filter when the TX nibbles of command 0x40 change and clears the state of the second biquad if its older stored value (offset 8) is above +100."
+  },
+  "0x11800CB8": {
+    "name": "tx_alc",
+    "orig_name": "sub_11800CB8",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Level control for speech: peak envelope with attack 0.2 and release 0.0003, gain regulated towards 0.034 within 0.034..1, output gain 2.487; stand-alone copy."
+  },
+  "0x11800DC8": {
+    "name": "cw_modulator",
+    "orig_name": "sub_11800DC8",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "CW modulator: moves the envelope linearly towards −1 (key flag set) or 0 (cleared), with a separate step table for each direction, multiplies with the 12 kHz carrier and the drive level, and reports a non-zero envelope in status byte1 bit 7."
+  },
+  "0x11800EEE": {
+    "name": "cw_modulator_key_down_part",
+    "orig_name": "sub_11800EEE",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Not a separate function: the loop of `cw_modulator` for the pressed key (envelope towards −1 = full level) and the common end."
+  },
+  "0x11800F9C": {
+    "name": "osc_start_continuous",
+    "orig_name": "sub_11800F9C",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Sets an oscillator to a frequency without time limit and starts the attack ramp; a frequency near zero starts the release ramp instead."
+  },
+  "0x11800FF8": {
+    "name": "osc_ctor",
+    "orig_name": "sub_11800FF8",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Constructs a 24-byte tone oscillator (allocating 24 bytes if null) from a cycles-per-sample frequency: phase 0, duration step 0, duration counter −1; when |freq| ≥ 1e-6 sets full-level envelope (−1) and attack step −0.1, otherwise sets release step +0.1 (leaving the envelope field untouched)."
+  },
+  "0x11801098": {
+    "name": "osc_next",
+    "orig_name": "sub_11801098",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Returns the next sample of a tone: advances duration, envelope (0 silent to −1 full level, ±0.1 steps) and phase, returning sin(2π·phase) × envelope, and zeroes frequency, phase, envelope and step once envelope reaches 0; also used for the RTTY tones."
+  },
+  "0x118011E4": {
+    "name": "rtty_modulator",
+    "orig_name": "sub_118011E4",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "RTTY modulator: oscillator near 12 kHz switched between mark and space frequency by flag 15, output with drive level; also produces the monitor tone and the recorder signal."
+  },
+  "0x11801494": {
+    "name": "am_modulator",
+    "orig_name": "sub_11801494",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "AM modulator: high-pass and 5.2 kHz low-pass of the audio, (0.5 + 2.908·x) × carrier × drive, and a 12-biquad band-pass from 8.9 to 15.1 kHz."
+  },
+  "0x118016EC": {
+    "name": "fm_dv_modulator",
+    "orig_name": "sub_118016EC",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Frequency modulator for FM, wide data and DV: limits voice by its 64-sample peak and low-pass filters it, or takes the modulation signal from the DV DSP, then integrates to phase and outputs the sine; for DV it also sends the filtered mic audio to the DV DSP."
+  },
+  "0x11801B14": {
+    "name": "ssb_tx_filter_select",
+    "orig_name": "sub_11801B14",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Loads one of 16 transmit bandwidth filters and sets the carrier phases for USB or LSB; for the other sideband the signs of the odd coefficients are inverted."
+  },
+  "0x11801DC4": {
+    "name": "compressor_floor_lookup",
+    "orig_name": "sub_11801DC4",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Returns the peak floor for the speech compressor from byte2 of command 0x40, limited to level 10."
+  },
+  "0x11801DEC": {
+    "name": "speech_compressor",
+    "orig_name": "sub_11801DEC",
+    "file": "11800000-11801DEC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "RF-type speech compressor on the 12 kHz SSB signal: finds the positive peak of the last 64 samples for every sample, limits it from below by the level setting, scales to constant peak, and writes 200·log10(gain) to the TX meter word."
+  },
+  "0x11802094": {
+    "name": "ssb_modulator",
+    "orig_name": "sub_11802094",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "SSB modulator for 4 samples at 48 kHz: mixes the audio with the carrier vector, one filter per phase, suppresses the 12 kHz carrier with a narrow notch, compresses, and selects the sideband with the 8-biquad transmit filter."
+  },
+  "0x118023CC": {
+    "name": "rtty_twin_peak_filter",
+    "orig_name": "sub_118023CC",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "RTTY detector hook: normalises the level over 8 samples and adds two narrow band-pass filters at 2125 and 2295 Hz (mark and space, about 156 Hz wide each); with bit 7 of command 0x41 clear it only scales by 0.275."
+  },
+  "0x11802590": {
+    "name": "am_demod",
+    "orig_name": "sub_11802590",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "AM envelope detector: I and Q mixing, 9.6 kHz low-pass filters, magnitude × 0.9, 5.1 kHz low-pass, clamp to 0.2 while the AGC loop runs, DC removal at 160 Hz, output gain 1.634."
+  },
+  "0x11802890": {
+    "name": "null_demod",
+    "orig_name": "sub_11802890",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Demodulator for mode 0x0F: returns 0 because the audio arrives already demodulated."
+  },
+  "0x11802894": {
+    "name": "filter_load_fir",
+    "orig_name": "sub_11802894",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Loads an FIR filter from an 8-byte `{float *coefficients, int16 count}` descriptor (ignored if null): one coefficient and one state word per tap, reallocating and clearing state only when the tap count grows, sets the FIR flag at +2 and clears the format field at +0x20."
+  },
+  "0x118029EC": {
+    "name": "subaudible_filter",
+    "orig_name": "sub_118029EC",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Filters the discriminator signal for the tone decoder: selects one of 7 filters by the CTCSS index of command 0x61 (filter 5 for DTCS), 3 biquads, output gain 6."
+  },
+  "0x11802B88": {
+    "name": "fm_demod",
+    "orig_name": "sub_11802B88",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "FM and DV demodulator: quadrature FIR with atan2 and phase tracking for narrow modes, or a conjugate-product discriminator at 96 kHz output for mode 0x0D; delivers voice audio with de-emphasis, the raw discriminator signal for the DV DSP, the sub-audible signal and the squelch noise level; in DV mode takes audio from the DV DSP."
+  },
+  "0x11803EF0": {
+    "name": "level_to_db",
+    "orig_name": "sub_11803EF0",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Converts a mean power to a level as 10.6·log10(x), with a guard for tiny values; the state machine contains inlined copies."
+  },
+  "0x11803F30": {
+    "name": "manual_notch_design",
+    "orig_name": "sub_11803F30",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Calculates the three notch biquads for command 0x25: evaluates cubic polynomials in the notch position from one of three width tables, sets the gain and loads the filter."
+  },
+  "0x11804748": {
+    "name": "sinad_set_state",
+    "orig_name": "sub_11804748",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Changes the state of the sensitivity test and clears its counters; state 6 restores the saved detector hook, notch, flags 6 and 7 and, after a failure, the IF gain."
+  },
+  "0x11804824": {
+    "name": "sinad_state_machine",
+    "orig_name": "sub_11804824",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Runs the factory receive-gain SINAD test (driven by Main CPU `adj_step_rx_gain` 0xFFF03E32) on each audio sample: averages the squared signal with and without notch, converts to dB, searches the notch position (7 steps, centre of the range within 1 dB of the minimum) and then the IF gain (coarse, then fine) that gives the target ratio, and writes result or error to the 0x80 status word."
+  },
+  "0x11804F34": {
+    "name": "sinad_audio_hook",
+    "orig_name": "sub_11804F34",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Detector hook used during the test: scales the sample by 0.25 like the normal pass-through and feeds it to `sinad_state_machine`."
+  },
+  "0x11804F70": {
+    "name": "demod_none",
+    "orig_name": "sub_11804F70",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Start value of the demodulator pointer before the first mode command; returns silence."
+  },
+  "0x11804F74": {
+    "name": "fifo_dtor",
+    "orig_name": "sub_11804F74",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Destructor of the FIFO object: frees the object only when the delete flag is set, the storage is static."
+  },
+  "0x11804FA4": {
+    "name": "demod_mute_countdown",
+    "orig_name": "sub_11804FA4",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Temporary demodulator after a mode change: returns 0 for 60 ticks (5 ms) and then replaces the active pointer with the new demodulator."
+  },
+  "0x11804FCC": {
+    "name": "modulator_none",
+    "orig_name": "sub_11804FCC",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Empty initial modulator, active until the first mode command."
+  },
+  "0x11804FD0": {
+    "name": "flash_erase_block_n",
+    "orig_name": "sub_11804FD0",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Erases the 64 KB flash block with the given number; unused stand-alone copy of the loop body in `fw_update_begin`."
+  },
+  "0x11804FE4": {
+    "name": "fw_update_begin",
+    "orig_name": "sub_11804FE4",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "If input GP7[8] is high: pulls GP7[6] low (busy), erases the staging blocks 0x20000-0x3FFFF, clears the update-finished flag (0x1182D6BA), stops audio processing and raises GP7[6] again."
+  },
+  "0x11805088": {
+    "name": "cmd_E1_update_begin",
+    "orig_name": "sub_11805088",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores the update request and calls `fw_update_begin`; the host sees the end of the erase only on the busy/ready pin GP7[6]."
+  },
+  "0x118050B8": {
+    "name": "cmd_E0_version",
+    "orig_name": "sub_118050B8",
+    "file": "11802094-118050B8.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Puts the version string `3060` or `1030` (selected by bit 0) into the 0xF0 status word (first three characters as ASCII in bytes 2..0, fourth as a hex nibble in the low nibble of byte 3) and increments its sequence number so that it is sent."
+  },
+  "0x11805200": {
+    "name": "fw_update_commit",
+    "orig_name": "sub_11805200",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Installs the new firmware: for each of the two 64 KB blocks erases the boot area and copies 256 pages from the staging area."
+  },
+  "0x118052B0": {
+    "name": "fw_update_write_byte",
+    "orig_name": "sub_118052B0",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "While 0x1182D6BA is 0, puts one received byte in the page buffer; at offset 0xFF pulls GP7[6] low, programs the page into the staging area, and if bit 27 is set marks 0x1182D6BA = 0xFF, calls `fw_update_commit` and restarts audio; raises GP7[6] on exit."
+  },
+  "0x1180538C": {
+    "name": "cmd_A0_update_data",
+    "orig_name": "sub_1180538C",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Entry for the sixteen codes 0xA0-0xAF: stores the word and passes it to `fw_update_write_byte`."
+  },
+  "0x118053C0": {
+    "name": "cmd_81_store",
+    "orig_name": "sub_118053C0",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Counterpart for code 0x81: only updates 0x11816064 and its previous copy, without any effect on processing."
+  },
+  "0x118053E8": {
+    "name": "cmd_80_store",
+    "orig_name": "sub_118053E8",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Writes the word to 0x11816060 and nothing else; no reader was found."
+  },
+  "0x1180540C": {
+    "name": "sinad_start",
+    "orig_name": "sub_1180540C",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Starts the sensitivity test: saves hook, notch word, flags 6 and 7 and IF gain once, computes the target ratio (n·0.5 + 17.3 dB, +0.5 if command 0x20 bit 23 is set), sets the sample count at +0x14 to 2400, marks status 0x80 busy, forces AGC and fast AGC on (bits 7 and 8), sets IF gain 0x40, enters state 1 and hooks `sinad_audio_hook`."
+  },
+  "0x11805544": {
+    "name": "cmd_6B_sensitivity_test",
+    "orig_name": "sub_11805544",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Bit 1 set starts the SINAD measurement with the target from bits 2-7; bit 1 clear aborts it through state 6."
+  },
+  "0x118055A8": {
+    "name": "dtmf_set_tones",
+    "orig_name": "sub_118055A8",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Selects the two DTMF phase steps for the digit in the stored word 0x62 (0x11816058); the enable bit b4 is not tested and nothing is zeroed here; duplicate of the code in the command handler."
+  },
+  "0x118056D0": {
+    "name": "cmd_62_dtmf",
+    "orig_name": "sub_118056D0",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores the DTMF word and selects the row and column frequencies for the digit."
+  },
+  "0x11805808": {
+    "name": "ctcss_set_step",
+    "orig_name": "sub_11805808",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Reads the phase step for the CTCSS index (0..51) of command 0x61 into 0x1182D8D4; stand-alone copy."
+  },
+  "0x11805840": {
+    "name": "dtcs_encode",
+    "orig_name": "sub_11805840",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Forms the 23-bit DTCS word: 9-bit code with the fixed marker 0x800, 11 parity bits of the Golay code with polynomial 0xC75, and optional inversion of all bits."
+  },
+  "0x118058B0": {
+    "name": "cmd_61_ctcss_dtcs",
+    "orig_name": "sub_118058B0",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Sets the CTCSS phase step from the 52-entry tone table (67.0 to 254.1 Hz, last entry 1750 Hz) and builds the 23-bit DTCS Golay code word with the requested polarity."
+  },
+  "0x11805980": {
+    "name": "cmd_4F_rx_hpf_lpf",
+    "orig_name": "sub_11805980",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Saves the high-pass and low-pass indices of the set items \"RX HPF/LPF\", used by `rx_audio_eq` when flag 3 of command 0x01 is set."
+  },
+  "0x118059A8": {
+    "name": "cmd_4E_autotune_pitch",
+    "orig_name": "sub_118059A8",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Sets the target pitch that `cw_tuning_error` subtracts from the measured beat note; storage only."
+  },
+  "0x118059CC": {
+    "name": "cmd_4D_monitor",
+    "orig_name": "sub_118059CC",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Remembers the transmit monitor level byte for the speaker mix."
+  },
+  "0x118059F4": {
+    "name": "nr_level_apply",
+    "orig_name": "sub_118059F4",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Translates the 4-bit NR level (0x11816044) to the share of unprocessed signal (1 down to 0) and to the LMS step size (base step from 0x1182D76C, raised to 0.25 for levels 12-13 and 0.35 for 14-15); out-of-line copy of code inlined in `nr_anf_select` and `cmd_4C_nr_level`."
+  },
+  "0x11805B2C": {
+    "name": "cmd_4C_nr_level",
+    "orig_name": "sub_11805B2C",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores the noise reduction level and applies it: mix between input and filtered signal, and adaptation rate, depending on the active NR/notch combination."
+  },
+  "0x11805C74": {
+    "name": "cmd_4B_recorder",
+    "orig_name": "sub_11805C74",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Holds the recorder control word (sources, destination, play level) that `audio_frame_process` tests for each sample."
+  },
+  "0x11805CA0": {
+    "name": "cmd_4A_mic_acc_levels",
+    "orig_name": "sub_11805CA0",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Files the mic gain and the ACC/USB input and output levels; `tx_chain` and `acc_usb_output` convert them when they change."
+  },
+  "0x11805CC8": {
+    "name": "vox_params_apply",
+    "orig_name": "sub_11805CC8",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Converts the stored VOX word (0x11816038): piecewise-linear VOX gain to on/off hysteresis thresholds (off = 0.9·on) and anti-VOX level to threshold, both with 0xFF override flags (0x1182D9F0/0x1182D9F1), and delay code 0..3 to a read index in the 2400-sample delay line; out-of-line copy of `cmd_49_vox` with no direct callers."
+  },
+  "0x11805E74": {
+    "name": "cmd_49_vox",
+    "orig_name": "sub_11805E74",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores the VOX word and derives gain, anti-VOX threshold and the delay (0, 50, 100 or 200 ms) of the transmit audio delay line."
+  },
+  "0x11806044": {
+    "name": "voice_player_reset",
+    "orig_name": "sub_11806044",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Stops playback: clears the remaining count and the ADPCM predictor and step index."
+  },
+  "0x11806070": {
+    "name": "voice_player_start",
+    "orig_name": "sub_11806070",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Reads the 8-byte directory entry of a phrase and language from flash 0x40000 and sets start address, number of 4-bit samples and the first block request."
+  },
+  "0x11806148": {
+    "name": "cmd_48_voice",
+    "orig_name": "sub_11806148",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Starts or stops a stored voice phrase: zeroes the player when phrase is 0; if remaining count is 0, updates the level on byte0 change, remaps language code 2 to 3, calls `voice_player_start` (phrases 1..189), and clears the abort flag."
+  },
+  "0x11806234": {
+    "name": "osc_start",
+    "orig_name": "sub_11806234",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Starts an oscillator with a frequency and a duration step, so that the duration counter runs from −1 to 0 and then releases the tone."
+  },
+  "0x11806290": {
+    "name": "cmd_43_beep",
+    "orig_name": "sub_11806290",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Starts or stops the beep oscillator: frequency byte2·10 Hz at 8 kHz sampling, duration from byte1 (0 means continuous), envelope step ±0.1; a frequency of 0 stops the tone with a fade."
+  },
+  "0x11806374": {
+    "name": "level_set_u8_b",
+    "orig_name": "sub_11806374",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Second instance of the byte-to-level conversion (n/255) for another level class; no separate caller, the code is inlined in command 0x42."
+  },
+  "0x11806394": {
+    "name": "cmd_42_volumes",
+    "orig_name": "sub_11806394",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores the three volume bytes and converts sidetone and beep levels to 0..1 floats at once; the AF volume is smoothed in the audio frame."
+  },
+  "0x118063F0": {
+    "name": "cmd_41_rtty_cw",
+    "orig_name": "sub_118063F0",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Saves the RTTY shift and mark selections, twin-peak switch and CW pitch in 0x11816028, read later by the modulators and sidetone."
+  },
+  "0x11806418": {
+    "name": "cmd_40_tone_compressor",
+    "orig_name": "sub_11806418",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Records bass/treble settings for RX and TX plus the speech compressor level; the equalisers notice the new nibbles themselves."
+  },
+  "0x11806444": {
+    "name": "cmd_27_if_gain",
+    "orig_name": "sub_11806444",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Keeps the IF gain word in 0x11816020; `agc_apply` picks up the change on its next run."
+  },
+  "0x1180646C": {
+    "name": "cmd_25_notch",
+    "orig_name": "sub_1180646C",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores the manual notch position and width and redesigns the notch filter if the word changed."
+  },
+  "0x118064A0": {
+    "name": "nb_params_apply",
+    "orig_name": "sub_118064A0",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Recomputes threshold, averaging constant and 4-bit depth of the noise blanker from the stored command word 0x24, each only if its field changed; out-of-line copy of code in `cmd_24_noise_blanker`."
+  },
+  "0x11806558": {
+    "name": "cmd_24_noise_blanker",
+    "orig_name": "sub_11806558",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores the noise blanker word and converts it: threshold 2 + (255 − level)·4/255, averaging constant from the table built at start-up, attenuation from 0x118229C8."
+  },
+  "0x11806628": {
+    "name": "rf_gain_agc_params",
+    "orig_name": "sub_11806628",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Converts command 0x23: RF gain byte to the floors of both loops (x = (255−n)/256, digital 0.1x, analog 0.65(x − 0.21) clamped at 0), a scale 3200·10^((n−170)/170) with its reciprocal, and the release pair from the time constant table."
+  },
+  "0x11806760": {
+    "name": "cmd_23_agc_rfgain",
+    "orig_name": "sub_11806760",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores AGC time constant and RF gain and recomputes the derived AGC parameters."
+  },
+  "0x11806790": {
+    "name": "nr_reset_single",
+    "orig_name": "sub_11806790",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Clears history, weights and delay line of the single LMS filter and sets mode 1 with the NR leakage."
+  },
+  "0x11806810": {
+    "name": "nr_reset_dual",
+    "orig_name": "sub_11806810",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Clears all buffers of the two-stage LMS filter (notch followed by noise reduction) and sets mode 2."
+  },
+  "0x118068CC": {
+    "name": "nr_anf_select",
+    "orig_name": "sub_118068CC",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Configures the adaptive filter from two flags (bit 0 noise reduction, bit 1 auto notch): clears histories and weights, sets step, leakage and delay for off, NR, notch or both, and applies the NR level."
+  },
+  "0x11806DB0": {
+    "name": "demod_mute_start",
+    "orig_name": "sub_11806DB0",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Installs `demod_mute_countdown` as active demodulator and loads its counter with 60; stand-alone copy of code in the mode command."
+  },
+  "0x11806DCC": {
+    "name": "cmd_22_mode",
+    "orig_name": "sub_11806DCC",
+    "file": "11805200-11806DCC.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Changes the operating mode: installs the receive demodulator behind a 60-tick (5 ms) mute, the detector hook (RTTY twin-peak or pass-through), AGC type and hang time (40 ms, none for CW), resets noise reduction for the mode, and installs the transmit modulator for byte2."
+  },
+  "0x11807338": {
+    "name": "if_filter_design_fixed",
+    "orig_name": "sub_11807338",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Designs the channel filter for command 0x21: for index 1-10 interpolates 50 to 500 Hz filters at the requested shift, from linear tables for shifts up to 350 and partly quadratic tables above; for index 11 and up loads one of three FM filters and sets the discriminator gain."
+  },
+  "0x11807F04": {
+    "name": "cmd_21_fixed_filter",
+    "orig_name": "sub_11807F04",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Applies a fixed-bandwidth IF filter: stores the word, sets command 0x20 to 0xFFFFFFFF so it is reloaded next time, and on change calls the fixed filter designer (clearing filter state only when switching from 0x20 or changing sideband bit 9 or shape bit 10)."
+  },
+  "0x11807F8C": {
+    "name": "if_filter_design_twin_pbt",
+    "orig_name": "sub_11807F8C",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Designs the channel filter for command 0x20 from two independent edges: evaluates polynomials for a lower and an upper edge cascade (b23 = 1: 6 + 6 quadratic biquads and 2 cubic centre biquads; b23 = 0: 7 + 7 quadratic, or 4 + 4 cubic for wide filters), computes the gain polynomial, mirrors the filter for the other sideband (not in the 4 + 4 form), mutes it when the edges cross, and loads it with cleared state."
+  },
+  "0x118092F8": {
+    "name": "cmd_20_twin_pbt_filter",
+    "orig_name": "sub_118092F8",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Applies a new two-edge IF filter: stores the word, invalidates command 0x21 (0xFFFFFFFF), and on change calls the twin-PBT filter designer (clearing filter state only when switching from 0x21 or changing sideband bit 22 or shape bit 23)."
+  },
+  "0x11809374": {
+    "name": "cmd_unused",
+    "orig_name": "sub_11809374",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Empty handler in the table for all undefined command codes."
+  },
+  "0x11809378": {
+    "name": "cmd_01_flags2",
+    "orig_name": "sub_11809378",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores the second flag word (receive blanking, CW tuning measurement, voice squelch, RX HPF/LPF, IF output)."
+  },
+  "0x118093A4": {
+    "name": "cmd_00_flags",
+    "orig_name": "sub_118093A4",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores the main on/off flags; reconfigures the adaptive filter on the first call or when bits 12/13 (auto notch, noise reduction) change; when bit 9 is set, clears it, sets 0x1182D508 = 1, and starts the 48-tick (4 ms) IF blanking counter only if bit 5 (measurement mode) is clear."
+  },
+  "0x11809470": {
+    "name": "osc_dtor",
+    "orig_name": "sub_11809470",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Destructor of the oscillator class: frees the memory only if the delete flag is set."
+  },
+  "0x118094A4": {
+    "name": "detector_passthrough",
+    "orig_name": "sub_118094A4",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Default detector hook: returns the sample multiplied by 0.25."
+  },
+  "0x118094B4": {
+    "name": "product_detector",
+    "orig_name": "sub_118094B4",
+    "file": "11807338-118094B4.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Demodulates SSB, CW and RTTY: scales by 0.7, clips at ±0.9 while the AGC is on, mixes four IF samples to audio with the fs/4 oscillator, low-pass, detector hook, high-pass; returns one 12 kHz sample."
+  },
+  "0x11809720": {
+    "name": "tx_chain",
+    "orig_name": "sub_11809720",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "tx_chain.md",
+    "description": "Whole transmit path of one frame: source selection and decimation, VOX, delay, mic gain, tone burst or DTMF, tone control, ALC, FM limiting with pre-emphasis, CTCSS/DTCS encoding, interpolation to 48 kHz, call of the selected modulator, conversion to 96 kHz, and the RF on/off envelope with its status bit."
+  },
+  "0x1180B428": {
+    "name": "voice_cache_prefetch",
+    "orig_name": "sub_1180B428",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "When the wanted block address changed, reads the next 8 ADPCM bytes from the SPI flash into cache B; called once per frame."
+  },
+  "0x1180B474": {
+    "name": "if_channel_filter_clear",
+    "orig_name": "sub_1180B474",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Zeroes the state memory of the channel filter object at 0x11816F10."
+  },
+  "0x1180B4B0": {
+    "name": "filter_ctor_twice_wrapped",
+    "orig_name": "sub_1180B4B0",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Constructor of a class that contains just one filter; the compiler inlined two constructor levels, so the null test and allocation appear twice. Used for filter objects in `rx_chain`."
+  },
+  "0x1180B534": {
+    "name": "tone_eq_design_96k",
+    "orig_name": "sub_1180B534",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Loads the receive tone control: picks one of 11 bass and one of 11 treble biquads calculated for 96 kHz; an index above 10 is treated as 5 (flat)."
+  },
+  "0x1180B664": {
+    "name": "rx_tone_eq_external_audio",
+    "orig_name": "sub_1180B664",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Tone control for the bypass mode 0x0F: reloads the 96 kHz bass and treble biquads when the RX nibbles of command 0x40 change, clears the second biquad state if its +8 word exceeds +100, and filters one input sample; `rx_chain` calls it for each of the 8 samples."
+  },
+  "0x1180B718": {
+    "name": "analog_agc_gain_compensation",
+    "orig_name": "sub_1180B718",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Delays the DAC value by 30 ticks, looks up the matching analog gain in the 13-point table with interpolation, and stores 10^value in 0x1182D514 for the digital AGC."
+  },
+  "0x1180B804": {
+    "name": "analog_agc_control",
+    "orig_name": "sub_1180B804",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Computes the control voltage for the analog IF amplifier: wideband power detector with separate attack and release, integrator with threshold 0.008, RF gain floor, fixed value 0.2 in measurement mode (flag 5), and output 0.32 − 1.94·x smoothed into 8 DAC samples."
+  },
+  "0x1180BBB0": {
+    "name": "noise_blanker",
+    "orig_name": "sub_1180BBB0",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Blanks impulses in 8 samples: running average of the magnitude, comparison with average × threshold, and attenuation by the depth factor; passes the block through when flag 14 is off. Stand-alone copy of code inlined in `rx_chain`."
+  },
+  "0x1180BE56": {
+    "name": "noise_blanker_bypass_part",
+    "orig_name": "sub_1180BE56",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Not a separate function: the copy loop of `noise_blanker` for the switched-off case."
+  },
+  "0x1180BE6C": {
+    "name": "if_decimate",
+    "orig_name": "sub_1180BE6C",
+    "file": "11809720-1180BE6C.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Filters 8 samples at 96 kHz with a 26 kHz high-pass and keeps every second one, which places the 36 kHz IF at 12 kHz; uses a 4-biquad IIR, or a 27-tap linear-phase FIR in the wide-band FM mode 0x0D."
+  },
+  "0x1180C040": {
+    "name": "manual_notch_filter",
+    "orig_name": "sub_1180C040",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Runs 4 samples through the notch filter when the manual notch is on and the automatic notch is off, otherwise copies them."
+  },
+  "0x1180C0F8": {
+    "name": "if_channel_filter",
+    "orig_name": "sub_1180C0F8",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Runs 4 samples through the main channel filter, with input scaled by 0.1 and output by 10 to keep head room in the cascade."
+  },
+  "0x1180C1B4": {
+    "name": "set_smeter",
+    "orig_name": "sub_1180C1B4",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Limits a value to 0..1023 and writes it to the S-meter field (bits 16-25) of the 0x10 and 0x80 status words; stand-alone copy."
+  },
+  "0x1180C208": {
+    "name": "agc_gain_from_control",
+    "orig_name": "sub_1180C208",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Returns 10^(−30·x), the law that turns the digital AGC control value into a gain factor (used twice in the loop); stand-alone copy."
+  },
+  "0x1180C230": {
+    "name": "digital_agc_loop",
+    "orig_name": "sub_1180C230",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Digital AGC: power detector over 4 samples, limited attack, hang counter, release with the selected constants (fast mode uses fixed 0.003/0.03), RF gain floor, S-meter update every 9 ticks; returns the new gain including the analog compensation."
+  },
+  "0x1180C6D8": {
+    "name": "agc_apply",
+    "orig_name": "sub_1180C6D8",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Multiplies 4 IF samples, delayed by 24 samples, with the AGC gain (interpolated over the block) times the IF gain of command 0x27 (output also × 0.945), while the undelayed product feeds the level detector; in measurement mode (flag 5) it outputs silence and drives the S-meter from a logarithmic detector. The Ghidra C mis-orders the pipelined loads and shows a squared gain; the corrected C is in `pseudocode_fixes/if_dsp/1180C6D8.c`."
+  },
+  "0x1180CAB4": {
+    "name": "cw_tuning_error",
+    "orig_name": "sub_1180CAB4",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Only in CW: I/Q discriminator at 48 kHz, low-pass, conversion to Hz, subtraction of the pitch, and update of status word 0x70 with the error and a level-dependent valid bit."
+  },
+  "0x1180CF38": {
+    "name": "voice_squelch_detector",
+    "orig_name": "sub_1180CF38",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "Voice squelch (VSC) detector (enabled by cmd 0x01 bit 2, reported in status word 0x00 byte 1 bit 5, `M03_if_dsp_link.md`): measures the zero-crossing rate of the audio above a small threshold, band-pass filters it at the syllable rate, and sets or clears the voice-detected status bit with a slow integrator."
+  },
+  "0x1180D1D0": {
+    "name": "nr_anf_process",
+    "orig_name": "sub_1180D1D0",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "demodulators_noise_reduction.md",
+    "description": "One step of the leaky LMS predictor: delays the input, computes prediction and error, updates the weights with leakage, and returns prediction (NR), error (notch) or the result of both stages; out-of-line copy of code in `rx_chain`."
+  },
+  "0x1180D844": {
+    "name": "rx_eq_object_ctor",
+    "orig_name": "sub_1180D844",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Constructs a filter-type member of the receive chain (`rx_chain`) by forwarding to `filter_ctor`, after allocating 40 bytes if needed."
+  },
+  "0x1180D86C": {
+    "name": "rx_hpf_lpf_design",
+    "orig_name": "sub_1180D86C",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Loads the RX HPF/LPF: one high-pass biquad (0x11820CD0, gains 0x11821F18, double zero at 0 Hz) and one low-pass biquad (0x11820E60, gains 0x11821F80, double zero at 6 kHz) from tables of 25 steps of 100 Hz; index 0 or above 24 is through."
+  },
+  "0x1180D994": {
+    "name": "rx_audio_eq",
+    "orig_name": "sub_1180D994",
+    "file": "1180C040-1180D994.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Applies receive bass and treble to one 12 kHz audio sample; redesigns the two biquads when the RX nibbles of command 0x40 change (clearing the second biquad state if its +8 word exceeds +100), or uses a separate filter object (+0x28) loaded with the high-pass and low-pass of command 0x4F when selected by flag 3 of command 0x01."
+  },
+  "0x1180DAC0": {
+    "name": "rx_chain",
+    "orig_name": "sub_1180DAC0",
+    "file": "1180DAC0-1180F2E0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Complete receive processing of one frame: scales 8 input samples, fades in after switching, updates the AGC DAC, then noise blanker, decimation, notch, channel filter, AGC, CW tuning, demodulator, voice squelch, NR or auto notch and tone control; mode 0x0F bypasses all IF stages."
+  },
+  "0x1180E8B0": {
+    "name": "acc_usb_output",
+    "orig_name": "sub_1180E8B0",
+    "file": "1180DAC0-1180F2E0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Makes the ACC/USB output: receive audio, transmit monitor or, with flag 4 of command 0x01, the 12 kHz IF (silence in transmit); low-pass 5.4 kHz (AF) or 21 kHz (IF), level curve 10^(0.02n−2) up to 100 and 10^(0.01n−1) up to 200, then clip."
+  },
+  "0x1180EC40": {
+    "name": "acc_usb_output_part",
+    "orig_name": "sub_1180EC40",
+    "file": "1180DAC0-1180F2E0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Not a separate function: the branch of `acc_usb_output` that sends the post-AGC IF signal instead of audio."
+  },
+  "0x1180ED60": {
+    "name": "af_mute_fade",
+    "orig_name": "sub_1180ED60",
+    "file": "1180DAC0-1180F2E0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Out-of-line copy of the squelch mute, one 96 kHz sample per call: delay of 60 calls (0.6 ms) and exponential rise when flag 10 is set, fast exponential decay to zero when it is cleared."
+  },
+  "0x1180EE3C": {
+    "name": "osc_is_active",
+    "orig_name": "sub_1180EE3C",
+    "file": "1180DAC0-1180F2E0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Tells whether a tone oscillator still produces sound, by testing whether its frequency word (+0) is at least 1e-6 in magnitude; `osc_next` zeroes that word when the tone has faded out. The beep status bit uses an inlined copy."
+  },
+  "0x1180EE70": {
+    "name": "sidetone_and_beep",
+    "orig_name": "sub_1180EE70",
+    "file": "1180DAC0-1180F2E0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Produces one 8 kHz sample of CW sidetone (pitch 300 + 5·n Hz, keyed by flag 21) plus beep, each with its level, and updates the \"beep sounding\" and \"sidetone active\" status bits."
+  },
+  "0x1180F1A4": {
+    "name": "voice_cache_select",
+    "orig_name": "sub_1180F1A4",
+    "file": "1180DAC0-1180F2E0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Makes cache B current when it holds the needed block, returns the wanted ADPCM byte (loaded into A4; omitted by Ghidra) and prefetches the next block when remaining > 14; requests the needed block and returns 0 if neither cache has it; out-of-line copy."
+  },
+  "0x1180F230": {
+    "name": "ima_adpcm_decode",
+    "orig_name": "sub_1180F230",
+    "file": "1180DAC0-1180F2E0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Decodes one 4-bit IMA ADPCM code (returning 0 if the state pointer is null): difference ((2·(code&7)+1)·step + 1) >> 3 with sign, clamp to 16 bits, step index update within 0..88; out-of-line copy."
+  },
+  "0x1180F2E0": {
+    "name": "voice_player_next_sample",
+    "orig_name": "sub_1180F2E0",
+    "file": "1180DAC0-1180F2E0.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Returns the next voice sample at 8 kHz (0 while the signed byte offset is negative): promotes/queries the 8-byte cache, requests the next block when remaining > 14, takes low nibble on even remaining count or high nibble with byte advance on odd, decodes it and counts down; resets the ADPCM state when called with remaining 0; out-of-line copy."
+  },
+  "0x1180F498": {
+    "name": "audio_frame_process",
+    "orig_name": "sub_1180F498",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Handles one 83 µs frame: voice prefetch, receive chain, ACC/USB output, mute fade, 8 kHz tones and voice, recorder playback and recording over I2C, speaker mix with volume and clipping, transmit chain, and conversion of the outputs for the DV DSP and the tone output."
+  },
+  "0x11810788": {
+    "name": "audio_frame_process_part",
+    "orig_name": "sub_11810788",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Not a separate function: tail section of `audio_frame_process` that selects the +0x160 output, clips it at ±0.999 and converts it to integer: in transmit the result of `tx_chain`, else with flag 11 of command 0x00 the demodulated audio (+0x2EC), else in modes 0x0B-0x0D the tone signal (+0x2DC), else silence."
+  },
+  "0x11810924": {
+    "name": "filter_set_bypass",
+    "orig_name": "sub_11810924",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Turns a filter into a pass-through: zero sections and gain 1.0."
+  },
+  "0x11810938": {
+    "name": "set_word",
+    "orig_name": "sub_11810938",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Stores its second argument at the address in the first; out-of-line setter of a one-word class, no caller found."
+  },
+  "0x11810940": {
+    "name": "level_set_u16",
+    "orig_name": "sub_11810940",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Stores a 16-bit value divided by 65535 as level; unused variant with finer resolution."
+  },
+  "0x11810960": {
+    "name": "split_mantissa",
+    "orig_name": "sub_11810960",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Halves the magnitude of a float until it is below 1 (at most 31 times), writes the reduced value back with its sign and returns the number of halvings; like `frexp` for values above 1. For magnitudes from 2^31 up and NaN it writes 0 and returns 0. No caller found."
+  },
+  "0x11810A30": {
+    "name": "filter_mirror_spectrum",
+    "orig_name": "sub_11810A30",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Inverts the sign of the z⁻¹ coefficients of every section (stride 20 bytes; two or one per section depending on the format field), which replaces z by −z and mirrors the frequency response around fs/4; no caller found."
+  },
+  "0x11810B28": {
+    "name": "filter_resize",
+    "orig_name": "sub_11810B28",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Changes the number of sections: reallocates the coefficient and state arrays when needed, fills them with zero and sets the gain to 0; no caller found."
+  },
+  "0x11810C4C": {
+    "name": "fifo_pop",
+    "orig_name": "sub_11810C4C",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Refreshes the FIFO flags, takes the oldest word out of the FIFO and advances the read count and wrapped read index; stand-alone copy of code in the main loop."
+  },
+  "0x11810CC4": {
+    "name": "poly_eval",
+    "orig_name": "sub_11810CC4",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Evaluates a polynomial with the Horner scheme from a coefficient array; the filter designers contain inlined versions."
+  },
+  "0x11810D00": {
+    "name": "read_emu_counter",
+    "orig_name": "sub_11810D00",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Reads the free-running 64-bit emulation counter in the PLL controller (EMUCNT0/1 at +0x1F0) as a time stamp; no caller found, so probably left from profiling."
+  },
+  "0x11810D2C": {
+    "name": "filter_set_silent",
+    "orig_name": "sub_11810D2C",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Reduces a filter to one section with gain 0 and five zero coefficients, so that its output is 0; the five words show the older 5-coefficient section format."
+  },
+  "0x11810D58": {
+    "name": "isr_host_link",
+    "orig_name": "isr_INT7",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "McASP1 interrupt: a received word is executed at once if it is a beep (0x43), otherwise queued in the FIFO (0x48 also aborts the running voice phrase); on a transmit event it chooses the next status word by priority (0x00, 0x70, 0xF0, 0x80, then meters 0x20 or 0x10) and puts it in 0x1182DAA4 for the EDMA."
+  },
+  "0x11811204": {
+    "name": "audio_dma_service",
+    "orig_name": "sub_11811204",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Clears the EDMA flags (0x66), and if audio is enabled splits the received block into the four input arrays of the frame, copies the six output arrays of the previous frame into the free transmit buffer, and runs `audio_frame_process`."
+  },
+  "0x11811338": {
+    "name": "fifo_is_not_empty",
+    "orig_name": "sub_11811338",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Refreshes the FIFO flags and returns the not-empty flag (+0x19)."
+  },
+  "0x11811384": {
+    "name": "dispatch_command",
+    "orig_name": "sub_11811384",
+    "file": "1180F498-11811384.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Calls the handler from the 256-entry table at 0x11816898 selected by the top byte of a command word; the main loop uses an inlined copy."
+  },
+  "0x118113A8": {
+    "name": "dsp_main_loop",
+    "orig_name": "dsp_main_loop",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Endless loop: services the ping or pong audio buffer when EDMA completion 1 or 2 is pending, then executes queued host commands; the newest filter (0x20/0x21) and notch (0x25) words are held back until the queue is empty."
+  },
+  "0x11811604": {
+    "name": "agc_init",
+    "orig_name": "sub_11811604",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Sets start values of the AGC: release constants of index 2, hang counter 100, 0x1182D510 = 200, digital floor 0 and analog floor 0.84 (lowest RF gain) until the first command arrives."
+  },
+  "0x11811650": {
+    "name": "fifo_is_not_full",
+    "orig_name": "sub_11811650",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Refreshes the FIFO flags and returns the not-full flag (+0x18); nobody uses it, so overflow is not checked."
+  },
+  "0x118116A4": {
+    "name": "clamp_symmetric",
+    "orig_name": "sub_118116A4",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Limits a float to ±limit; utility that is inlined at all output stages."
+  },
+  "0x118116D4": {
+    "name": "filter_scale_state",
+    "orig_name": "sub_118116D4",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "filter_library.md",
+    "description": "Multiplies all 2·n IIR state words of a filter by a float factor (ignoring the FIR flag), which changes the level of the stored signal without a restart; no caller found."
+  },
+  "0x11811738": {
+    "name": "lerp",
+    "orig_name": "sub_11811738",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Linear interpolation a + (b − a)·t; stand-alone copy of the arithmetic in the analog AGC curve."
+  },
+  "0x11811764": {
+    "name": "ima_adpcm_encode",
+    "orig_name": "sub_11811764",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Compresses a 16-bit sample to an IMA ADPCM nibble with the same tables; no caller, left from a recorder function."
+  },
+  "0x11811850": {
+    "name": "pinit_ctor_0",
+    "orig_name": "pinit_ctor_0",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Static constructor for the SSB transmit sideband filter object: sets its gain field (0x11819D0C) to 1.0."
+  },
+  "0x1181186C": {
+    "name": "pinit_ctor_1",
+    "orig_name": "pinit_ctor_1",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Static constructor for the main IF channel filter at 0x11816F10: sets its gain (0x11816F14) to 1.0 and the initial gain in the filter descriptor (0x1181701C) from 0x1182D6EC."
+  },
+  "0x11811894": {
+    "name": "pinit_ctor_2",
+    "orig_name": "pinit_ctor_2",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Static constructor that sets the gain of the four AM modulator filters (0x11819768, 0x11819790, 0x118197B8, 0x118197E0) to 1.0."
+  },
+  "0x118118D0": {
+    "name": "pinit_ctor_3",
+    "orig_name": "pinit_ctor_3",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Static constructor for the two FM noise-squelch band-pass filters: writes 1.0 to the gains at 0x1181857C and 0x118185A4."
+  },
+  "0x118118F4": {
+    "name": "sinad_ctor",
+    "orig_name": "sub_118118F4",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Allocates (36 bytes) or takes the sensitivity test object and clears target, accumulator, saved flag and state."
+  },
+  "0x11811930": {
+    "name": "pinit_ctor_4",
+    "orig_name": "pinit_ctor_4",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Static constructor of the SINAD test object: clears its fields at 0x11816D40 and 0x11816D44, so the test starts in state 0 (idle)."
+  },
+  "0x11811950": {
+    "name": "pinit_ctor_5",
+    "orig_name": "pinit_ctor_5",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Static constructor of the beep oscillator at 0x1181625C and its level objects, and registration of the oscillator destructor."
+  },
+  "0x118119E0": {
+    "name": "pinit_ctor_6",
+    "orig_name": "pinit_ctor_6",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Static constructor of the noise-reduction adaptive filter object: sets the initial constants 0.0319 (0x11818B10) and 0.0205 (0x11818B30)."
+  },
+  "0x11811A0C": {
+    "name": "fifo_ctor",
+    "orig_name": "sub_11811A0C",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Constructs a word FIFO on given storage and capacity: clears counts and indices and derives the not-full and not-empty flags."
+  },
+  "0x11811AC4": {
+    "name": "pinit_ctor_7",
+    "orig_name": "pinit_ctor_7",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Registers the destructor of the host command FIFO (0x11817AB8) in the static-destructor list."
+  },
+  "0x11811AE0": {
+    "name": "pinit_ctor_8",
+    "orig_name": "pinit_ctor_8",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Static constructor for the three receive front-end filters: gain 1.0 for the manual notch (0x11817AE0), the IIR decimator (0x11817B08) and the FIR decimator (0x11817B30)."
+  },
+  "0x11811B0C": {
+    "name": "_word_object_ctor_value",
+    "orig_name": "sub_11811B0C",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Constructor of a one-word object with an initial value; allocates 4 bytes when called with a null pointer."
+  },
+  "0x11811B40": {
+    "name": "voice_player_ctor",
+    "orig_name": "sub_11811B40",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "audio_frame_and_outputs.md",
+    "description": "Creates the 48-byte voice player object (allocating 48 bytes if null) and zeroes all of its fields (not playing, cache addresses and buffers 0, abort flag 0); does not touch the static ADPCM state."
+  },
+  "0x11811BA8": {
+    "name": "nb_average_table_init",
+    "orig_name": "sub_11811BA8",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "rx_if_agc_filters.md",
+    "description": "Fills the 256-entry averaging table with 10^(−1 − n·0.01171875) at start-up."
+  },
+  "0x11811C2C": {
+    "name": "command_registers_init",
+    "orig_name": "sub_11811C2C",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "host_command_link.md",
+    "description": "Fills all command registers and their previous-value copies with defaults (tone controls flat 0x40005555, mode and filters invalid 0xFF), resets the status words and shadows, and computes the AGC parameters."
+  },
+  "0x11811F60": {
+    "name": "dsp_init",
+    "orig_name": "dsp_init",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Start-up sequence after C initialisation: clears the audio frame, configures pins, PLL, power, GPIO, interrupts, SPI, I2C, EDMA and McASP, loads the command defaults, initialises AGC and noise blanker, creates the voice player and enables audio processing."
+  },
+  "0x11812020": {
+    "name": "gpio_dir_init",
+    "orig_name": "sub_11812020",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Writes the direction register of GPIO banks 6/7 (DIR67): GP6[8..15], GP7[0], GP7[5] and GP7[6] become outputs, GP7[8] stays input."
+  },
+  "0x11812060": {
+    "name": "intmux_init",
+    "orig_name": "sub_11812060",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Routes DSP event 0x3D (McASP1) to CPU interrupt 7 by writing INTMUX1 = 0x3D060504, and sets the matching enable bit."
+  },
+  "0x118120AC": {
+    "name": "cpu_int_enable",
+    "orig_name": "sub_118120AC",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Sets the global interrupt enable: ORs 3 and then 1 into the CPU control status register (CSR.GIE and PGIE); the C listing is empty because Ghidra drops control-register writes."
+  },
+  "0x118120D0": {
+    "name": "psc_enable_all",
+    "orig_name": "sub_118120D0",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Powers up the modules in use: PSC0 local modules 0, 1, 4, 0xB, 0xC and PSC1 modules 3 (GPIO), 7 (McASP0), 8 (McASP1), 0xB (I2C1) and 0x1A."
+  },
+  "0x11812148": {
+    "name": "psc0_enable",
+    "orig_name": "sub_11812148",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Enables one module of power controller 0: sets MDCTL.NEXT = 3, triggers PTCMD for the domain, waits until PTSTAT clears and then waits until MDSTAT reports state 3 (enabled)."
+  },
+  "0x11812238": {
+    "name": "psc1_enable",
+    "orig_name": "sub_11812238",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Same power-up handshake as `psc0_enable`, but on the register block of power controller 1."
+  },
+  "0x11812328": {
+    "name": "pll_init",
+    "orig_name": "sub_11812328",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Sets the main PLL: bypass, PLLM = 0x1D (×30), POSTDIV /1, output dividers /2, /3, /4, /6, /8, GO command, release of the PLL reset, a lock wait of 2400 loop passes, and then leaves bypass; also sets clock-source bits in CFGCHIP3."
+  },
+  "0x11812658": {
+    "name": "mcasp_init",
+    "orig_name": "sub_11812658",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Configures both McASP ports: McASP0 as 2-slot 32-bit audio with internally generated clocks (AXR0/2/4 transmit, AXR3/5 receive), McASP1 as single-slot 32-bit host link with external clock and sync and RX/TX interrupts; then releases the resets in the required order."
+  },
+  "0x11812F24": {
+    "name": "edma_init",
+    "orig_name": "sub_11812F24",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Clears all audio and I2C buffers, sets up the five DMA channels with their linked parameter sets, enables the channels and clears the completion flags 1 and 2."
+  },
+  "0x11813134": {
+    "name": "edma_setup_mcasp0_tx",
+    "orig_name": "sub_11813134",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Builds the ping-pong parameter sets (1, 0x20, 0x21) for McASP0 transmit: source indices computed from the distance of the left and right slot buffers, constant destination data port, completion codes 3 and 4; does nothing if any pointer is null."
+  },
+  "0x118132B4": {
+    "name": "edma_setup_mcasp0_rx",
+    "orig_name": "sub_118132B4",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Builds the ping-pong parameter sets (0, 0x22, 0x23) for McASP0 receive: constant source port, destination indices from the slot buffers, completion codes 1 and 2; does nothing if any pointer is null."
+  },
+  "0x11813448": {
+    "name": "edma_setup_mcasp1_tx",
+    "orig_name": "sub_11813448",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Parameterized single-transfer setup (used for channel 3, link 0x24, TCC 6) that sends the 32-bit status word at 0x1182DAA4 to McASP1 on every request, linked to a copy of itself."
+  },
+  "0x118134B0": {
+    "name": "edma_setup_i2c0_rx",
+    "orig_name": "sub_118134B0",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Sets the channel that stores bytes from the I2C0 receive register in the playback buffer, with a self-reload link set."
+  },
+  "0x1181352C": {
+    "name": "edma_setup_i2c1_tx",
+    "orig_name": "sub_1181352C",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Sets the channel that feeds bytes from the record buffer to the I2C1 transmit register, with a self-reload link set."
+  },
+  "0x118135A4": {
+    "name": "edma_write_param",
+    "orig_name": "sub_118135A4",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Writes one 32-byte EDMA3 parameter set (OPT, SRC, counts, DST, indices, link, CCNT) at 0x4000 + 32·n from a structure in memory."
+  },
+  "0x118136B8": {
+    "name": "edma_copy_param",
+    "orig_name": "sub_118136B8",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Copies all 8 words of one EDMA3 parameter set to another entry verbatim; no caller found."
+  },
+  "0x11813848": {
+    "name": "edma_manual_trigger",
+    "orig_name": "sub_11813848",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Starts a channel by software: sets its bit in the event set register ESR (0x1010); no caller found."
+  },
+  "0x11813878": {
+    "name": "edma_int_enable",
+    "orig_name": "sub_11813878",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Enables the completion interrupt for one transfer code: bit in IESR (0x1060), then moves the code from shadow region 0 (0x340) to region 1 (0x348), the DSP's region, in the access enable registers."
+  },
+  "0x118138FC": {
+    "name": "edma_region_disable",
+    "orig_name": "sub_118138FC",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Clears one bit of the access enable register of shadow region 0 (DRAE0, 0x340); no caller found."
+  },
+  "0x11813938": {
+    "name": "edma_clear_int",
+    "orig_name": "sub_11813938",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Clears one pending completion flag by writing its bit to ICR (0x1070)."
+  },
+  "0x11813968": {
+    "name": "edma_get_pending",
+    "orig_name": "sub_11813968",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Returns the interrupt pending register IPR (0x1068); the main loop contains an inlined copy."
+  },
+  "0x11813974": {
+    "name": "edma_channel_enable",
+    "orig_name": "sub_11813974",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Prepares and enables one event-triggered channel: clears missed and secondary events (EMCR, SECR), selects the queue in DMAQNUM and sets the bit in EESR (0x1030)."
+  },
+  "0x11813A5C": {
+    "name": "edma_channel_disable",
+    "orig_name": "sub_11813A5C",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Turns off event triggering of one channel through EECR (0x1028); no caller found."
+  },
+  "0x11813A88": {
+    "name": "edma_wait_done",
+    "orig_name": "sub_11813A88",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Polls IPR until the given completion flag is set and then clears it; blocking helper without a caller in this image."
+  },
+  "0x11813AEC": {
+    "name": "spi0_init",
+    "orig_name": "sub_11813AEC",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Resets SPI0 and configures it as master for the serial flash: 8-bit data format, clock prescaler, clock phase, chip-select pin functions, then enables it."
+  },
+  "0x11813BA8": {
+    "name": "spi0_transfer",
+    "orig_name": "sub_11813BA8",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Exchanges a buffer byte by byte on SPI0 and stores the received bytes in place; chip select is held (CSHOLD) until the last index and then released."
+  },
+  "0x11813CD4": {
+    "name": "flash_read_status",
+    "orig_name": "sub_11813CD4",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Sends command 0x05 and returns the flash status byte; bit 0 is the write-in-progress flag that all write functions poll."
+  },
+  "0x11813D00": {
+    "name": "flash_read",
+    "orig_name": "sub_11813D00",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Reads a block from the serial flash with command 0x03 and a 24-bit address, and copies the data after the 4 header bytes to the caller."
+  },
+  "0x11813DA8": {
+    "name": "flash_erase_4k",
+    "orig_name": "sub_11813DA8",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Erases all 4 KB sectors (command 0x20, preceded by write enable) that cover an address range, polling the status after each; no caller found."
+  },
+  "0x11813EA4": {
+    "name": "flash_program",
+    "orig_name": "sub_11813EA4",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Programs a data block with command 0x02 in pages of at most 256 bytes, with write enable and a busy poll for each page."
+  },
+  "0x11813FCC": {
+    "name": "flash_erase_4k_signed",
+    "orig_name": "sub_11813FCC",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Second version of the 4 KB sector eraser that takes the length as a signed value; also without a caller."
+  },
+  "0x118140C4": {
+    "name": "flash_erase_64k",
+    "orig_name": "sub_118140C4",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Erases 64 KB blocks with command 0xD8 over the given range and waits for completion; used by the firmware update."
+  },
+  "0x118141B0": {
+    "name": "flash_chip_erase",
+    "orig_name": "sub_118141B0",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Erases the whole flash with command 0xC7 after a write enable; no caller found."
+  },
+  "0x118141F0": {
+    "name": "i2c_init",
+    "orig_name": "sub_118141F0",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Initialises I2C0 (ICPSC = 0) as DMA-driven slave receiver and I2C1 (ICPSC = 7) as DMA-driven slave transmitter, both at own address 0x55 with ICMDR = 0x6220."
+  },
+  "0x118143B8": {
+    "name": "delay_loop",
+    "orig_name": "sub_118143B8",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Busy-wait that counts from 0 to the argument; no caller found (the PLL code has its own copy)."
+  },
+  "0x118143EC": {
+    "name": "pinmux_init",
+    "orig_name": "sub_118143EC",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "peripherals.md",
+    "description": "Unlocks the system configuration module with the two KICK keys (0x83E70B13, 0x95A4F1E0) and writes PINMUX0 to PINMUX19 for SPI0, I2C, McASP0/1 and GPIO."
+  },
+  "0x118145E0": {
+    "name": "main",
+    "orig_name": "main",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Standard C entry: calls `dsp_init`, then `dsp_main_loop`; the boot path uses the identical body in `_args_main`, so this copy is not reached."
+  },
+  "0x11814600": {
+    "name": "free",
+    "orig_name": "sub_11814600",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Heap release: finds the block header before the pointer, returns the block to the size-ordered free list and merges it with the free neighbour before and after it (using the list unlink and insert helpers)."
+  },
+  "0x11814880": {
+    "name": "atan2f",
+    "orig_name": "sub_11814880",
+    "file": "118113A8-11814880.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Four-quadrant arctangent: divides the smaller by the larger magnitude, jumps into the polynomial part of `atanf`, which corrects by ±π/2 or ±π from the signs; returns 0 for y = 0 even when x is negative; used by the FM and CW frequency discriminators."
+  },
+  "0x11814934": {
+    "name": "atanf",
+    "orig_name": "sub_11814934",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Single-precision arctangent: replaces x by its reciprocal when |x| > 1.05, evaluates an odd polynomial of degree 17, and returns ±π/2 for very large arguments."
+  },
+  "0x11814984": {
+    "name": "atanf_polynomial",
+    "orig_name": "sub_11814984",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "recovered_functions.md",
+    "description": "Shared core of `atanf` and `atan2f`: evaluates the odd polynomial x + x*(-0.33333 x^2 + 0.19989 x^4 - ... ) up to degree 17, then adds the result to or subtracts it from the angle offset chosen by the caller (0, π/2 or π) and applies the sign."
+  },
+  "0x11814A60": {
+    "name": "vec_ctor",
+    "orig_name": "sub_11814A60",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "C++ array-construction helper: optionally allocates the array, stores the element-count cookie and fills the memory with zeros, then calls the element constructor through a pointer for each element at the given stride; with a source array it passes the matching source element (copy construction)."
+  },
+  "0x11814B6E": {
+    "name": "vec_ctor_loop_part",
+    "orig_name": "sub_11814B6E",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Not a separate function: the element loop in the middle of `vec_ctor` (0x11814A60), split off by the disassembler."
+  },
+  "0x11814BE8": {
+    "name": "vec_ctor_epilogue_part",
+    "orig_name": "sub_11814BE8",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Not a separate function: the register-restore and return tail of `vec_ctor` (0x11814A60)."
+  },
+  "0x11814C20": {
+    "name": "malloc",
+    "orig_name": "sub_11814C20",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Allocates heap memory from the free list, which starts as one block of 0x3FF8 bytes (`__sysmem` 0x11826F50, header written by `.cinit`): rounds the size up to 8 bytes, takes the first free block that is large enough and splits off the rest; returns 0 when none fits."
+  },
+  "0x11814DC0": {
+    "name": "exp2f",
+    "orig_name": "sub_11814DC0",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "2^x: multiplies the argument by ln 2 and passes it to `expf`."
+  },
+  "0x11814DF0": {
+    "name": "exp10f",
+    "orig_name": "sub_11814DF0",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "10^x: multiplies the argument by ln 10 and passes it to `expf`."
+  },
+  "0x11814E20": {
+    "name": "expf",
+    "orig_name": "sub_11814E20",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "e^x in single precision: splits the argument into steps of ln2/16, takes 2^(n/16) from a small table at 0x1182DAC0, corrects with a cubic polynomial, and clamps to the largest float above 88.72."
+  },
+  "0x11814F60": {
+    "name": "log2f",
+    "orig_name": "sub_11814F60",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Base-2 logarithm: calls the shared logarithm kernel at 0x11814FA0 with the scale for base 2."
+  },
+  "0x11814F80": {
+    "name": "log10f",
+    "orig_name": "sub_11814F80",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Base-10 logarithm through the same kernel with the scale 1/ln 10; used by the S-meter, the compression meter and the SINAD test."
+  },
+  "0x11814FA0": {
+    "name": "logf_scaled",
+    "orig_name": "sub_11814FA0",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Logarithm kernel: reduces the mantissa with a 3-bit reciprocal and the matching logarithm from a table at 0x1182DB20, adds a polynomial and the exponent times ln 2, then applies the caller's scale; zero and negative input give the most negative float."
+  },
+  "0x11815100": {
+    "name": "powf",
+    "orig_name": "sub_11815100",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "x^y in single precision by exp(y·log x) with the special cases for zero, negative base and overflow; used for level curves of the form 10^(a·n+b)."
+  },
+  "0x11815260": {
+    "name": "cosf",
+    "orig_name": "sub_11815260",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Adds π/2 to the argument and falls through into `sinf`."
+  },
+  "0x11815274": {
+    "name": "sinf",
+    "orig_name": "sub_11815274",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Sine in single precision: reduces the argument by multiples of π and evaluates an odd polynomial of degree 9; generates every tone in the DSP."
+  },
+  "0x11815380": {
+    "name": "run_static_dtors",
+    "orig_name": "sub_11815380",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Walks the linked list built by `static_dtor_register` and calls each registered destructor with its object; belongs to program exit."
+  },
+  "0x11815480": {
+    "name": "_auto_init",
+    "orig_name": "_auto_init",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Copies all 431 `.cinit` records to their destination addresses, then calls the nine constructor pointers in `.pinit`."
+  },
+  "0x11815560": {
+    "name": "divi",
+    "orig_name": "sub_11815560",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Signed 32-bit integer division (TI `_divi`) with the conditional-subtract instruction SUBC."
+  },
+  "0x118155FC": {
+    "name": "divi_tail",
+    "orig_name": "sub_118155FC",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Not a separate function: the last part of the signed division at 0x11815560 (result selection and sign correction)."
+  },
+  "0x11815640": {
+    "name": "exit",
+    "orig_name": "exit",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "C library exit: runs the registered exit handlers and static destructors through hook pointers and then `abort`; the firmware main loop never returns, so it is unused."
+  },
+  "0x11815720": {
+    "name": "memset",
+    "orig_name": "sub_11815720",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Fills a memory block with a byte value, aligned to doublewords where possible; `dsp_init` uses it to clear the 800-byte audio frame structure."
+  },
+  "0x11815800": {
+    "name": "remi",
+    "orig_name": "sub_11815800",
+    "file": "11814934-11815800.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Signed 32-bit remainder (TI `_remi`); used for the ring counters modulo 12 and 80 in the audio frame."
+  },
+  "0x11815878": {
+    "name": "remi_tail",
+    "orig_name": "sub_11815878",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Not a separate function: the closing part of the signed remainder at 0x11815800."
+  },
+  "0x118158C0": {
+    "name": "operator_new",
+    "orig_name": "sub_118158C0",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "C++ `operator new`: calls `malloc` (at least one byte) and, on failure, calls the installed new-handler and tries again; without an installed handler it calls the empty default 0x11815F00 and returns 0."
+  },
+  "0x11815960": {
+    "name": "remu",
+    "orig_name": "sub_11815960",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Unsigned 32-bit remainder (TI `_remu`); used by the noise reducer and delay lines to wrap indices."
+  },
+  "0x118159D4": {
+    "name": "remu_tail",
+    "orig_name": "sub_118159D4",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Not a separate function: the end of the unsigned remainder at 0x11815960."
+  },
+  "0x11815A00": {
+    "name": "memcpy",
+    "orig_name": "memcpy",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Copies a byte count between non-overlapping buffers, with unaligned doubleword loads and stores for the bulk."
+  },
+  "0x11815AA0": {
+    "name": "heap_list_insert",
+    "orig_name": "sub_11815AA0",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Inserts a free block into the heap's free list at the position given by its size."
+  },
+  "0x11815B40": {
+    "name": "heap_list_unlink",
+    "orig_name": "sub_11815B40",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Searches the heap's free list for a given block and removes it, used when a block is allocated or merged."
+  },
+  "0x11815BE0": {
+    "name": "sqrtf",
+    "orig_name": "sub_11815BE0",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Square root: starts from the hardware reciprocal-square-root estimate (RSQRSP) and refines it by two Newton iterations; zero gives 0, negative input sets the error flag 0x1181CCA4 and returns the root of the absolute value."
+  },
+  "0x11815C80": {
+    "name": "float_to_uint",
+    "orig_name": "sub_11815C80",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Converts a float to an unsigned 32-bit integer in software (TI `_fixfu`) by extracting and shifting the IEEE-754 mantissa and exponent: handles values up to 2^32 − 1, returns 0 for |x| < 1, saturates overflow to 0xFFFFFFFF (positive) or 0x80000000 (negative), and negates negative in-range values."
+  },
+  "0x11815D00": {
+    "name": "_c_int00",
+    "orig_name": "_c_int00",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Boot entry point: loads the stack pointer 0x11826F48 and data page pointer 0x1182D508, sets the control registers for floating point, runs `_auto_init`, then `_args_main`, then `exit`."
+  },
+  "0x11815D80": {
+    "name": "vec_ctor_simple",
+    "orig_name": "sub_11815D80",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Wrapper that calls `vec_ctor` with no cookie and no allocation; builds the arrays of 4 SSB filters and 7 tone filters."
+  },
+  "0x11815DE0": {
+    "name": "float_div",
+    "orig_name": "sub_11815DE0",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Single-precision division a/b: hardware reciprocal estimate (RCPSP) with two Newton steps."
+  },
+  "0x11815E40": {
+    "name": "static_dtor_register",
+    "orig_name": "sub_11815E40",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Links a `{next, object, destructor}` record into the global list so the object is destroyed at exit."
+  },
+  "0x11815E80": {
+    "name": "_args_main",
+    "orig_name": "_args_main",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Would fetch argc and argv for `main`; here it runs the inlined body of `main`, that is `dsp_init` followed by `dsp_main_loop`."
+  },
+  "0x11815EC0": {
+    "name": "copy_words",
+    "orig_name": "sub_11815EC0",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Copies a structure word by word with a software-pipelined loop; the analog AGC code uses it to bring its 13-point gain table onto the stack."
+  },
+  "0x11815F00": {
+    "name": "default_new_handler",
+    "orig_name": "sub_11815F00",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Empty stub used by `operator_new` (0x118158C0) as the default out-of-memory handler when no user handler is installed in `0x1182DAB8` (tested by pointer equality to abort the retry loop)."
+  },
+  "0x11815F20": {
+    "name": "operator_delete",
+    "orig_name": "sub_11815F20",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "C++ `operator delete`: passes the pointer to `free`."
+  },
+  "0x11815F40": {
+    "name": "operator_delete_array",
+    "orig_name": "sub_11815F40",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "C++ `operator delete[]`: passes the array pointer to `free`; called when a filter gets a larger coefficient array."
+  },
+  "0x11815F60": {
+    "name": "bzero",
+    "orig_name": "sub_11815F60",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Clears a memory block by calling `memset` with the value 0."
+  },
+  "0x11815F80": {
+    "name": "operator_new_array",
+    "orig_name": "sub_11815F80",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "C++ `operator new[]`: calls `operator new`; allocates the coefficient and state arrays of the filters."
+  },
+  "0x11815FA0": {
+    "name": "rts_lock_stub",
+    "orig_name": "sub_11815FA0",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Empty stub stored in the RTS lock/unlock pointers (`0x1181CC94` and `0x1181CC98`) and called around `malloc`, `free` and `exit` in this bare-metal build."
+  },
+  "0x11815FC0": {
+    "name": "abort",
+    "orig_name": "sub_11815FC0",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Endless loop where the program ends if `exit` is ever reached."
+  },
+  "0x11815FE0": {
+    "name": "isr_default",
+    "orig_name": "isr_default",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Shared target of all unused interrupt vectors: a bare `B B3` return. It does not use `B IRP`, so a stray interrupt would not return correctly; this is harmless because only INT7 is enabled."
+  },
+  "0x1182DC00": {
+    "name": "vec_RESET",
+    "orig_name": "vec_RESET",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Reset vector: branches to `_c_int00`."
+  },
+  "0x1182DC20": {
+    "name": "vec_NMI",
+    "orig_name": "vec_NMI",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Non-maskable interrupt slot; no NMI source is used, so it goes to `isr_default`."
+  },
+  "0x1182DC40": {
+    "name": "vec_RSVD2",
+    "orig_name": "vec_RSVD2",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "First of the two slots that the C6000 architecture reserves between NMI and the maskable interrupts; filled with the default branch."
+  },
+  "0x1182DC60": {
+    "name": "vec_RSVD3",
+    "orig_name": "vec_RSVD3",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Second architecture-reserved slot, also filled with a branch to the default handler."
+  },
+  "0x1182DC80": {
+    "name": "vec_INT4",
+    "orig_name": "vec_INT4",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Maskable interrupt 4: mapped in INTMUX1 to event 4 but never enabled; ends in `isr_default`."
+  },
+  "0x1182DCA0": {
+    "name": "vec_INT5",
+    "orig_name": "vec_INT5",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Vector for CPU interrupt 5, left at its default event and default handler."
+  },
+  "0x1182DCC0": {
+    "name": "vec_INT6",
+    "orig_name": "vec_INT6",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Vector for CPU interrupt 6: unused by this firmware, points to the common dummy handler."
+  },
+  "0x1182DCE0": {
+    "name": "vec_INT7",
+    "orig_name": "vec_INT7",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "The only active maskable vector: event 0x3D (McASP1) enters `isr_INT7`, the host command and status link."
+  },
+  "0x1182DD00": {
+    "name": "vec_INT8",
+    "orig_name": "vec_INT8",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Unused slot after the active one; a stray interrupt 8 would only run the default handler."
+  },
+  "0x1182DD20": {
+    "name": "vec_INT9",
+    "orig_name": "vec_INT9",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Interrupt 9 entry, not enabled in IER; default branch only."
+  },
+  "0x1182DD40": {
+    "name": "vec_INT10",
+    "orig_name": "vec_INT10",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Interrupt 10 entry with no event routed to it; jumps to the dummy ISR."
+  },
+  "0x1182DD60": {
+    "name": "vec_INT11",
+    "orig_name": "vec_INT11",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Interrupt 11 entry: placeholder that keeps the table complete, branches to `isr_default`."
+  },
+  "0x1182DD80": {
+    "name": "vec_INT12",
+    "orig_name": "vec_INT12",
+    "file": "11815878-1182DD80.c",
+    "decompiler": "ghidra",
+    "confidence": "high",
+    "doc_file": "boot_runtime.md",
+    "description": "Last vector present in this image; INT13 to INT15 have no code and INT12 itself is unused."
+  }
+}

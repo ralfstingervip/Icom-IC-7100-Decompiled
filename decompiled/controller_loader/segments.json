@@ -1,0 +1,80 @@
+[
+  {
+    "name": "FLASH",
+    "class": "DATA",
+    "start_ea": "0x08000000",
+    "end_ea": "0x080C0000",
+    "size": 786432,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 0,
+    "unknown_bytes": 786432,
+    "instruction_count": 0
+  },
+  {
+    "name": "SRAM_LO",
+    "class": "DATA",
+    "start_ea": "0x20000000",
+    "end_ea": "0x20000008",
+    "size": 8,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 0,
+    "unknown_bytes": 8,
+    "instruction_count": 0
+  },
+  {
+    "name": "LOADER",
+    "class": "CODE",
+    "start_ea": "0x20000008",
+    "end_ea": "0x20000440",
+    "size": 1080,
+    "bitness": 32,
+    "perm": 7,
+    "code_bytes": 1012,
+    "data_bytes": 64,
+    "unknown_bytes": 4,
+    "instruction_count": 421
+  },
+  {
+    "name": "SRAM_HI",
+    "class": "DATA",
+    "start_ea": "0x20000440",
+    "end_ea": "0x20014000",
+    "size": 80832,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 2,
+    "unknown_bytes": 80830,
+    "instruction_count": 0
+  },
+  {
+    "name": "PERIPH",
+    "class": "DATA",
+    "start_ea": "0x40000000",
+    "end_ea": "0x40030000",
+    "size": 196608,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 232,
+    "unknown_bytes": 196376,
+    "instruction_count": 0
+  },
+  {
+    "name": "PPB_SCB",
+    "class": "DATA",
+    "start_ea": "0xE000E000",
+    "end_ea": "0xE000F000",
+    "size": 4096,
+    "bitness": 32,
+    "perm": 6,
+    "code_bytes": 0,
+    "data_bytes": 76,
+    "unknown_bytes": 4020,
+    "instruction_count": 0
+  }
+]

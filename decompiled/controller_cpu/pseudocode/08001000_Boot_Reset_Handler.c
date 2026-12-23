@@ -1,0 +1,29 @@
+// Function: Boot_Reset_Handler @ 0x08001000
+void __noreturn Boot_Reset_Handler()
+{
+  RCC_APB2ENR |= 1u;
+  dword_40010004 = 0;
+  RCC_APB2ENR |= 4u;
+  dword_4001080C = 0;
+  GPIOA_CRL = 71565312;
+  dword_40010804 = -2004597580;
+  RCC_APB2ENR |= 8u;
+  dword_40010C0C = 0;
+  GPIOB_CRL = 1145604096;
+  dword_40010C04 = 1145326523;
+  RCC_APB2ENR |= 0x10u;
+  dword_4001100C = 256;
+  GPIOC_CRL = -2004318072;
+  dword_40011004 = -2009844669;
+  RCC_APB2ENR |= 0x20u;
+  dword_4001140C = 192;
+  GPIOD_CRL = 858993732;
+  dword_40011404 = 858993459;
+  RCC_APB2ENR |= 0x40u;
+  dword_4001180C = 1280;
+  GPIOE_CRL = 948471859;
+  dword_40011804 = 858993459;
+  RCC_AHBENR |= 0x100u;
+  sub_80024CC((char *)&loc_800250C + 1, -1610612736);
+}
+

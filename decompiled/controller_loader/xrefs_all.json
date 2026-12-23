@@ -1,0 +1,1842 @@
+[
+  {
+    "from": "0x20000008",
+    "to": "0x2000023A",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x20000008",
+    "to": "0x2000023B",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x2000000E",
+    "to": "0x200002B4",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_2000000C",
+    "from_func_ea": "0x2000000C",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000000E",
+    "to": "0x40004800",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_2000000C",
+    "from_func_ea": "0x2000000C",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000014",
+    "to": "0x200002D4",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_2000000C",
+    "from_func_ea": "0x2000000C",
+    "to_func": "sub_200002D4",
+    "to_func_ea": "0x200002D4"
+  },
+  {
+    "from": "0x2000001C",
+    "to": "0x200002E4",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_2000000C",
+    "from_func_ea": "0x2000000C",
+    "to_func": "sub_200002E4",
+    "to_func_ea": "0x200002E4"
+  },
+  {
+    "from": "0x20000022",
+    "to": "0x20000018",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_2000000C",
+    "from_func_ea": "0x2000000C",
+    "to_func": "sub_2000000C",
+    "to_func_ea": "0x2000000C"
+  },
+  {
+    "from": "0x20000028",
+    "to": "0x200002B8",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000026",
+    "from_func_ea": "0x20000026",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000028",
+    "to": "0x4000480C",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000026",
+    "from_func_ea": "0x20000026",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000002A",
+    "to": "0x4000480C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000026",
+    "from_func_ea": "0x20000026",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000032",
+    "to": "0x4000480C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000026",
+    "from_func_ea": "0x20000026",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000034",
+    "to": "0x2000000C",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000026",
+    "from_func_ea": "0x20000026",
+    "to_func": "sub_2000000C",
+    "to_func_ea": "0x2000000C"
+  },
+  {
+    "from": "0x20000038",
+    "to": "0x4000480C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000026",
+    "from_func_ea": "0x20000026",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000003E",
+    "to": "0x4000480C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000026",
+    "from_func_ea": "0x20000026",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000046",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000042",
+    "from_func_ea": "0x20000042",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x2000004C",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000042",
+    "from_func_ea": "0x20000042",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x20000052",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000042",
+    "from_func_ea": "0x20000042",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x20000058",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000042",
+    "from_func_ea": "0x20000042",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x2000005E",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000042",
+    "from_func_ea": "0x20000042",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x20000062",
+    "to": "0x20000062",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000042",
+    "from_func_ea": "0x20000042",
+    "to_func": "sub_20000042",
+    "to_func_ea": "0x20000042"
+  },
+  {
+    "from": "0x20000066",
+    "to": "0x200002B4",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000064",
+    "from_func_ea": "0x20000064",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000066",
+    "to": "0x40004800",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000064",
+    "from_func_ea": "0x20000064",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000006C",
+    "to": "0x200002E4",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000064",
+    "from_func_ea": "0x20000064",
+    "to_func": "sub_200002E4",
+    "to_func_ea": "0x200002E4"
+  },
+  {
+    "from": "0x20000072",
+    "to": "0x20000068",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000064",
+    "from_func_ea": "0x20000064",
+    "to_func": "sub_20000064",
+    "to_func_ea": "0x20000064"
+  },
+  {
+    "from": "0x20000076",
+    "to": "0x200002DC",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000064",
+    "from_func_ea": "0x20000064",
+    "to_func": "sub_200002DC",
+    "to_func_ea": "0x200002DC"
+  },
+  {
+    "from": "0x2000009C",
+    "to": "0x200000C4",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_2000007E",
+    "from_func_ea": "0x2000007E",
+    "to_func": "sub_2000007E",
+    "to_func_ea": "0x2000007E"
+  },
+  {
+    "from": "0x2000009E",
+    "to": "0x200002F4",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_2000007E",
+    "from_func_ea": "0x2000007E",
+    "to_func": "sub_200002F4",
+    "to_func_ea": "0x200002F4"
+  },
+  {
+    "from": "0x200000A4",
+    "to": "0x20000374",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_2000007E",
+    "from_func_ea": "0x2000007E",
+    "to_func": "sub_20000374",
+    "to_func_ea": "0x20000374"
+  },
+  {
+    "from": "0x200000B0",
+    "to": "0x20000318",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_2000007E",
+    "from_func_ea": "0x2000007E",
+    "to_func": "sub_20000318",
+    "to_func_ea": "0x20000318"
+  },
+  {
+    "from": "0x200000B8",
+    "to": "0x200000C0",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_2000007E",
+    "from_func_ea": "0x2000007E",
+    "to_func": "sub_2000007E",
+    "to_func_ea": "0x2000007E"
+  },
+  {
+    "from": "0x200000BE",
+    "to": "0x200000AA",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_2000007E",
+    "from_func_ea": "0x2000007E",
+    "to_func": "sub_2000007E",
+    "to_func_ea": "0x2000007E"
+  },
+  {
+    "from": "0x200000C0",
+    "to": "0x20000304",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_2000007E",
+    "from_func_ea": "0x2000007E",
+    "to_func": "sub_20000304",
+    "to_func_ea": "0x20000304"
+  },
+  {
+    "from": "0x200000F0",
+    "to": "0x200000F8",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": "sub_200000C8",
+    "to_func_ea": "0x200000C8"
+  },
+  {
+    "from": "0x200000F6",
+    "to": "0x20000152",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": "sub_200000C8",
+    "to_func_ea": "0x200000C8"
+  },
+  {
+    "from": "0x2000011A",
+    "to": "0x200000F2",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": "sub_200000C8",
+    "to_func_ea": "0x200000C8"
+  },
+  {
+    "from": "0x20000132",
+    "to": "0x200000F2",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": "sub_200000C8",
+    "to_func_ea": "0x200000C8"
+  },
+  {
+    "from": "0x2000014A",
+    "to": "0x200000F2",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": "sub_200000C8",
+    "to_func_ea": "0x200000C8"
+  },
+  {
+    "from": "0x20000150",
+    "to": "0x200000E6",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": "sub_200000C8",
+    "to_func_ea": "0x200000C8"
+  },
+  {
+    "from": "0x20000152",
+    "to": "0x08002780",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000152",
+    "to": "0x200002BC",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000156",
+    "to": "0x20000164",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": "sub_200000C8",
+    "to_func_ea": "0x200000C8"
+  },
+  {
+    "from": "0x2000015A",
+    "to": "0x20000162",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200000C8",
+    "from_func_ea": "0x200000C8",
+    "to_func": "sub_200000C8",
+    "to_func_ea": "0x200000C8"
+  },
+  {
+    "from": "0x2000016C",
+    "to": "0x20000180",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x20000170",
+    "to": "0x20000232",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x20000174",
+    "to": "0x2000007E",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_2000007E",
+    "to_func_ea": "0x2000007E"
+  },
+  {
+    "from": "0x2000017A",
+    "to": "0x200001AC",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x2000017E",
+    "to": "0x20000234",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x20000182",
+    "to": "0x200001B8",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x20000186",
+    "to": "0x20000232",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x2000018E",
+    "to": "0x080BF800",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000018E",
+    "to": "0x200002C0",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000019A",
+    "to": "0x20000190",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x200001AA",
+    "to": "0x20000230",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x200001AE",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x200001B6",
+    "to": "0x20000042",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000042",
+    "to_func_ea": "0x20000042"
+  },
+  {
+    "from": "0x200001BA",
+    "to": "0x200001D0",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x200001BE",
+    "to": "0x20000232",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x200001C2",
+    "to": "0x200000C8",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_200000C8",
+    "to_func_ea": "0x200000C8"
+  },
+  {
+    "from": "0x200001CE",
+    "to": "0x20000234",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x200001D6",
+    "to": "0x20000232",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x200001DC",
+    "to": "0x20000214",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x200001E0",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x200001E6",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x200001EC",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x200001F2",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x200001F8",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x20000200",
+    "to": "0x200002C4",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000200",
+    "to": "0xE000ED0C",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000202",
+    "to": "0xE000ED0C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000208",
+    "to": "0x200002C8",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000020C",
+    "to": "0xE000ED0C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000212",
+    "to": "0x20000212",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x20000214",
+    "to": "0x20000232",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x20000218",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x2000021E",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x20000224",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x2000022A",
+    "to": "0x20000026",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x20000230",
+    "to": "0x20000234",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x20000238",
+    "to": "0x20000026",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000168",
+    "from_func_ea": "0x20000168",
+    "to_func": "sub_20000026",
+    "to_func_ea": "0x20000026"
+  },
+  {
+    "from": "0x20000248",
+    "to": "0x20000008",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000248",
+    "to": "0x200002CC",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000024A",
+    "to": "0x20000250",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x20000250",
+    "to": "0x20000064",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "sub_20000064",
+    "to_func_ea": "0x20000064"
+  },
+  {
+    "from": "0x20000258",
+    "to": "0x20000C09",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000025C",
+    "to": "0x20000C0A",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000264",
+    "to": "0x20000C09",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000026A",
+    "to": "0x20000C0A",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000026E",
+    "to": "0x2000024C",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x20000272",
+    "to": "0x20000288",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x20000278",
+    "to": "0x20000250",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x20000282",
+    "to": "0x20000168",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "sub_20000168",
+    "to_func_ea": "0x20000168"
+  },
+  {
+    "from": "0x20000286",
+    "to": "0x2000024C",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x2000028E",
+    "to": "0x20000250",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x20000298",
+    "to": "0x20000250",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x2000029A",
+    "to": "0x200002A0",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x200002AC",
+    "to": "0x20000250",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "Loader_Main",
+    "from_func_ea": "0x2000023A",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x200002AE",
+    "to": "0x20000008",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_200002AE",
+    "from_func_ea": "0x200002AE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002AE",
+    "to": "0x200002D0",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200002AE",
+    "from_func_ea": "0x200002AE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002B0",
+    "to": "0x20000008",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200002AE",
+    "from_func_ea": "0x200002AE",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002B0",
+    "to": "0x2000023B",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_200002AE",
+    "from_func_ea": "0x200002AE",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x200002B2",
+    "to": "0x2000023A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200002AE",
+    "from_func_ea": "0x200002AE",
+    "to_func": "Loader_Main",
+    "to_func_ea": "0x2000023A"
+  },
+  {
+    "from": "0x200002B4",
+    "to": "0x40004800",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002B8",
+    "to": "0x4000480C",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002BC",
+    "to": "0x08002780",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002C0",
+    "to": "0x080BF800",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002C4",
+    "to": "0xE000ED0C",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002CC",
+    "to": "0x20000008",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002D0",
+    "to": "0x20000008",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002F4",
+    "to": "0x200003C8",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200002F4",
+    "from_func_ea": "0x200002F4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002F4",
+    "to": "0x40022004",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_200002F4",
+    "from_func_ea": "0x200002F4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002F6",
+    "to": "0x200003CC",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200002F4",
+    "from_func_ea": "0x200002F4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002F8",
+    "to": "0x40022004",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_200002F4",
+    "from_func_ea": "0x200002F4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002FA",
+    "to": "0x200003D0",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200002F4",
+    "from_func_ea": "0x200002F4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002FC",
+    "to": "0x40022004",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_200002F4",
+    "from_func_ea": "0x200002F4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200002FE",
+    "to": "0x40022044",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_200002F4",
+    "from_func_ea": "0x200002F4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000300",
+    "to": "0x40022044",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_200002F4",
+    "from_func_ea": "0x200002F4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000304",
+    "to": "0x200003D4",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000304",
+    "from_func_ea": "0x20000304",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000304",
+    "to": "0x40022010",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000304",
+    "from_func_ea": "0x20000304",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000306",
+    "to": "0x40022010",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000304",
+    "from_func_ea": "0x20000304",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000030C",
+    "to": "0x40022010",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000304",
+    "from_func_ea": "0x20000304",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000030E",
+    "to": "0x40022050",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000304",
+    "from_func_ea": "0x20000304",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000314",
+    "to": "0x40022050",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000304",
+    "from_func_ea": "0x20000304",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000322",
+    "to": "0x200003E4",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": "sub_200003E4",
+    "to_func_ea": "0x200003E4"
+  },
+  {
+    "from": "0x20000326",
+    "to": "0x0807FFFF",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000326",
+    "to": "0x200003D8",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000032A",
+    "to": "0x20000350",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": "sub_20000318",
+    "to_func_ea": "0x20000318"
+  },
+  {
+    "from": "0x2000032E",
+    "to": "0x20000372",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": "sub_20000318",
+    "to_func_ea": "0x20000318"
+  },
+  {
+    "from": "0x20000330",
+    "to": "0x200003D4",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000330",
+    "to": "0x40022010",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000332",
+    "to": "0x40022010",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000338",
+    "to": "0x40022010",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000340",
+    "to": "0x20000400",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": "sub_20000400",
+    "to_func_ea": "0x20000400"
+  },
+  {
+    "from": "0x20000344",
+    "to": "0x40022010",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000034C",
+    "to": "0x40022010",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000352",
+    "to": "0x20000372",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": "sub_20000318",
+    "to_func_ea": "0x20000318"
+  },
+  {
+    "from": "0x20000354",
+    "to": "0x200003D4",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000354",
+    "to": "0x40022010",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000356",
+    "to": "0x40022050",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000035C",
+    "to": "0x40022050",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000364",
+    "to": "0x20000420",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": "sub_20000420",
+    "to_func_ea": "0x20000420"
+  },
+  {
+    "from": "0x20000368",
+    "to": "0x40022050",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000370",
+    "to": "0x40022050",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000318",
+    "from_func_ea": "0x20000318",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000374",
+    "to": "0x200003DC",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000374",
+    "from_func_ea": "0x20000374",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000374",
+    "to": "0x4002200C",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000374",
+    "from_func_ea": "0x20000374",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000378",
+    "to": "0x2000037E",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000374",
+    "from_func_ea": "0x20000374",
+    "to_func": "sub_20000374",
+    "to_func_ea": "0x20000374"
+  },
+  {
+    "from": "0x2000037A",
+    "to": "0x4002204C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000374",
+    "from_func_ea": "0x20000374",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000037E",
+    "to": "0x4002200C",
+    "type": "Data_Write",
+    "is_code": false,
+    "from_func": "sub_20000374",
+    "from_func_ea": "0x20000374",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000384",
+    "to": "0x200003DC",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000382",
+    "from_func_ea": "0x20000382",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000384",
+    "to": "0x4002200C",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_20000382",
+    "from_func_ea": "0x20000382",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000386",
+    "to": "0x4002200C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000382",
+    "from_func_ea": "0x20000382",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x2000038A",
+    "to": "0x20000390",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000382",
+    "from_func_ea": "0x20000382",
+    "to_func": "sub_20000382",
+    "to_func_ea": "0x20000382"
+  },
+  {
+    "from": "0x20000390",
+    "to": "0x4002200C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000382",
+    "from_func_ea": "0x20000382",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x20000394",
+    "to": "0x2000039A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000382",
+    "from_func_ea": "0x20000382",
+    "to_func": "sub_20000382",
+    "to_func_ea": "0x20000382"
+  },
+  {
+    "from": "0x2000039A",
+    "to": "0x4002200C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_20000382",
+    "from_func_ea": "0x20000382",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003A6",
+    "to": "0x200003E0",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200003A4",
+    "from_func_ea": "0x200003A4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003A6",
+    "to": "0x4002204C",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": "sub_200003A4",
+    "from_func_ea": "0x200003A4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003A8",
+    "to": "0x4002204C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200003A4",
+    "from_func_ea": "0x200003A4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003AC",
+    "to": "0x200003B2",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200003A4",
+    "from_func_ea": "0x200003A4",
+    "to_func": "sub_200003A4",
+    "to_func_ea": "0x200003A4"
+  },
+  {
+    "from": "0x200003B2",
+    "to": "0x4002204C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200003A4",
+    "from_func_ea": "0x200003A4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003B6",
+    "to": "0x200003BC",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200003A4",
+    "from_func_ea": "0x200003A4",
+    "to_func": "sub_200003A4",
+    "to_func_ea": "0x200003A4"
+  },
+  {
+    "from": "0x200003BC",
+    "to": "0x4002204C",
+    "type": "Data_Read",
+    "is_code": false,
+    "from_func": "sub_200003A4",
+    "from_func_ea": "0x200003A4",
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003C8",
+    "to": "0x40022004",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003D4",
+    "to": "0x40022010",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003D8",
+    "to": "0x0807FFFF",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003DC",
+    "to": "0x4002200C",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003E0",
+    "to": "0x4002204C",
+    "type": "Data_Offset",
+    "is_code": false,
+    "from_func": null,
+    "from_func_ea": null,
+    "to_func": null,
+    "to_func_ea": null
+  },
+  {
+    "from": "0x200003E8",
+    "to": "0x20000382",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_200003E4",
+    "from_func_ea": "0x200003E4",
+    "to_func": "sub_20000382",
+    "to_func_ea": "0x20000382"
+  },
+  {
+    "from": "0x200003EC",
+    "to": "0x200003F6",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200003E4",
+    "from_func_ea": "0x200003E4",
+    "to_func": "sub_200003E4",
+    "to_func_ea": "0x200003E4"
+  },
+  {
+    "from": "0x200003EE",
+    "to": "0x200003FC",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200003E4",
+    "from_func_ea": "0x200003E4",
+    "to_func": "sub_200003E4",
+    "to_func_ea": "0x200003E4"
+  },
+  {
+    "from": "0x200003F0",
+    "to": "0x20000382",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_200003E4",
+    "from_func_ea": "0x200003E4",
+    "to_func": "sub_20000382",
+    "to_func_ea": "0x20000382"
+  },
+  {
+    "from": "0x200003F8",
+    "to": "0x200003EE",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200003E4",
+    "from_func_ea": "0x200003E4",
+    "to_func": "sub_200003E4",
+    "to_func_ea": "0x200003E4"
+  },
+  {
+    "from": "0x200003FA",
+    "to": "0x200003FE",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_200003E4",
+    "from_func_ea": "0x200003E4",
+    "to_func": "sub_200003E4",
+    "to_func_ea": "0x200003E4"
+  },
+  {
+    "from": "0x20000404",
+    "to": "0x20000382",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000400",
+    "from_func_ea": "0x20000400",
+    "to_func": "sub_20000382",
+    "to_func_ea": "0x20000382"
+  },
+  {
+    "from": "0x20000408",
+    "to": "0x20000412",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000400",
+    "from_func_ea": "0x20000400",
+    "to_func": "sub_20000400",
+    "to_func_ea": "0x20000400"
+  },
+  {
+    "from": "0x2000040A",
+    "to": "0x2000041A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000400",
+    "from_func_ea": "0x20000400",
+    "to_func": "sub_20000400",
+    "to_func_ea": "0x20000400"
+  },
+  {
+    "from": "0x2000040C",
+    "to": "0x20000382",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000400",
+    "from_func_ea": "0x20000400",
+    "to_func": "sub_20000382",
+    "to_func_ea": "0x20000382"
+  },
+  {
+    "from": "0x20000416",
+    "to": "0x2000040A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000400",
+    "from_func_ea": "0x20000400",
+    "to_func": "sub_20000400",
+    "to_func_ea": "0x20000400"
+  },
+  {
+    "from": "0x20000418",
+    "to": "0x2000041C",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000400",
+    "from_func_ea": "0x20000400",
+    "to_func": "sub_20000400",
+    "to_func_ea": "0x20000400"
+  },
+  {
+    "from": "0x20000424",
+    "to": "0x200003A4",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000420",
+    "from_func_ea": "0x20000420",
+    "to_func": "sub_200003A4",
+    "to_func_ea": "0x200003A4"
+  },
+  {
+    "from": "0x20000428",
+    "to": "0x20000432",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000420",
+    "from_func_ea": "0x20000420",
+    "to_func": "sub_20000420",
+    "to_func_ea": "0x20000420"
+  },
+  {
+    "from": "0x2000042A",
+    "to": "0x2000043A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000420",
+    "from_func_ea": "0x20000420",
+    "to_func": "sub_20000420",
+    "to_func_ea": "0x20000420"
+  },
+  {
+    "from": "0x2000042C",
+    "to": "0x200003A4",
+    "type": "Code_Near_Call",
+    "is_code": true,
+    "from_func": "sub_20000420",
+    "from_func_ea": "0x20000420",
+    "to_func": "sub_200003A4",
+    "to_func_ea": "0x200003A4"
+  },
+  {
+    "from": "0x20000436",
+    "to": "0x2000042A",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000420",
+    "from_func_ea": "0x20000420",
+    "to_func": "sub_20000420",
+    "to_func_ea": "0x20000420"
+  },
+  {
+    "from": "0x20000438",
+    "to": "0x2000043C",
+    "type": "Code_Near_Jump",
+    "is_code": true,
+    "from_func": "sub_20000420",
+    "from_func_ea": "0x20000420",
+    "to_func": "sub_20000420",
+    "to_func_ea": "0x20000420"
+  }
+]

@@ -1,0 +1,88 @@
+; ============================================================================
+; Function: sub_803E438
+; Address:  0x0803E438 - 0x0803E4DE (size=166 bytes, chunks=1)
+; Callers (1):
+;   <- 0x08040550 (sub_804054E) [Code_Near_Call]
+; Callees (2):
+;   -> 0x08045006 (sub_8045006) [Code_Near_Call]
+;   -> 0x0804502A (sub_804502A) [Code_Near_Call]
+; ============================================================================
+
+sub_803E438:
+  ; XREF IN: 0x08040550(Code_Near_Call)
+  0803E438  70B5              PUSH    {R4-R6,LR}
+  0803E43A  294D              LDR     R5, =unk_20001044  ; XREF OUT: 0x0803E4E0:off_803E4E0, 0x20001044:unk_20001044
+  0803E43C  687A              LDRB    R0, [R5,#(byte_2000104D - 0x20001044)]  ; XREF OUT: 0x2000104D:byte_2000104D
+  0803E43E  0009              LSRS    R0, R0, #4
+  0803E440  00F00100          AND.W   R0, R0, #1
+  0803E444  80F00100          EOR.W   R0, R0, #1
+  0803E448  06F0DDFD          BL      sub_8045006  ; XREF OUT: 0x08045006:sub_8045006
+  0803E44C  05F20900          ADDW    R0, R5, #9
+  0803E450  DFF8E049          LDR.W   R4, =byte_20001E64  ; XREF OUT: 0x0803EE34:off_803EE34, 0x20001E64:byte_20001E64
+  0803E454  817D              LDRB    R1, [R0,#(byte_20001063 - 0x2000104D)]  ; XREF OUT: 0x20001063:byte_20001063
+  0803E456  2170              STRB    R1, [R4]  ; XREF OUT: 0x20001E64:byte_20001E64
+  0803E458  C17D              LDRB    R1, [R0,#(byte_20001064 - 0x2000104D)]  ; XREF OUT: 0x20001064:byte_20001064
+  0803E45A  6170              STRB    R1, [R4,#(byte_20001E65 - 0x20001E64)]  ; XREF OUT: 0x20001E65:byte_20001E65
+  0803E45C  017E              LDRB    R1, [R0,#(byte_20001065 - 0x2000104D)]  ; XREF OUT: 0x20001065:byte_20001065
+  0803E45E  A170              STRB    R1, [R4,#(byte_20001E66 - 0x20001E64)]  ; XREF OUT: 0x20001E66:byte_20001E66
+  0803E460  417E              LDRB    R1, [R0,#(byte_20001066 - 0x2000104D)]  ; XREF OUT: 0x20001066:byte_20001066
+  0803E462  E170              STRB    R1, [R4,#(byte_20001E67 - 0x20001E64)]  ; XREF OUT: 0x20001E67:byte_20001E67
+  0803E464  817E              LDRB    R1, [R0,#(byte_20001067 - 0x2000104D)]  ; XREF OUT: 0x20001067:byte_20001067
+  0803E466  2171              STRB    R1, [R4,#(byte_20001E68 - 0x20001E64)]  ; XREF OUT: 0x20001E68:byte_20001E68
+  0803E468  C17E              LDRB    R1, [R0,#(byte_20001068 - 0x2000104D)]  ; XREF OUT: 0x20001068:byte_20001068
+  0803E46A  6171              STRB    R1, [R4,#(byte_20001E69 - 0x20001E64)]  ; XREF OUT: 0x20001E69:byte_20001E69
+  0803E46C  017F              LDRB    R1, [R0,#(byte_20001069 - 0x2000104D)]  ; XREF OUT: 0x20001069:byte_20001069
+  0803E46E  A171              STRB    R1, [R4,#(byte_20001E6A - 0x20001E64)]  ; XREF OUT: 0x20001E6A:byte_20001E6A
+  0803E470  417F              LDRB    R1, [R0,#(byte_2000106A - 0x2000104D)]  ; XREF OUT: 0x2000106A:byte_2000106A
+  0803E472  E171              STRB    R1, [R4,#(byte_20001E6B - 0x20001E64)]  ; XREF OUT: 0x20001E6B:byte_20001E6B
+  0803E474  4078              LDRB    R0, [R0,#(byte_2000104E - 0x2000104D)]  ; XREF OUT: 0x2000104E:byte_2000104E
+  0803E476  0128              CMP     R0, #1
+  0803E478  18BF              IT NE
+  0803E47A  0228              CMPNE   R0, #2
+  0803E47C  0AD1              BNE     loc_803E494  ; XREF OUT: 0x0803E494:loc_803E494
+  0803E47E  95F89900          LDRB.W  R0, [R5,#(byte_200010DD - 0x20001044)]  ; XREF OUT: 0x200010DD:byte_200010DD
+  0803E482  2072              STRB    R0, [R4,#(byte_20001E6C - 0x20001E64)]  ; XREF OUT: 0x20001E6C:byte_20001E6C
+  0803E484  05F29900          ADDW    R0, R5, #0x99
+  0803E488  4178              LDRB    R1, [R0,#(byte_200010DE - 0x200010DD)]  ; XREF OUT: 0x200010DE:byte_200010DE
+  0803E48A  6172              STRB    R1, [R4,#(byte_20001E6D - 0x20001E64)]  ; XREF OUT: 0x20001E6D:byte_20001E6D
+  0803E48C  8178              LDRB    R1, [R0,#(byte_200010DF - 0x200010DD)]  ; XREF OUT: 0x200010DF:byte_200010DF
+  0803E48E  A172              STRB    R1, [R4,#(byte_20001E6E - 0x20001E64)]  ; XREF OUT: 0x20001E6E:byte_20001E6E
+  0803E490  C078              LDRB    R0, [R0,#(byte_200010E0 - 0x200010DD)]  ; XREF OUT: 0x200010E0:byte_200010E0
+  0803E492  E072              STRB    R0, [R4,#(byte_20001E6F - 0x20001E64)]  ; XREF OUT: 0x20001E6F:byte_20001E6F
+loc_803E494:
+  ; XREF IN: 0x0803E47C(Code_Near_Jump)
+  0803E494  95F84B02          LDRB.W  R0, [R5,#(byte_2000128F - 0x20001044)]  ; XREF OUT: 0x2000128F:byte_2000128F
+  0803E498  2073              STRB    R0, [R4,#(byte_20001E70 - 0x20001E64)]  ; XREF OUT: 0x20001E70:byte_20001E70
+  0803E49A  05F24B20          ADDW    R0, R5, #0x24B
+  0803E49E  4178              LDRB    R1, [R0,#(byte_20001290 - 0x2000128F)]  ; XREF OUT: 0x20001290:byte_20001290
+  0803E4A0  6173              STRB    R1, [R4,#(byte_20001E71 - 0x20001E64)]  ; XREF OUT: 0x20001E71:byte_20001E71
+  0803E4A2  8178              LDRB    R1, [R0,#(byte_20001291 - 0x2000128F)]  ; XREF OUT: 0x20001291:byte_20001291
+  0803E4A4  A173              STRB    R1, [R4,#(byte_20001E72 - 0x20001E64)]  ; XREF OUT: 0x20001E72:byte_20001E72
+  0803E4A6  C078              LDRB    R0, [R0,#(byte_20001292 - 0x2000128F)]  ; XREF OUT: 0x20001292:byte_20001292
+  0803E4A8  E073              STRB    R0, [R4,#(byte_20001E73 - 0x20001E64)]  ; XREF OUT: 0x20001E73:byte_20001E73
+  0803E4AA  95F88403          LDRB.W  R0, [R5,#(byte_200013C8 - 0x20001044)]  ; XREF OUT: 0x200013C8:byte_200013C8
+  0803E4AE  2074              STRB    R0, [R4,#(byte_20001E74 - 0x20001E64)]  ; XREF OUT: 0x20001E74:byte_20001E74
+  0803E4B0  05F28430          ADDW    R0, R5, #0x384
+  0803E4B4  4178              LDRB    R1, [R0,#(byte_200013C9 - 0x200013C8)]  ; XREF OUT: 0x200013C9:byte_200013C9
+  0803E4B6  6174              STRB    R1, [R4,#(byte_20001E75 - 0x20001E64)]  ; XREF OUT: 0x20001E75:byte_20001E75
+  0803E4B8  8178              LDRB    R1, [R0,#(byte_200013CA - 0x200013C8)]  ; XREF OUT: 0x200013CA:byte_200013CA
+  0803E4BA  A174              STRB    R1, [R4,#(byte_20001E76 - 0x20001E64)]  ; XREF OUT: 0x20001E76:byte_20001E76
+  0803E4BC  C078              LDRB    R0, [R0,#(byte_200013CB - 0x200013C8)]  ; XREF OUT: 0x200013CB:byte_200013CB
+  0803E4BE  E074              STRB    R0, [R4,#(byte_20001E77 - 0x20001E64)]  ; XREF OUT: 0x20001E77:byte_20001E77
+  0803E4C0  0025              MOVS    R5, #0
+  0803E4C2  DFF8706E          LDR.W   R6, =unk_20001E78  ; XREF OUT: 0x0803F334:off_803F334, 0x20001E78:unk_20001E78
+loc_803E4C6:
+  ; XREF IN: 0x0803E4DA(Code_Near_Jump)
+  0803E4C6  2078              LDRB    R0, [R4]
+  0803E4C8  18B9              CBNZ    R0, loc_803E4D2  ; XREF OUT: 0x0803E4D2:loc_803E4D2
+  0803E4CA  3070              STRB    R0, [R6]
+  0803E4CC  E8B2              UXTB    R0, R5
+  0803E4CE  06F0ACFD          BL      sub_804502A  ; XREF OUT: 0x0804502A:sub_804502A
+loc_803E4D2:
+  ; XREF IN: 0x0803E4C8(Code_Near_Jump)
+  0803E4D2  6D1C              ADDS    R5, R5, #1
+  0803E4D4  761C              ADDS    R6, R6, #1
+  0803E4D6  641C              ADDS    R4, R4, #1
+  0803E4D8  142D              CMP     R5, #0x14
+  0803E4DA  F4DB              BLT     loc_803E4C6  ; XREF OUT: 0x0803E4C6:loc_803E4C6
+  0803E4DC  70BD              POP     {R4-R6,PC}

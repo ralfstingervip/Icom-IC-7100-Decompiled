@@ -1,0 +1,62 @@
+; ============================================================================
+; Function: sub_FFF3755C
+; Address:  0xFFF3755C - 0xFFF37566 (size=10 bytes, chunks=1)
+; Callers (98):
+;   <- 0xFFF373D6 (sub_FFF373A9) [Code_Near_Call]
+;   <- 0xFFF37C73 (sub_FFF37C69) [Code_Near_Call]
+;   <- 0xFFF37DDE (sub_FFF37DCC) [Code_Near_Call]
+;   <- 0xFFF37E0E (sub_FFF37DEB) [Code_Near_Call]
+;   <- 0xFFF37E3E (sub_FFF37E22) [Code_Near_Call]
+;   <- 0xFFF37EA2 (sub_FFF37E8A) [Code_Near_Call]
+;   <- 0xFFF37F92 (sub_FFF37F68) [Code_Near_Call]
+;   <- 0xFFF37FC4 (sub_FFF37F9A) [Code_Near_Call]
+;   <- 0xFFF38011 (sub_FFF37FF9) [Code_Near_Call]
+;   <- 0xFFF3803A (sub_FFF38022) [Code_Near_Call]
+;   <- 0xFFF3810D (sub_FFF38107) [Code_Near_Call]
+;   <- 0xFFF38219 (sub_FFF381F7) [Code_Near_Call]
+;   <- 0xFFF38302 (sub_FFF382E0) [Code_Near_Call]
+;   <- 0xFFF38331 (sub_FFF38327) [Code_Near_Call]
+;   <- 0xFFF38350 (sub_FFF38346) [Code_Near_Call]
+;   <- 0xFFF3836F (sub_FFF38365) [Code_Near_Call]
+;   <- 0xFFF383B2 (sub_FFF383A8) [Code_Near_Call]
+;   <- 0xFFF38414 (sub_FFF3840A) [Code_Near_Call]
+;   <- 0xFFF3843E (sub_FFF38434) [Code_Near_Call]
+;   <- 0xFFF38465 (sub_FFF38450) [Code_Near_Call]
+;   <- 0xFFF38473 (sub_FFF38450) [Code_Near_Call]
+;   <- 0xFFF384BD (sub_FFF384B3) [Code_Near_Call]
+;   <- 0xFFF384D9 (sub_FFF384CF) [Code_Near_Call]
+;   <- 0xFFF38511 (sub_FFF38507) [Code_Near_Call]
+;   <- 0xFFF38540 (sub_FFF38522) [Code_Near_Call]
+;   <- 0xFFF3856C (sub_FFF3854E) [Code_Near_Call]
+;   <- 0xFFF38591 (sub_FFF38574) [Code_Near_Call]
+;   <- 0xFFF385B9 (sub_FFF3859C) [Code_Near_Call]
+;   <- 0xFFF385D7 (sub_FFF385CD) [Code_Near_Call]
+;   <- 0xFFF38639 (sub_FFF38620) [Code_Near_Call]
+;   <- 0xFFF38646 (sub_FFF38620) [Code_Near_Call]
+;   <- 0xFFF38689 (sub_FFF3867F) [Code_Near_Call]
+;   <- 0xFFF386A8 (sub_FFF3869E) [Code_Near_Call]
+;   <- 0xFFF386E2 (sub_FFF386C8) [Code_Near_Call]
+;   <- 0xFFF386FB (sub_FFF386F1) [Code_Near_Call]
+;   <- 0xFFF3871A (sub_FFF38710) [Code_Near_Call]
+;   <- 0xFFF38749 (sub_FFF3873F) [Code_Near_Call]
+;   <- 0xFFF38781 (sub_FFF38777) [Code_Near_Call]
+;   <- 0xFFF387B9 (sub_FFF387AF) [Code_Near_Call]
+;   <- 0xFFF387E1 (sub_FFF387D7) [Code_Near_Call]
+;   <- 0xFFF38809 (sub_FFF387FF) [Code_Near_Call]
+;   <- 0xFFF38830 (sub_FFF38826) [Code_Near_Call]
+;   <- 0xFFF38866 (sub_FFF38850) [Code_Near_Call]
+;   <- 0xFFF38891 (sub_FFF38880) [Code_Near_Call]
+;   <- 0xFFF3889F (sub_FFF38880) [Code_Near_Call]
+;   <- 0xFFF388BE (sub_FFF388B4) [Code_Near_Call]
+;   <- 0xFFF388FE (sub_FFF388ED) [Code_Near_Call]
+;   <- 0xFFF3890C (sub_FFF388ED) [Code_Near_Call]
+;   <- 0xFFF38933 (sub_FFF3891B) [Code_Near_Call]
+;   <- 0xFFF38957 (sub_FFF3893F) [Code_Near_Call]
+;   ... (48 more callers)
+; ============================================================================
+
+sub_FFF3755C:
+  ; XREF IN: 0xFFF373D6(Code_Near_Call), 0xFFF37C73(Code_Near_Call), 0xFFF37DDE(Code_Near_Call), 0xFFF37E0E(Code_Near_Call), 0xFFF37E3E(Code_Near_Call), 0xFFF37EA2(Code_Near_Call), 0xFFF37F92(Code_Near_Call), 0xFFF37FC4(Code_Near_Call), ... (+90)
+  FFF3755C  FB52AC070000      mov.l   #byte_7AC, r5  ; XREF OUT: 0x000007AC:byte_7AC
+  FFF37562  E75124            mov.l   r1, 90h[r5]
+  FFF37565  02                rts

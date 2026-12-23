@@ -1,0 +1,609 @@
+{
+  "source_file": "Firm\\7100_fu_release_e5.exe",
+  "source_size": 3205120,
+  "source_sha256": "afd492855d6909f1186803b5bdbb742408ade6308223ec60e6a4bd2f6ee924d1",
+  "decryption_key_va": "0x006C2140",
+  "decryption_key_ascii": "printf.sprintf.fopen.fclose",
+  "blobs": [
+    {
+      "id": "01_main_loader",
+      "name": "main_loader",
+      "role": "MAIN CPU RAM Flash Loader",
+      "target_id": "ICOM3393M",
+      "mcu": "Renesas RX610 (R5F56106WNBG)",
+      "arch": "Renesas RXv1 (Big-Endian data)",
+      "ida_proc": "rx",
+      "header_va": 4863824,
+      "load_base": 636,
+      "expected_size": 880,
+      "version": "RAM-loader",
+      "csum_mode": "raw",
+      "expected_csum16": 19875,
+      "file": "extracted\\01_main_loader.bin",
+      "header_start_addr": "0x0000027C",
+      "header_end_addr": "0x000005EB",
+      "load_base_hex": "0x0000027C",
+      "size": 880,
+      "csum16_verified": "0x4DA3",
+      "sha256": "c59339910c9563c24cdf02ca7d89f01222b388eebd8bd7ed1f224c5f9644591e"
+    },
+    {
+      "id": "02_controller_loader",
+      "name": "controller_loader",
+      "role": "CONTROLLER CPU RAM Flash Loader",
+      "target_id": "ICOM3393F",
+      "mcu": "STMicroelectronics STM32F101VF",
+      "arch": "ARM Cortex-M3 (Thumb-2, Little-Endian)",
+      "ida_proc": "ARM",
+      "header_va": 4864712,
+      "load_base": 536870920,
+      "expected_size": 1080,
+      "version": "RAM-loader",
+      "csum_mode": "raw",
+      "expected_csum16": 49142,
+      "file": "extracted\\02_controller_loader.bin",
+      "header_start_addr": "0x20000008",
+      "header_end_addr": "0x2000043F",
+      "load_base_hex": "0x20000008",
+      "size": 1080,
+      "csum16_verified": "0xBFF6",
+      "sha256": "5a19ea35f0cb3f4e62b5bb048ba2f80914aa741e9cda9e3d86a103ab1654d15b"
+    },
+    {
+      "id": "03_sub_loader",
+      "name": "sub_loader",
+      "role": "SUB CPU RAM Flash Loader",
+      "target_id": "ICOM3393S",
+      "mcu": "Renesas H8S/20102 (R4F20102NFA)",
+      "arch": "Renesas H8S/2000 Advanced Mode (Big-Endian)",
+      "ida_proc": "h8s300a",
+      "header_va": 4865800,
+      "load_base": 16769276,
+      "expected_size": 1198,
+      "version": "RAM-loader",
+      "csum_mode": "raw",
+      "expected_csum16": 42427,
+      "file": "extracted\\03_sub_loader.bin",
+      "header_start_addr": "0x00FFE0FC",
+      "header_end_addr": "0x00FFE5A9",
+      "load_base_hex": "0x00FFE0FC",
+      "size": 1198,
+      "csum16_verified": "0xA5BB",
+      "sha256": "4418e6a15ce95a13ee1d599d05d6440a08677ea7d3f1821660b825244fd1b498"
+    },
+    {
+      "id": "04_main_fw",
+      "name": "main_cpu",
+      "role": "MAIN CPU Firmware (App + Bootloader)",
+      "target_id": "ICOM3393M",
+      "mcu": "Renesas RX610 (R5F56106WNBG)",
+      "arch": "Renesas RXv1 (Big-Endian data)",
+      "ida_proc": "rx",
+      "header_va": 4867008,
+      "load_base": 4293918720,
+      "expected_size": 1048576,
+      "version": "1.11-E00",
+      "csum_mode": "raw",
+      "expected_csum16": 30229,
+      "file": "extracted\\04_main_fw.bin",
+      "header_start_addr": "0x00F00000",
+      "header_end_addr": "0x00FFFFFF",
+      "load_base_hex": "0xFFF00000",
+      "size": 1048576,
+      "csum16_verified": "0x7615",
+      "sha256": "8cabb382fab9006bbeec00c7c8e2f385829e09ec3bad486f9776ae366f302b02"
+    },
+    {
+      "id": "05_controller_fw",
+      "name": "controller_cpu",
+      "role": "CONTROLLER / FRONT CPU Firmware (Bootloader + App)",
+      "target_id": "ICOM3393F",
+      "mcu": "STMicroelectronics STM32F101VF",
+      "arch": "ARM Cortex-M3 (Thumb-2, Little-Endian)",
+      "ida_proc": "ARM",
+      "header_va": 5915592,
+      "load_base": 134217728,
+      "expected_size": 784416,
+      "version": "1.10-000",
+      "csum_mode": "range_ff",
+      "csum_start": 0,
+      "csum_end": 784383,
+      "expected_csum16": 59687,
+      "file": "extracted\\05_controller_fw.bin",
+      "header_start_addr": "0x08000000",
+      "header_end_addr": "0x080BF81F",
+      "load_base_hex": "0x08000000",
+      "size": 784416,
+      "csum16_verified": "0xE927",
+      "sha256": "d0db495ca92e8452ae2bbb42fa1f69c59cd9ea7308b9ccea01091a8cefea9153"
+    },
+    {
+      "id": "06_sub_fw",
+      "name": "sub_cpu",
+      "role": "SUB CPU Firmware (Bootloader + App)",
+      "target_id": "ICOM3393S",
+      "mcu": "Renesas H8S/20102 (R4F20102NFA)",
+      "arch": "Renesas H8S/2000 Advanced Mode (Big-Endian)",
+      "ida_proc": "h8s300a",
+      "header_va": 6700016,
+      "load_base": 0,
+      "expected_size": 98304,
+      "version": "1.00-E00",
+      "csum_mode": "raw",
+      "expected_csum16": 20179,
+      "file": "extracted\\06_sub_fw.bin",
+      "header_start_addr": "0x00000000",
+      "header_end_addr": "0x00017FFF",
+      "load_base_hex": "0x00000000",
+      "size": 98304,
+      "csum16_verified": "0x4ED3",
+      "sha256": "78e611494fbd9a27336c31de7a2ed75b30a802732b9ea783b1a4db4f3a2b4cd9"
+    },
+    {
+      "id": "07_dv_dsp_fw",
+      "name": "dv_dsp",
+      "role": "DV DSP Firmware (TI C55x Boot Tables: Stage-1 + App)",
+      "target_id": "ICOM3393D",
+      "mcu": "Texas Instruments TMS320VC5505 / C5515",
+      "arch": "TI TMS320C55x (16-bit DSP)",
+      "ida_proc": "TMS32055",
+      "header_va": 6798328,
+      "load_base": 0,
+      "expected_size": 157230,
+      "version": "1.00-0000",
+      "csum_mode": "range_ff",
+      "csum_start": 65536,
+      "csum_end": 262143,
+      "expected_csum16": 31154,
+      "file": "extracted\\07_dv_dsp_fw.bin",
+      "header_start_addr": "0x00000000",
+      "header_end_addr": "0x0002662D",
+      "load_base_hex": "0x00000000",
+      "size": 157230,
+      "csum16_verified": "0x79B2",
+      "sha256": "20634110f8c2f9b3d015cc9ef306a0f368c92bcd45052d1f83eb923b5ce28432",
+      "c55x_boot_tables": {
+        "boot0": {
+          "prefix": "boot0",
+          "table_offset": "0x000000",
+          "table_end": "0x0014D8",
+          "magic": "0x09AA",
+          "entry_addr": 62122,
+          "entry_addr_hex": "0x00F2AA",
+          "reg_writes": [
+            {
+              "reg_addr": "0x1C00",
+              "reg_val": "0x173F"
+            },
+            {
+              "reg_addr": "0x1C1F",
+              "reg_val": "0x0000"
+            },
+            {
+              "reg_addr": "0x1C22",
+              "reg_val": "0x4000"
+            },
+            {
+              "reg_addr": "0x1C20",
+              "reg_val": "0x2300"
+            },
+            {
+              "reg_addr": "0x1C21",
+              "reg_val": "0x0001"
+            },
+            {
+              "reg_addr": "0x1C23",
+              "reg_val": "0x0000"
+            },
+            {
+              "reg_addr": "0x1C22",
+              "reg_val": "0x0000"
+            },
+            {
+              "reg_addr": "0xFFFF",
+              "reg_val": "0xC000"
+            },
+            {
+              "reg_addr": "0x1C1F",
+              "reg_val": "0x0001"
+            }
+          ],
+          "sections": [
+            {
+              "index": 0,
+              "file": "extracted\\dv_dsp_sections\\boot0_sec00_0x007000.bin",
+              "file_offset": "0x00002C",
+              "payload_offset": "0x000032",
+              "dest_addr": 28672,
+              "dest_addr_hex": "0x007000",
+              "word_count": 2281,
+              "byte_len": 4562,
+              "pad_bytes": 2,
+              "sha256": "4e4a177ee7fa774043697cf0935753e916116d3ffb76e914fb6701ada13e7317"
+            },
+            {
+              "index": 1,
+              "file": "extracted\\dv_dsp_sections\\boot0_sec01_0x0078EA.bin",
+              "file_offset": "0x001206",
+              "payload_offset": "0x00120C",
+              "dest_addr": 30954,
+              "dest_addr_hex": "0x0078EA",
+              "word_count": 156,
+              "byte_len": 312,
+              "pad_bytes": 4,
+              "sha256": "95bc1c8b668f1389c2d351c0ad11c3878b0621d2d1704c8f04b2d3cccebebd56"
+            },
+            {
+              "index": 2,
+              "file": "extracted\\dv_dsp_sections\\boot0_sec02_0x007986.bin",
+              "file_offset": "0x001348",
+              "payload_offset": "0x00134E",
+              "dest_addr": 31110,
+              "dest_addr_hex": "0x007986",
+              "word_count": 37,
+              "byte_len": 74,
+              "pad_bytes": 2,
+              "sha256": "86c329bbe1ada00199c69b15619a4ecefbe639939b8a299596ea4381e99d22e7"
+            },
+            {
+              "index": 3,
+              "file": "extracted\\dv_dsp_sections\\boot0_sec03_0x0079AC.bin",
+              "file_offset": "0x00139A",
+              "payload_offset": "0x0013A0",
+              "dest_addr": 31148,
+              "dest_addr_hex": "0x0079AC",
+              "word_count": 21,
+              "byte_len": 42,
+              "pad_bytes": 2,
+              "sha256": "7553982e33d3b273576cd6ec9413e1b047acb34668014793f87da99bc2c5912a"
+            },
+            {
+              "index": 4,
+              "file": "extracted\\dv_dsp_sections\\boot0_sec04_0x007F80.bin",
+              "file_offset": "0x0013CC",
+              "payload_offset": "0x0013D2",
+              "dest_addr": 32640,
+              "dest_addr_hex": "0x007F80",
+              "word_count": 128,
+              "byte_len": 256,
+              "pad_bytes": 4,
+              "sha256": "8869ca011e1dd01692afebda85b1843562f381c49d0aa809d5d1997d7b3e2b50"
+            }
+          ]
+        },
+        "app": {
+          "prefix": "app",
+          "table_offset": "0x010000",
+          "table_end": "0x02662E",
+          "magic": "0x09AA",
+          "entry_addr": 104988,
+          "entry_addr_hex": "0x019A1C",
+          "reg_writes": [],
+          "sections": [
+            {
+              "index": 0,
+              "file": "extracted\\dv_dsp_sections\\app_sec00_0x000060.bin",
+              "file_offset": "0x010008",
+              "payload_offset": "0x01000E",
+              "dest_addr": 96,
+              "dest_addr_hex": "0x000060",
+              "word_count": 20,
+              "byte_len": 40,
+              "pad_bytes": 4,
+              "sha256": "2f9a42170b80bf79bd14e1a26688ffdb8fdfe578dc47bd086a25391c905d1b80"
+            },
+            {
+              "index": 1,
+              "file": "extracted\\dv_dsp_sections\\app_sec01_0x000080.bin",
+              "file_offset": "0x01003A",
+              "payload_offset": "0x010040",
+              "dest_addr": 128,
+              "dest_addr_hex": "0x000080",
+              "word_count": 128,
+              "byte_len": 256,
+              "pad_bytes": 4,
+              "sha256": "f98b25d06de1798a28df6bffe3439864d55e771c45e001ae22e0c071afc73ff0"
+            },
+            {
+              "index": 2,
+              "file": "extracted\\dv_dsp_sections\\app_sec02_0x004A4A.bin",
+              "file_offset": "0x010144",
+              "payload_offset": "0x01014A",
+              "dest_addr": 19018,
+              "dest_addr_hex": "0x004A4A",
+              "word_count": 2272,
+              "byte_len": 4544,
+              "pad_bytes": 4,
+              "sha256": "bca0faed9f544563a61d8191df6d9890e7e9913b7887dd6cdb2f18cc70231273"
+            },
+            {
+              "index": 3,
+              "file": "extracted\\dv_dsp_sections\\app_sec03_0x00532A.bin",
+              "file_offset": "0x01130E",
+              "payload_offset": "0x011314",
+              "dest_addr": 21290,
+              "dest_addr_hex": "0x00532A",
+              "word_count": 124,
+              "byte_len": 248,
+              "pad_bytes": 4,
+              "sha256": "32fbdc8be889781facc44478c7e3d644eddcc14beeff78419b2a11345647beff"
+            },
+            {
+              "index": 4,
+              "file": "extracted\\dv_dsp_sections\\app_sec04_0x0053A6.bin",
+              "file_offset": "0x011410",
+              "payload_offset": "0x011416",
+              "dest_addr": 21414,
+              "dest_addr_hex": "0x0053A6",
+              "word_count": 84,
+              "byte_len": 168,
+              "pad_bytes": 4,
+              "sha256": "f337c9ca179fcd51faf0109a2ac5da0a7ab251a7ee1a002bf478e82048fbd358"
+            },
+            {
+              "index": 5,
+              "file": "extracted\\dv_dsp_sections\\app_sec05_0x008000.bin",
+              "file_offset": "0x0114C2",
+              "payload_offset": "0x0114C8",
+              "dest_addr": 32768,
+              "dest_addr_hex": "0x008000",
+              "word_count": 14096,
+              "byte_len": 28192,
+              "pad_bytes": 4,
+              "sha256": "8875a4968b33c0c77578ef1d138a2282490d470091b05a099575f991143bf8a1"
+            },
+            {
+              "index": 6,
+              "file": "extracted\\dv_dsp_sections\\app_sec06_0x00B710.bin",
+              "file_offset": "0x0182EC",
+              "payload_offset": "0x0182F2",
+              "dest_addr": 46864,
+              "dest_addr_hex": "0x00B710",
+              "word_count": 5287,
+              "byte_len": 10574,
+              "pad_bytes": 6,
+              "sha256": "f6d32570ae83de77c637575c245dfe1d7dff298e1fd17ad0b80e15621df91f81"
+            },
+            {
+              "index": 7,
+              "file": "extracted\\dv_dsp_sections\\app_sec07_0x00CBB8.bin",
+              "file_offset": "0x01AC46",
+              "payload_offset": "0x01AC4C",
+              "dest_addr": 52152,
+              "dest_addr_hex": "0x00CBB8",
+              "word_count": 391,
+              "byte_len": 782,
+              "pad_bytes": 6,
+              "sha256": "63c66a4b72ee4d70241f344f93a3a983f608c72e1fe5b72ba08be651bc8d8ff4"
+            },
+            {
+              "index": 8,
+              "file": "extracted\\dv_dsp_sections\\app_sec08_0x00CD40.bin",
+              "file_offset": "0x01AF60",
+              "payload_offset": "0x01AF66",
+              "dest_addr": 52544,
+              "dest_addr_hex": "0x00CD40",
+              "word_count": 65,
+              "byte_len": 130,
+              "pad_bytes": 2,
+              "sha256": "fe8116f25d714736912b6eb17bd9e97d93d49e6397b28ccb061b7a0b16a60cc6"
+            },
+            {
+              "index": 9,
+              "file": "extracted\\dv_dsp_sections\\app_sec09_0x010000.bin",
+              "file_offset": "0x01AFEA",
+              "payload_offset": "0x01AFF0",
+              "dest_addr": 65536,
+              "dest_addr_hex": "0x010000",
+              "word_count": 23323,
+              "byte_len": 46646,
+              "pad_bytes": 6,
+              "sha256": "ebefb2a471cf75990133a851d55352b15c6ff106d9fdebb95345a031e3ccb933"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08_if_dsp_fw",
+      "name": "if_dsp",
+      "role": "IF DSP Firmware (TI AIS Boot Image -> L2 RAM)",
+      "target_id": "ICOM3393I",
+      "mcu": "Texas Instruments TMS320C6745",
+      "arch": "TI TMS320C674x (32-bit Floating-Point DSP, Little-Endian)",
+      "ida_proc": "TMS320C6",
+      "header_va": 6955568,
+      "load_base": 293601280,
+      "expected_size": 130824,
+      "version": "1030",
+      "csum_mode": "range_ff",
+      "csum_start": 0,
+      "csum_end": 131071,
+      "expected_csum16": 47988,
+      "file": "extracted\\08_if_dsp_fw.bin",
+      "header_start_addr": "0x00000000",
+      "header_end_addr": "0x0001FF07",
+      "load_base_hex": "0x11800000",
+      "size": 130824,
+      "csum16_verified": "0xBB74",
+      "sha256": "3e050d22162a74f53139104066dfca3ebd2d1986076cff67cb8c68b6646ad45f",
+      "ti_ais": {
+        "magic": "APIT (0x41504954)",
+        "ais_end_offset": "0x01ECC8",
+        "entry_addr": 293690624,
+        "entry_addr_hex": "0x11815D00",
+        "trailer_ascii": "30601030",
+        "commands": [
+          {
+            "op": "SEQ_READ_ENABLE",
+            "offset": "0x000004"
+          },
+          {
+            "op": "FUNCTION_EXECUTE",
+            "offset": "0x000008",
+            "func_idx": 5,
+            "args": [
+              "0x1D000204",
+              "0x01060192",
+              "0x00000005"
+            ]
+          },
+          {
+            "op": "SECTION_LOAD",
+            "index": 0,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec00_0x11800000.bin",
+            "payload_offset": "0x000028",
+            "dest_addr": 293601280,
+            "dest_addr_hex": "0x11800000",
+            "byte_len": 90112,
+            "end_addr_hex": "0x11816000",
+            "sha256": "071a5a52229dc6202d3863b0aef5d630b5385b64644d7fdce8796ebb8f0b1d79"
+          },
+          {
+            "op": "SECTION_LOAD",
+            "index": 1,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec01_0x1181CCB0.bin",
+            "payload_offset": "0x016034",
+            "dest_addr": 293719216,
+            "dest_addr_hex": "0x1181CCB0",
+            "byte_len": 25248,
+            "end_addr_hex": "0x11822F50",
+            "sha256": "8bab4278a8b70c2668970c244176b19f1a97d1672074cf49dbc5f5e4b88760fe"
+          },
+          {
+            "op": "SECTION_LOAD",
+            "index": 2,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec02_0x1182AF50.bin",
+            "payload_offset": "0x01C2E0",
+            "dest_addr": 293777232,
+            "dest_addr_hex": "0x1182AF50",
+            "byte_len": 9652,
+            "end_addr_hex": "0x1182D504",
+            "sha256": "99c03bbc493d24624f26c385be0b57a685c3fe4cfb68c8f4681b14a11a136398"
+          },
+          {
+            "op": "SECTION_LOAD",
+            "index": 3,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec03_0x1182DAC0.bin",
+            "payload_offset": "0x01E8A0",
+            "dest_addr": 293788352,
+            "dest_addr_hex": "0x1182DAC0",
+            "byte_len": 152,
+            "end_addr_hex": "0x1182DB58",
+            "sha256": "0a288762bae6edaab1c140febd95176646ed0b5d32aff5518b9dbafa64849410"
+          },
+          {
+            "op": "SECTION_LOAD",
+            "index": 4,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec04_0x1182DB58.bin",
+            "payload_offset": "0x01E944",
+            "dest_addr": 293788504,
+            "dest_addr_hex": "0x1182DB58",
+            "byte_len": 40,
+            "end_addr_hex": "0x1182DB80",
+            "sha256": "c909ccd1c4aa7ae3dd0147a08979b382d56d39024b58da48905641a1ad750e1b"
+          },
+          {
+            "op": "SECTION_LOAD",
+            "index": 5,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec05_0x1182DC00.bin",
+            "payload_offset": "0x01E978",
+            "dest_addr": 293788672,
+            "dest_addr_hex": "0x1182DC00",
+            "byte_len": 416,
+            "end_addr_hex": "0x1182DDA0",
+            "sha256": "f028742f898a63dd7706a52e411886937233f5b39775fb47e8ca721c9806c6bc"
+          },
+          {
+            "op": "SECTION_LOAD",
+            "index": 6,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec06_0x1182DDA0.bin",
+            "payload_offset": "0x01EB24",
+            "dest_addr": 293789088,
+            "dest_addr_hex": "0x1182DDA0",
+            "byte_len": 412,
+            "end_addr_hex": "0x1182DF3C",
+            "sha256": "8fb9de808ecdd61ed334b96c1975a3e4e1efbf68c89b2fa3330d8f9b1e77e41c"
+          },
+          {
+            "op": "JUMP_AND_CLOSE",
+            "entry_addr": 293690624,
+            "entry_addr_hex": "0x11815D00"
+          }
+        ],
+        "sections": [
+          {
+            "index": 0,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec00_0x11800000.bin",
+            "payload_offset": "0x000028",
+            "dest_addr": 293601280,
+            "dest_addr_hex": "0x11800000",
+            "byte_len": 90112,
+            "end_addr_hex": "0x11816000",
+            "sha256": "071a5a52229dc6202d3863b0aef5d630b5385b64644d7fdce8796ebb8f0b1d79"
+          },
+          {
+            "index": 1,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec01_0x1181CCB0.bin",
+            "payload_offset": "0x016034",
+            "dest_addr": 293719216,
+            "dest_addr_hex": "0x1181CCB0",
+            "byte_len": 25248,
+            "end_addr_hex": "0x11822F50",
+            "sha256": "8bab4278a8b70c2668970c244176b19f1a97d1672074cf49dbc5f5e4b88760fe"
+          },
+          {
+            "index": 2,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec02_0x1182AF50.bin",
+            "payload_offset": "0x01C2E0",
+            "dest_addr": 293777232,
+            "dest_addr_hex": "0x1182AF50",
+            "byte_len": 9652,
+            "end_addr_hex": "0x1182D504",
+            "sha256": "99c03bbc493d24624f26c385be0b57a685c3fe4cfb68c8f4681b14a11a136398"
+          },
+          {
+            "index": 3,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec03_0x1182DAC0.bin",
+            "payload_offset": "0x01E8A0",
+            "dest_addr": 293788352,
+            "dest_addr_hex": "0x1182DAC0",
+            "byte_len": 152,
+            "end_addr_hex": "0x1182DB58",
+            "sha256": "0a288762bae6edaab1c140febd95176646ed0b5d32aff5518b9dbafa64849410"
+          },
+          {
+            "index": 4,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec04_0x1182DB58.bin",
+            "payload_offset": "0x01E944",
+            "dest_addr": 293788504,
+            "dest_addr_hex": "0x1182DB58",
+            "byte_len": 40,
+            "end_addr_hex": "0x1182DB80",
+            "sha256": "c909ccd1c4aa7ae3dd0147a08979b382d56d39024b58da48905641a1ad750e1b"
+          },
+          {
+            "index": 5,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec05_0x1182DC00.bin",
+            "payload_offset": "0x01E978",
+            "dest_addr": 293788672,
+            "dest_addr_hex": "0x1182DC00",
+            "byte_len": 416,
+            "end_addr_hex": "0x1182DDA0",
+            "sha256": "f028742f898a63dd7706a52e411886937233f5b39775fb47e8ca721c9806c6bc"
+          },
+          {
+            "index": 6,
+            "file": "extracted\\if_dsp_sections\\if_dsp_sec06_0x1182DDA0.bin",
+            "payload_offset": "0x01EB24",
+            "dest_addr": 293789088,
+            "dest_addr_hex": "0x1182DDA0",
+            "byte_len": 412,
+            "end_addr_hex": "0x1182DF3C",
+            "sha256": "8fb9de808ecdd61ed334b96c1975a3e4e1efbf68c89b2fa3330d8f9b1e77e41c"
+          }
+        ]
+      }
+    }
+  ]
+}

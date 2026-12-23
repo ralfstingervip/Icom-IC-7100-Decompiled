@@ -9,6 +9,7 @@ Original firmware binaries, updater executables, and IDA database (`.i64`) files
 | Path | Contents |
 |---|---|
 | `ARCHITECTURE.md` | Hardware overview, memory maps, bus quirks, and tooling conventions |
+| `HIDDEN_MODES.md` | Firmware-verified hidden screens, power-on key combos, factory tests, adjustment mode, CI-V `1A D0..E5`, bootloaders, and 37-input key matrix |
 | `PROGRESS.md` | Phase 1–3 analysis metrics and verification log |
 | `Rev Eng/` | Subsystem documentation, named C pseudocode, raw C pseudocode, C99 headers, named callgraphs, IF DSP loop fixes, and deep-dive guides |
 | `decompiled/` | Per-target IDA/Hex-Rays metadata (`*.json`, `*.dot`, `functions.md`), per-function disassembly (`functions/*.asm`), and ARM Hex-Rays pseudocode (`controller_*/pseudocode/*.c`) |
@@ -32,6 +33,7 @@ Original firmware binaries, updater executables, and IDA database (`.i64`) files
 ## Included Contents
 
 ### Documentation & Guides (`Rev Eng/`)
+- [`HIDDEN_MODES.md`](HIDDEN_MODES.md) — Comprehensive firmware-verified guide to all 30 IC-7100 hidden modes, power-on key combinations, Controller Factory Test (56 steps), Factory Adjustment diagnostic screens & overrides, undocumented CI-V `1A D0..E5` commands, bootloaders/bricking boundaries, and complete 37-input key matrix
 - `Rev Eng/README.md` — System architecture overview, inter-processor links, and full index
 - `Rev Eng/<target>/*.md` — 125 subsystem documents covering all 8,528 functions
 - `Rev Eng/guides/` — Four deep-dive guides and extracted JSON tables:
